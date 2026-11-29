@@ -1,5 +1,5 @@
-import NitidaDryHome from '../../components/NitidaDryHome'
+import NitidaVisionHome from '../../components/NitidaVisionHome'
 
 export default function LocalizedHomePage() {
-  return <NitidaDryHome />
+  return <NitidaVisionHome />
 }

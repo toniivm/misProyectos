@@ -59,6 +59,9 @@ const COUNTRY_FROM_CODE: Record<string, string> = Object.fromEntries(
 );
 
 const PRODUCT_BG: Record<string, string> = {
+  'vision': '#071A18',
+  'vision-duo': '#071A18',
+  'vision-trio': '#071A18',
   'dry': '#F3E7D7',
   'dry-duo': '#F3E7D7',
   'dry-trio': '#F3E7D7',
@@ -72,6 +75,9 @@ const PRODUCT_BG: Record<string, string> = {
 };
 
 const PRODUCT_ICON: Record<string, string> = {
+  'vision': '🕶️',
+  'vision-duo': '🕶️',
+  'vision-trio': '🕶️',
   'dry': '🧦',
   'dry-duo': '🧦',
   'dry-trio': '🧦',
@@ -85,6 +91,9 @@ const PRODUCT_ICON: Record<string, string> = {
 };
 
 const PRODUCT_IMAGE: Record<string, string> = {
+  'vision': '/images/vision/vision-road.jpg',
+  'vision-duo': '/images/vision/vision-colors.jpg',
+  'vision-trio': '/images/vision/vision-colors.jpg',
   'dry': '/images/dry/hero-boots.jpg',
   'dry-duo': '/images/dry/studio.jpg',
   'dry-trio': '/images/dry/folded.jpg',
@@ -453,7 +462,7 @@ export default function CheckoutPage() {
           <Link href={`/${locale}`} className="flex items-center gap-2 text-[#15211D]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#B64E2E]" />
             <span className="font-display text-[24px] leading-none tracking-[-0.04em]">Nítida</span>
-            <span className="rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50">Dry</span>
+            <span className="rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50">Visión</span>
           </Link>
           <div className="flex items-center gap-2 text-[12px] text-[#4B5A54]">
             <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#B64E2E]/10">
@@ -765,7 +774,7 @@ export default function CheckoutPage() {
                   </div>
                   <div className="flex-1">
                     <div className="text-[13px] font-semibold text-[#14211F]">{isEs ? 'Envío protegido' : 'Protected shipping'}</div>
-                    <div className="text-[11px] text-[#5B6B68]">{isEs ? 'Seguimiento incluido · Entrega en 3-7 días laborables' : 'Tracking included · Delivery in 3-7 working days'}</div>
+                    <div className="text-[11px] text-[#5B6B68]">{isEs ? 'Seguimiento incluido · Entrega en 5-9 días laborables' : 'Tracking included · Delivery in 5-9 working days'}</div>
                   </div>
                 </div>
 

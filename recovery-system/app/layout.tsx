@@ -31,40 +31,40 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: 'Nítida Dry™ — Secador de calzado con temporizador | Zapatos secos en 3 h',
+    default: 'Nítida Visión™ — Gafas con lentes laterales para conducir de noche',
     template: '%s | Nítida™',
   },
   description:
-    'Nítida Dry: secador de calzado con aire caliente a 360° y temporizador de 3, 6 o 9 horas. Seca botas, zapatillas, guantes y calcetines por dentro. 130 W, plegable. Envío gratis, 30 días de prueba y 2 años de garantía.',
+    'Gafas con lentes laterales que amplían tu campo de visión y filtro amarillo UV400 que reduce el deslumbramiento. Se ponen encima de tus gafas graduadas. Envío gratis, 30 días de prueba y 2 años de garantía.',
   keywords: [
-    'nitida', 'secador de zapatos', 'secador de calzado', 'secador de botas', 'zapatos mojados', 'olor a humedad', 'calzado seco',
-    'shoe dryer', 'boot dryer', 'wet shoes', 'damp shoes', 'footwear dryer',
+    'nitida', 'gafas para conducir de noche', 'gafas antideslumbrantes', 'lentes laterales', 'visión periférica',
+    'gafas sobre gafas', 'gafas amarillas', 'UV400', 'night driving glasses', 'anti glare', 'peripheral vision',
   ],
   authors: [{ name: 'Nítida', url: 'https://noctip.com' }],
   creator: 'Nítida',
   publisher: 'Nítida',
   metadataBase: new URL('https://noctip.com'),
   openGraph: {
-    title: 'Nítida Dry™ — Zapatos secos y sin olor cada mañana',
-    description: 'Secador de calzado con aire caliente a 360° y temporizador 3/6/9 h. Envío gratis, 30 días de prueba y 2 años de garantía.',
+    title: 'Nítida Visión™ — Ve lo que pasa a los lados',
+    description: 'Gafas con lentes laterales y filtro amarillo UV400. Se ponen encima de tus gafas. Envío gratis, 30 días de prueba y 2 años de garantía.',
     url: 'https://noctip.com',
     siteName: 'Nítida',
     locale: 'es_ES',
     type: 'website',
     images: [
       {
-        url: 'https://noctip.com/images/dry/og-dry.jpg',
+        url: 'https://noctip.com/images/vision/og-vision.jpg',
         width: 1200,
         height: 630,
-        alt: 'Nítida Dry — Secos antes del primer café',
+        alt: 'Nítida Visión — Ve lo que pasa a los lados',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nítida Dry™ — Zapatos secos y sin olor cada mañana',
-    description: 'Secador de calzado con aire caliente a 360° y temporizador 3/6/9 h. Envío gratis, 30 días de prueba y 2 años de garantía.',
-    images: ['https://noctip.com/images/dry/og-dry.jpg'],
+    title: 'Nítida Visión™ — Ve lo que pasa a los lados',
+    description: 'Gafas con lentes laterales y filtro amarillo UV400. Se ponen encima de tus gafas. Envío gratis, 30 días de prueba y 2 años de garantía.',
+    images: ['https://noctip.com/images/vision/og-vision.jpg'],
   },
   robots: {
     index: true,

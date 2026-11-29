@@ -22,7 +22,39 @@ const PRODUCTS = [
     stock: 20,
   },
 
-  // ─── Nítida Dry ────────────────────────────────────────────────────
+  // ─── Nítida Visión ─────────────────────────────────────────────────
+  {
+    id: 'vision',
+    slug: 'vision',
+    title: 'Nítida Visión',
+    description: 'Gafas con lentes laterales y filtro amarillo UV400 que se ponen sobre las gafas graduadas.',
+    price: 24.99,
+    category: 'vision',
+    brand: 'Nítida',
+    stock: 100,
+  },
+  {
+    id: 'vision-duo',
+    slug: 'vision-duo',
+    title: 'Nítida Visión — Pack Dúo (2 pares)',
+    description: 'Dos pares de gafas con lentes laterales y filtro amarillo UV400.',
+    price: 39.99,
+    category: 'vision',
+    brand: 'Nítida',
+    stock: 50,
+  },
+  {
+    id: 'vision-trio',
+    slug: 'vision-trio',
+    title: 'Nítida Visión — Pack Familia (3 pares)',
+    description: 'Tres pares de gafas con lentes laterales y filtro amarillo UV400.',
+    price: 54.99,
+    category: 'vision',
+    brand: 'Nítida',
+    stock: 30,
+  },
+
+  // ─── Nítida Dry (legacy) ───────────────────────────────────────────
   {
     id: 'dry',
     slug: 'dry',

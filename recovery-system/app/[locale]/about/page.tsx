@@ -42,7 +42,7 @@ export default function AboutPage() {
 
   const stats = [
     { value: '1', label: isEs ? 'Producto, bien elegido' : 'One product, chosen well' },
-    { value: '360°', label: isEs ? 'Aire caliente' : 'Warm air' },
+    { value: 'UV400', label: isEs ? 'Filtro amarillo' : 'Yellow filter' },
     { value: '30', label: isEs ? 'Días para probarlo' : 'Days to try it' },
     { value: '2', label: isEs ? 'Años de garantía' : 'Years of warranty' },
   ]
@@ -63,13 +63,13 @@ export default function AboutPage() {
           </span>
           <h1 className="mt-4 text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight tracking-[-0.04em] text-[#14211F]">
             {isEs
-              ? 'Los pies secos no deberían esperar a mañana'
-              : 'Dry feet shouldn\'t have to wait until tomorrow'}
+              ? 'Conducir de noche no debería dar miedo'
+              : 'Night driving shouldn\'t be scary'}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-7 text-[#5B6B68]">
             {isEs
-              ? 'Somos una marca pequeña e independiente con una idea clara: quitar fricción a las tareas de casa. Empezamos con Nítida Dry, un secador que quita la humedad y el olor del calzado por dentro. Sin inversores, sin juntas directivas y sin márgenes inflados.'
-              : 'We are a small, independent brand with one clear idea: remove friction from household chores. We start with Nítida Dry, a dryer that removes damp and odour from footwear from the inside. No investors, no board meetings, no inflated margins.'}
+              ? 'Somos una marca pequeña e independiente con una idea clara: quitar fricción a lo que haces cada día. Empezamos con Nítida Visión, unas gafas con lentes laterales que amplían el campo de visión y filtran el deslumbramiento. Sin inversores, sin juntas directivas y sin márgenes inflados.'
+              : 'We are a small, independent brand with one clear idea: remove friction from everyday tasks. We start with Nítida Visión, glasses with side lenses that widen your field of view and cut glare. No investors, no board meetings, no inflated margins.'}
           </p>
         </motion.div>
 
@@ -137,7 +137,7 @@ export default function AboutPage() {
         {/* Trust */}
         <div className="mt-12 grid grid-cols-3 gap-3">
           {[
-            { icon: Truck, label: isEs ? 'Envío 3-7 días' : '3-7 day shipping' },
+            { icon: Truck, label: isEs ? 'Envío 5-9 días' : '5-9 day shipping' },
             { icon: RotateCcw, label: isEs ? '30 días garantía' : '30-day guarantee' },
             { icon: Shield, label: isEs ? 'Pago seguro' : 'Secure checkout' },
           ].map((item) => (

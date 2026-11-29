@@ -51,12 +51,12 @@ export default function Footer() {
             <div className="flex items-center gap-2.5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#B64E2E]" />
               <span className="font-display text-[26px] leading-none tracking-[-0.04em] text-[#15211D]">Nítida</span>
-              <span className="rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50">Dry</span>
+              <span className="rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50">Visión</span>
             </div>
             <p className="max-w-sm text-[12px] sm:text-[13px] leading-[1.7] text-[#6b7785]">
               {isEs
-                ? 'Secadores de calzado que quitan la humedad y el olor por dentro. Aire caliente a 360°, temporizador y 2 años de garantía. Para llegar a casa con los pies secos.'
-                : 'Footwear dryers that remove damp and odour from the inside. 360° warm air, timer and a 2-year warranty. So you can come home to dry feet.'}
+                ? 'Gafas con lentes laterales que amplían el campo de visión y filtran el deslumbramiento. Se ponen encima de tus gafas. 30 días de prueba y 2 años de garantía.'
+                : 'Glasses with side lenses that widen your field of view and cut glare. They fit over your own glasses. 30-day trial and 2-year warranty.'}
             </p>
 
             {/* Customer Service inline */}
@@ -84,7 +84,7 @@ export default function Footer() {
                 </li>
               ))}
               <li>
-                <Link href={`/${locale}/products/dry`}
+                <Link href={`/${locale}/products/vision`}
                   className="text-[13px] text-[#6b7785] transition-colors hover:text-[#1a1a1a]">
                   {isEs ? 'Ver todos' : 'All products'}
                 </Link>
@@ -180,7 +180,7 @@ export default function Footer() {
         {/* Trust bar */}
         <div className="mt-10 sm:mt-14 grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { icon: Truck, label: isEs ? 'Envío 3-7 días' : '3-7 day shipping', sub: isEs ? 'Con seguimiento' : 'Tracked delivery' },
+            { icon: Truck, label: isEs ? 'Envío 5-9 días' : '5-9 day shipping', sub: isEs ? 'Con seguimiento' : 'Tracked delivery' },
             { icon: RotateCcw, label: isEs ? 'Devolución 30 días' : '30-day returns', sub: isEs ? 'Sin preguntas' : 'No questions asked' },
             { icon: CreditCard, label: isEs ? 'Pago seguro' : 'Secure payment', sub: 'SSL + Stripe' },
             { icon: Shield, label: isEs ? 'Garantía 2 años' : '2-year warranty', sub: isEs ? 'Producto nuevo' : 'Brand new unit' },

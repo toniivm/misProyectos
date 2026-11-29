@@ -1,7 +1,7 @@
 import { getCatalogProductBySlug, CATALOG, type CatalogProduct } from '../../../../lib/catalog';
 import { locales } from '../../../../i18n/routing';
 import { notFound } from 'next/navigation';
-import DryProductDetail from '../../../../components/DryProductDetail';
+import VisionProductDetail from '../../../../components/VisionProductDetail';
 import type { Metadata } from 'next';
 
 type Props = { params: { locale: string; slug: string } };
@@ -11,16 +11,16 @@ export function generateStaticParams() {
 }
 
 const SEO_TITLES: Record<string, { es: string; en: string }> = {
-  dry: {
-    es: 'Nítida Dry — Secador de Calzado 130W con Temporizador 3/6/9 h | Plegable',
-    en: 'Nítida Dry — 130W Footwear Dryer with 3/6/9 h Timer | Foldable',
+  vision: {
+    es: 'Nítida Visión — Gafas con Lentes Laterales y Filtro Amarillo UV400 para Conducir',
+    en: 'Nítida Visión — Glasses with Side Lenses and Yellow UV400 Filter for Driving',
   },
 }
 
 const SEO_DESCS: Record<string, { es: string; en: string }> = {
-  dry: {
-    es: 'Secador de calzado Nítida Dry: aire caliente a 360°, temporizador de 3, 6 o 9 horas y apagado automático. Seca botas, zapatillas, guantes y calcetines por dentro. 130 W, plegable. Envío gratis, 30 días de prueba y 2 años de garantía.',
-    en: 'Nítida Dry footwear dryer: 360° warm air, 3, 6 or 9-hour timer and automatic shut-off. Dries boots, trainers, gloves and socks from the inside. 130 W, foldable. Free shipping, 30-day trial and 2-year warranty.',
+  vision: {
+    es: 'Gafas con lentes laterales que amplían tu campo de visión y filtro amarillo UV400 que reduce el deslumbramiento. Se ponen encima de tus gafas graduadas. Envío gratis, 30 días de prueba y 2 años de garantía.',
+    en: 'Glasses with side lenses that widen your field of view and a yellow UV400 filter that reduces glare. They fit over your prescription glasses. Free shipping, 30-day trial and 2-year warranty.',
   },
 }
 
@@ -47,8 +47,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: seoTitle,
     description: seoDesc,
     keywords: isEs
-      ? 'secador de zapatos, secador de calzado, secador de botas, zapatos mojados, olor a humedad, calzado seco, temporizador, plegable, nitida'
-      : 'shoe dryer, boot dryer, footwear dryer, wet shoes, damp shoes, odour, timer, foldable, nitida',
+      ? 'gafas para conducir de noche, gafas antideslumbrantes, lentes laterales, visión periférica, gafas sobre gafas, UV400, nitida'
+      : 'night driving glasses, anti glare glasses, side lenses, peripheral vision, fit over glasses, UV400, nitida',
     alternates: {
       canonical: `https://noctip.com/${params.locale}/products/${params.slug}`,
       languages: {
@@ -124,7 +124,7 @@ export default function ProductPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
-      <DryProductDetail />
+      <VisionProductDetail />
     </>
   );
 }

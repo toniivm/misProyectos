@@ -88,7 +88,7 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
       <div className="bg-[#0C2B25] text-[#F3EEE4]">
         <div className="mx-auto max-w-[1320px] px-4">
           <div className="flex items-center justify-center gap-3 sm:gap-6 py-2 text-[10px] sm:text-[11px] font-semibold tracking-[0.02em] text-center">
-            <span>{isEs ? 'Envío 3-7 días con seguimiento' : '3-7 day tracked shipping'}</span>
+            <span>{isEs ? 'Envío 5-9 días con seguimiento' : '5-9 day tracked shipping'}</span>
             <span className="hidden sm:inline h-1 w-1 rotate-45 bg-[#D98A63]" />
             <span className="hidden sm:inline">{isEs ? '30 días para probarlo' : '30-day trial'}</span>
             <span className="hidden sm:inline h-1 w-1 rotate-45 bg-[#D98A63]" />
@@ -137,7 +137,7 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
                       transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
                       onMouseLeave={() => setProductsOpen(false)}
                       className="absolute left-0 top-full mt-1 w-[260px] rounded-2xl border border-[#e8e2d8] bg-white p-2 shadow-[0_20px_60px_rgba(0,0,0,0.12)] z-50">
-                      <Link href={`/${locale}/products/dry`} onClick={() => setProductsOpen(false)}
+                      <Link href={`/${locale}/products/vision`} onClick={() => setProductsOpen(false)}
                         className="flex items-center gap-3 rounded-xl px-4 py-3 text-[13px] font-bold text-[#1a1a1a] hover:bg-[#f5f0eb] transition-colors">
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0F766E]/15 text-[#0F766E]">
                           <Search size={14} />
@@ -174,7 +174,7 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
             <Link href={`/${locale}`} className="group flex shrink-0 items-center gap-2.5 mx-2 sm:mx-4 lg:mx-8">
               <span className="h-1.5 w-1.5 rounded-full bg-[#B64E2E] transition-transform duration-300 group-hover:scale-125" />
               <span className="font-display text-[26px] leading-none tracking-[-0.04em] text-[#15211D]">Nítida</span>
-              <span className="hidden rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50 sm:inline-block">Dry</span>
+              <span className="hidden rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50 sm:inline-block">Visión</span>
             </Link>
 
             {/* Right: Actions */}
@@ -188,7 +188,7 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
               </Link>
 
               {/* Search */}
-              <Link href={`/${locale}/products/dry`}
+              <Link href={`/${locale}/products/vision`}
                 className="hidden sm:flex h-11 w-11 items-center justify-center rounded-full text-[#1a1a1a] hover:bg-[#f5f0eb] active:scale-95 transition-all"
                 aria-label={isEs ? 'Buscar' : 'Search'}>
                 <Search size={18} />
@@ -253,7 +253,7 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
                 <Link href={`/${locale}`} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#B64E2E]" />
                   <span className="font-display text-[24px] leading-none tracking-[-0.04em] text-[#15211D]">Nítida</span>
-                  <span className="rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50">Dry</span>
+                  <span className="rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50">Visión</span>
                 </Link>
                 <button onClick={() => setMobileMenuOpen(false)}
                   className="flex h-12 w-12 items-center justify-center rounded-full text-[#1a1a1a] hover:bg-[#f5f0eb] active:scale-95"
@@ -267,7 +267,7 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
                 <div className="mb-2 px-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#6b7785]">
                   {isEs ? 'Productos' : 'Products'}
                 </div>
-                <MobileLink href={`/${locale}/products/dry`} onClick={() => setMobileMenuOpen(false)} delay={0.03}>
+                <MobileLink href={`/${locale}/products/vision`} onClick={() => setMobileMenuOpen(false)} delay={0.03}>
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0F766E]/15 text-[#0F766E]">
                     <Search size={16} />
                   </span>
@@ -317,7 +317,7 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
                     <span className="text-[13px] font-bold text-[#0F766E]">{locale === 'es' ? 'English' : 'Español'}</span>
                   </span>
                 </Link>
-                <Link href={`/${locale}/products/dry`} onClick={() => setMobileMenuOpen(false)}
+                <Link href={`/${locale}/products/vision`} onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center justify-center gap-2.5 rounded-full bg-[#0F766E] px-5 py-4 text-[15px] font-extrabold text-white min-h-[56px] active:scale-[0.98] transition-transform shadow-[0_6px_24px_rgba(16,191,216,0.35)]">
                   <Sparkles size={16} />
                   {isEs ? 'Ver todos los productos' : 'View all products'}

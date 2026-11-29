@@ -29,14 +29,14 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
 
   return {
     title: isEs
-      ? 'Secador de Calzado con Temporizador | Zapatos Secos y sin Olor'
-      : 'Footwear Dryer with Timer | Dry, Odour-Free Shoes',
+      ? 'Gafas con Lentes Laterales para Conducir de Noche | Nítida Visión'
+      : 'Glasses with Side Lenses for Night Driving | Nítida Visión',
     description: isEs
-      ? 'Secador de calzado Nítida Dry: aire caliente a 360°, temporizador de 3, 6 o 9 horas y apagado automático. Seca botas, zapatillas, guantes y calcetines por dentro. 130 W, plegable. Envío gratis, 30 días de prueba y 2 años de garantía.'
-      : 'Nítida Dry footwear dryer: 360° warm air, 3, 6 or 9-hour timer and automatic shut-off. Dries boots, trainers, gloves and socks from the inside. 130 W, foldable. Free shipping, 30-day trial and 2-year warranty.',
+      ? 'Gafas con lentes laterales que amplían tu campo de visión y filtro amarillo UV400 que reduce el deslumbramiento. Se ponen encima de tus gafas graduadas. Envío gratis, 30 días de prueba y 2 años de garantía.'
+      : 'Glasses with side lenses that widen your field of view and a yellow UV400 filter that reduces glare. They fit over your prescription glasses. Free shipping, 30-day trial and 2-year warranty.',
     keywords: isEs
-      ? 'secador de zapatos, secador de calzado, secador de botas, zapatos mojados, olor a humedad, calzado seco, temporizador, plegable, nitida'
-      : 'shoe dryer, boot dryer, footwear dryer, wet shoes, damp shoes, odour, timer, foldable, nitida',
+      ? 'gafas para conducir de noche, gafas antideslumbrantes, lentes laterales, visión periférica, gafas sobre gafas, UV400, nitida'
+      : 'night driving glasses, anti glare glasses, side lenses, peripheral vision, fit over glasses, UV400, nitida',
     alternates: {
       canonical: `https://noctip.com/${locale}`,
       languages: {
@@ -51,33 +51,33 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
     },
     openGraph: {
       title: isEs
-        ? 'Nítida Dry™ — Zapatos secos y sin olor cada mañana'
-        : 'Nítida Dry™ — Dry, odour-free shoes every morning',
+        ? 'Nítida Visión™ — Ve lo que pasa a los lados'
+        : 'Nítida Visión™ — See what happens to the sides',
       description: isEs
-        ? 'Secador de calzado con aire caliente a 360° y temporizador 3/6/9 h. Envío gratis, 30 días de prueba y 2 años de garantía.'
-        : 'Footwear dryer with 360° warm air and a 3/6/9 h timer. Free shipping, 30-day trial and 2-year warranty.',
+        ? 'Gafas con lentes laterales y filtro amarillo UV400. Se ponen encima de tus gafas. Envío gratis, 30 días de prueba y 2 años de garantía.'
+        : 'Glasses with side lenses and a yellow UV400 filter. They fit over your glasses. Free shipping, 30-day trial and 2-year warranty.',
       url: 'https://noctip.com',
       siteName: 'Nítida',
       type: 'website',
       locale: isEs ? 'es_ES' : 'en_US',
       images: [
         {
-          url: 'https://noctip.com/images/dry/og-dry.jpg',
+          url: 'https://noctip.com/images/vision/og-vision.jpg',
           width: 1200,
           height: 630,
-          alt: isEs ? 'Nítida Dry — Secos antes del primer café' : 'Nítida Dry — Dry before the first coffee',
+          alt: isEs ? 'Nítida Visión — Ve lo que pasa a los lados' : 'Nítida Visión — See what happens to the sides',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
       title: isEs
-        ? 'Nítida Dry™ — Zapatos secos y sin olor cada mañana'
-        : 'Nítida Dry™ — Dry, odour-free shoes every morning',
+        ? 'Nítida Visión™ — Ve lo que pasa a los lados'
+        : 'Nítida Visión™ — See what happens to the sides',
       description: isEs
-        ? 'Secador de calzado con aire caliente a 360° y temporizador 3/6/9 h. Envío gratis, 30 días de prueba y 2 años de garantía.'
-        : 'Footwear dryer with 360° warm air and a 3/6/9 h timer. Free shipping, 30-day trial and 2-year warranty.',
-      images: ['https://noctip.com/images/dry/og-dry.jpg'],
+        ? 'Gafas con lentes laterales y filtro amarillo UV400. Se ponen encima de tus gafas. Envío gratis, 30 días de prueba y 2 años de garantía.'
+        : 'Glasses with side lenses and a yellow UV400 filter. They fit over your glasses. Free shipping, 30-day trial and 2-year warranty.',
+      images: ['https://noctip.com/images/vision/og-vision.jpg'],
     },
     other: {
       'apple-mobile-web-app-capable': 'yes',
@@ -107,8 +107,8 @@ export default async function LocaleLayout({children, params}: Props) {
     url: 'https://noctip.com',
     logo: 'https://noctip.com/favicon.svg',
     description: isEs
-      ? 'Nítida diseña secadores de calzado que quitan la humedad y el olor por dentro. Aire caliente a 360°, temporizador y 2 años de garantía.'
-      : 'Nítida designs footwear dryers that remove damp and odour from the inside. 360° warm air, timer and a 2-year warranty.',
+      ? 'Nítida diseña gafas con lentes laterales que amplían el campo de visión y filtran el deslumbramiento. Se ponen encima de tus gafas, con 30 días de prueba y 2 años de garantía.'
+      : 'Nítida designs glasses with side lenses that widen your field of view and cut glare. They fit over your glasses, with a 30-day trial and a 2-year warranty.',
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
@@ -124,7 +124,7 @@ export default async function LocaleLayout({children, params}: Props) {
     url: 'https://noctip.com',
     potentialAction: {
       '@type': 'SearchAction',
-      target: `https://noctip.com/${locale}/products/dry?q={search_term_string}`,
+      target: `https://noctip.com/${locale}/products/vision?q={search_term_string}`,
       'query-input': 'required name=search_term_string',
     },
   };
@@ -136,9 +136,9 @@ export default async function LocaleLayout({children, params}: Props) {
     name: 'Nítida',
     url: 'https://noctip.com',
     description: isEs
-      ? 'Tienda online de secadores de calzado para el hogar'
-      : 'Online store for home footwear dryers',
-    priceRange: '€39.99–€94.99',
+      ? 'Tienda online de gafas para conducir de noche'
+      : 'Online store for night driving glasses',
+    priceRange: '€24.99–€54.99',
     paymentAccepted: 'Credit Card, Bizum, PayPal, Apple Pay, Google Pay, Stripe',
     areaServed: [
       { '@type': 'Country', name: 'Spain' },
@@ -146,11 +146,11 @@ export default async function LocaleLayout({children, params}: Props) {
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: isEs ? 'Secadores de calzado' : 'Footwear dryers',
+      name: isEs ? 'Gafas para conducir' : 'Driving glasses',
       itemListElement: [
         {
           '@type': 'OfferCatalog',
-          name: isEs ? 'Calzado seco' : 'Dry footwear',
+          name: isEs ? 'Visión al volante' : 'Vision on the road',
           numberOfItems: 1,
         },
       ],
@@ -164,67 +164,67 @@ export default async function LocaleLayout({children, params}: Props) {
     mainEntity: isEs ? [
       {
         '@type': 'Question',
-        name: '¿Cuánto tarda en secar Nítida Dry?',
+        name: '¿Valen si llevo gafas graduadas?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Para unas zapatillas húmedas, 3 horas suelen bastar. Para botas gruesas o muy empapadas, usa 6 o 9 horas. El tiempo depende del material y de la humedad.',
+          text: 'Sí. Están diseñadas para ponerse por encima de tus gafas. No sustituyen a tus gafas ni a tu graduación.',
         },
       },
       {
         '@type': 'Question',
-        name: '¿Qué seca Nítida Dry?',
+        name: '¿Qué hacen las lentes laterales?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Calzado mojado por dentro: botas, zapatillas, guantes y calcetines. Dos tubos perforados llevan el aire caliente a la puntera y al talón.',
+          text: 'Amplían la visión periférica: te dejan ver más a los lados sin girar la cabeza.',
         },
       },
       {
         '@type': 'Question',
-        name: '¿Es seguro dejarlo toda la noche?',
+        name: '¿Son legales para conducir?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Sí. Se apaga solo al terminar el tiempo y funciona a temperatura constante. No deja el calzado ardiendo.',
+          text: 'Son gafas de sol con filtro UV400, no un dispositivo médico. Respeta la normativa de tu país y no las uses si notas que reducen tu visión.',
         },
       },
       {
         '@type': 'Question',
-        name: '¿Qué garantía tiene?',
+        name: '¿Qué garantía tienen?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: '2 años de garantía y 30 días para probarlo. Si no seca como esperabas, lo recogemos y te devolvemos el importe del producto.',
+          text: '2 años de garantía y 30 días para probarlas. Si no notas la diferencia, las recogemos y te devolvemos el importe.',
         },
       },
     ] : [
       {
         '@type': 'Question',
-        name: 'How long does Nítida Dry take to dry shoes?',
+        name: 'Do they work with prescription glasses?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'For damp trainers, 3 hours is usually enough. For thick or soaked boots, use 6 or 9 hours. Time depends on the material and the dampness.',
+          text: 'Yes. They are designed to fit over your glasses. They do not replace your glasses or your prescription.',
         },
       },
       {
         '@type': 'Question',
-        name: 'What does Nítida Dry dry?',
+        name: 'What do the side lenses do?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Footwear that is wet inside: boots, trainers, gloves and socks. Two perforated tubes carry warm air to the toe and the heel.',
+          text: 'They widen peripheral vision: you see more to the sides without turning your head.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Is it safe to leave on all night?',
+        name: 'Are they legal for driving?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. It switches off automatically when the timer ends and runs at a constant temperature. It does not leave footwear burning hot.',
+          text: 'They are sunglasses with a UV400 filter, not a medical device. Follow your local rules and do not use them if you feel they reduce your vision.',
         },
       },
       {
         '@type': 'Question',
-        name: 'What warranty does it have?',
+        name: 'What warranty do they have?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: '2-year warranty and 30 days to try it. If it does not dry as expected, we collect it and refund the product price.',
+          text: '2-year warranty and 30 days to try them. If you do not notice a difference, we collect them and refund the price.',
         },
       },
     ],
@@ -245,7 +245,7 @@ export default async function LocaleLayout({children, params}: Props) {
         '@type': 'ListItem',
         position: 2,
         name: isEs ? 'Producto' : 'Product',
-        item: `https://noctip.com/${locale}/products/dry`,
+        item: `https://noctip.com/${locale}/products/vision`,
       },
     ],
   };
