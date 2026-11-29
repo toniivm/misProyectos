@@ -62,10 +62,10 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
       locale: isEs ? 'es_ES' : 'en_US',
       images: [
         {
-          url: 'https://noctip.com/images/dry/hero-boots.jpg',
-          width: 430,
-          height: 800,
-          alt: isEs ? 'Nítida Dry secando unas botas' : 'Nítida Dry drying a pair of boots',
+          url: 'https://noctip.com/images/dry/og-dry.jpg',
+          width: 1200,
+          height: 630,
+          alt: isEs ? 'Nítida Dry — Secos antes del primer café' : 'Nítida Dry — Dry before the first coffee',
         },
       ],
     },
@@ -77,7 +77,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
       description: isEs
         ? 'Secador de calzado con aire caliente a 360° y temporizador 3/6/9 h. Envío gratis, 30 días de prueba y 2 años de garantía.'
         : 'Footwear dryer with 360° warm air and a 3/6/9 h timer. Free shipping, 30-day trial and 2-year warranty.',
-      images: ['https://noctip.com/images/dry/hero-boots.jpg'],
+      images: ['https://noctip.com/images/dry/og-dry.jpg'],
     },
     other: {
       'apple-mobile-web-app-capable': 'yes',

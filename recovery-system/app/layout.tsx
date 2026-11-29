@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Merriweather } from 'next/font/google'
+import { Inter, Fraunces } from 'next/font/google'
 import {getLocale} from 'next-intl/server'
 import './globals.css'
 import UtmCapture from '../components/UtmCapture'
@@ -14,10 +14,9 @@ const inter = Inter({
   display: 'swap',
 })
 
-const merriweather = Merriweather({
+const fraunces = Fraunces({
   subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-merriweather',
+  variable: '--font-fraunces',
   display: 'swap',
 })
 
@@ -54,10 +53,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://noctip.com/images/dry/hero-boots.jpg',
-        width: 430,
-        height: 800,
-        alt: 'Nítida Dry secando unas botas',
+        url: 'https://noctip.com/images/dry/og-dry.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Nítida Dry — Secos antes del primer café',
       },
     ],
   },
@@ -65,7 +64,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Nítida Dry™ — Zapatos secos y sin olor cada mañana',
     description: 'Secador de calzado con aire caliente a 360° y temporizador 3/6/9 h. Envío gratis, 30 días de prueba y 2 años de garantía.',
-    images: ['https://noctip.com/images/dry/hero-boots.jpg'],
+    images: ['https://noctip.com/images/dry/og-dry.jpg'],
   },
   robots: {
     index: true,
@@ -94,11 +93,11 @@ export default async function RootLayout({
   const locale = await getLocale()
 
   return (
-    <html lang={locale} className={`${inter.variable} ${merriweather.variable}`} suppressHydrationWarning>
+    <html lang={locale} className={`${inter.variable} ${fraunces.variable}`} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       </head>
-      <body className="bg-[#F7F5F0] text-[#14211F] font-sans antialiased overflow-x-hidden" suppressHydrationWarning>
+      <body className="bg-[#F3EEE4] text-[#15211D] font-sans antialiased overflow-x-hidden" suppressHydrationWarning>
         <GoogleAnalytics />
         <MetaPixel />
         <TikTokPixel />

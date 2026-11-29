@@ -42,15 +42,16 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative border-t border-[#e8e2d8] bg-[#f5f0eb]">
+    <footer className="relative border-t border-[#15211D]/10 bg-[#EAE2D4]">
       <div className="mx-auto max-w-[1280px] px-4 py-12 sm:py-20 sm:px-6">
         {/* Main grid */}
         <div className="grid gap-10 sm:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand column */}
           <div className="sm:col-span-2 lg:col-span-4 space-y-5">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0F766E] text-[20px] font-extrabold leading-none text-white">N</span>
-              <span className="text-[14px] font-extrabold uppercase tracking-[0.16em] text-[#1a1a1a]">Nítida</span>
+            <div className="flex items-center gap-2.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#B64E2E]" />
+              <span className="font-display text-[26px] leading-none tracking-[-0.04em] text-[#15211D]">Nítida</span>
+              <span className="rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50">Dry</span>
             </div>
             <p className="max-w-sm text-[12px] sm:text-[13px] leading-[1.7] text-[#6b7785]">
               {isEs

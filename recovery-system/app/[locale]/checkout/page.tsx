@@ -446,17 +446,18 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#14211F]">
+    <div className="min-h-screen bg-[#F3EEE4] text-[#15211D]">
       {/* Header */}
-      <header className="border-b border-[#E5E0D6] bg-white/90 px-5 py-4 backdrop-blur-xl">
+      <header className="border-b border-[#15211D]/10 bg-[#F3EEE4]/90 px-5 py-4 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <Link href={`/${locale}`} className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#14211F]">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F766E] text-[16px] font-extrabold leading-none text-[#FFFFFF]">N</span>
-            NÍTIDA
+          <Link href={`/${locale}`} className="flex items-center gap-2 text-[#15211D]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#B64E2E]" />
+            <span className="font-display text-[24px] leading-none tracking-[-0.04em]">Nítida</span>
+            <span className="rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50">Dry</span>
           </Link>
-          <div className="flex items-center gap-2 text-[12px] text-[#5B6B68]">
-            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0F766E]/10">
-              <Lock size={11} className="text-[#0F766E]" />
+          <div className="flex items-center gap-2 text-[12px] text-[#4B5A54]">
+            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#B64E2E]/10">
+              <Lock size={11} className="text-[#B64E2E]" />
             </div>
             <span className="hidden sm:inline">{t('title')}</span>
           </div>

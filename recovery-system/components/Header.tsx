@@ -85,19 +85,21 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
   return (
     <>
       {/* ═══ ANNOUNCEMENT BAR ═══ */}
-      <div className="bg-[#0F5E57] text-white">
+      <div className="bg-[#0C2B25] text-[#F3EEE4]">
         <div className="mx-auto max-w-[1320px] px-4">
-          <div className="flex items-center justify-center gap-2 sm:gap-6 py-2 text-[10px] sm:text-[12px] font-bold tracking-wide text-center">
-            <span className="flex items-center gap-1.5">🚚 {isEs ? 'Envío 3-7 días con seguimiento' : '3-7 day tracked shipping'}</span>
-            <span className="hidden sm:flex items-center gap-1.5">🔄 {isEs ? '30 días para probarlo' : '30-day trial'}</span>
-            <span className="hidden md:flex items-center gap-1.5">🔒 {isEs ? 'Pago 100% seguro' : '100% secure payment'}</span>
+          <div className="flex items-center justify-center gap-3 sm:gap-6 py-2 text-[10px] sm:text-[11px] font-semibold tracking-[0.02em] text-center">
+            <span>{isEs ? 'Envío 3-7 días con seguimiento' : '3-7 day tracked shipping'}</span>
+            <span className="hidden sm:inline h-1 w-1 rotate-45 bg-[#D98A63]" />
+            <span className="hidden sm:inline">{isEs ? '30 días para probarlo' : '30-day trial'}</span>
+            <span className="hidden sm:inline h-1 w-1 rotate-45 bg-[#D98A63]" />
+            <span className="hidden md:inline">{isEs ? 'Pago seguro' : 'Secure payment'}</span>
           </div>
         </div>
       </div>
 
       {/* ═══ HEADER ═══ */}
-      <header className={`sticky top-0 z-50 bg-white transition-all duration-300 ${
-        scrolled ? 'shadow-[0_2px_12px_rgba(0,0,0,0.08)]' : 'border-b border-[#e8e2d8]'
+      <header className={`sticky top-0 z-50 bg-[#F3EEE4] transition-all duration-300 ${
+        scrolled ? 'shadow-[0_2px_16px_rgba(21,33,29,0.08)]' : 'border-b border-[#15211D]/10'
       }`}>
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <div className="flex h-[56px] sm:h-[64px] items-center justify-between">
@@ -169,12 +171,10 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
             </nav>
 
             {/* Center: Logo */}
-            <Link href={`/${locale}`} className="flex shrink-0 items-center gap-2.5 group mx-2 sm:mx-4 lg:mx-8">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0F766E] text-[20px] font-extrabold leading-none text-white transition-transform duration-300 group-hover:scale-105">N</span>
-              <div className="flex flex-col">
-                <span className="text-[16px] font-extrabold tracking-[0.16em] text-[#1a1a1a] uppercase leading-none">Nítida</span>
-                <span className="text-[8px] font-bold tracking-[0.2em] text-[#0F766E] uppercase mt-0.5 hidden sm:block">{isEs ? 'Calzado seco' : 'Dry footwear'}</span>
-              </div>
+            <Link href={`/${locale}`} className="group flex shrink-0 items-center gap-2.5 mx-2 sm:mx-4 lg:mx-8">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#B64E2E] transition-transform duration-300 group-hover:scale-125" />
+              <span className="font-display text-[26px] leading-none tracking-[-0.04em] text-[#15211D]">Nítida</span>
+              <span className="hidden rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50 sm:inline-block">Dry</span>
             </Link>
 
             {/* Right: Actions */}
@@ -250,12 +250,10 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
             >
               {/* Mobile Header */}
               <div className="flex items-center justify-between px-6 py-5 border-b border-[#e8e2d8]">
-                <Link href={`/${locale}`} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F766E] text-[18px] font-extrabold leading-none text-white">N</span>
-                  <div className="flex flex-col">
-                    <span className="text-[15px] font-extrabold tracking-[0.16em] text-[#1a1a1a] uppercase leading-none">Nítida</span>
-                    <span className="text-[8px] font-bold tracking-[0.18em] text-[#0F766E] uppercase mt-0.5">{isEs ? 'Calzado seco' : 'Dry footwear'}</span>
-                  </div>
+                <Link href={`/${locale}`} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#B64E2E]" />
+                  <span className="font-display text-[24px] leading-none tracking-[-0.04em] text-[#15211D]">Nítida</span>
+                  <span className="rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50">Dry</span>
                 </Link>
                 <button onClick={() => setMobileMenuOpen(false)}
                   className="flex h-12 w-12 items-center justify-center rounded-full text-[#1a1a1a] hover:bg-[#f5f0eb] active:scale-95"

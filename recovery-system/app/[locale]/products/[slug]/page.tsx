@@ -92,6 +92,7 @@ export default function ProductPage({ params }: Props) {
       '@type': 'Brand',
       name: 'Nítida',
     },
+    image: (cp.images ?? []).map((src) => `https://noctip.com${src}`),
     offers: {
       '@type': 'Offer',
       url: `https://noctip.com/${params.locale}/products/${params.slug}`,

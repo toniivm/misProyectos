@@ -25,6 +25,12 @@ export default function CookieConsent() {
     }
   }, [])
 
+  useEffect(() => {
+    if (show) document.body.classList.add('cookie-open')
+    else document.body.classList.remove('cookie-open')
+    return () => document.body.classList.remove('cookie-open')
+  }, [show])
+
   const accept = () => {
     try {
       localStorage.setItem('noctip_cookie_consent', 'accepted')
@@ -45,8 +51,7 @@ export default function CookieConsent() {
     setShow(false)
   }
 
-  const reject = () => {
-    try {
+  const reject = () => {    try {
       localStorage.setItem('noctip_cookie_consent', 'rejected')
       const w = window as unknown as { gtag?: (...args: unknown[]) => void; dataLayer?: unknown[] }
       if (w.gtag) {
@@ -69,19 +74,19 @@ export default function CookieConsent() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-          className="fixed bottom-0 left-0 right-0 z-50 p-2 pb-[80px] sm:p-4 sm:pb-4"
+          className="fixed bottom-0 left-0 right-0 z-50 p-2 sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-md sm:p-0"
         >
-          <div className="mx-auto max-w-3xl rounded-xl border border-[#E5E0D6] bg-white/95 px-3 py-2.5 backdrop-blur-xl shadow-[0_-8px_32px_rgba(0,0,0,0.5)] sm:px-5 sm:py-4">
+          <div className="mx-auto max-w-3xl rounded-xl border border-[#15211D]/12 bg-[#F3EEE4]/97 px-3 py-2.5 shadow-[0_18px_40px_rgba(21,33,29,0.14)] backdrop-blur-xl sm:px-5 sm:py-4">
             <div className="flex items-center gap-3">
-              <div className="hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E6F4EF]">
-                <Cookie size={17} className="text-[#0F766E]" />
+              <div className="hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E4D8C6]">
+                <Cookie size={17} className="text-[#B64E2E]" />
               </div>
 
               <div className="flex-1 min-w-0">
-                <p className="text-[11px] leading-[1.45] text-[#5B6B68] sm:text-[12px]">
-                  <strong className="font-semibold text-[#14211F]">{isEs ? 'Usamos cookies.' : 'We use cookies.'}</strong>{' '}
+                <p className="text-[11px] leading-[1.45] text-[#4B5A54] sm:text-[12px]">
+                  <strong className="font-semibold text-[#15211D]">{isEs ? 'Usamos cookies.' : 'We use cookies.'}</strong>{' '}
                   {isEs ? 'Para mejorar tu experiencia.' : 'To improve your experience.'}{' '}
-                  <Link href={`/${locale}/legal/cookies`} className="text-[#0F766E] hover:underline">
+                  <Link href={`/${locale}/legal/cookies`} className="text-[#B64E2E] hover:underline">
                     {isEs ? 'Más info' : 'Learn more'}
                   </Link>
                 </p>
@@ -90,13 +95,13 @@ export default function CookieConsent() {
               <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   onClick={reject}
-                  className="rounded-full border border-[#E5E0D6] bg-[#F7F5F0] px-3 py-2 text-[11px] font-medium text-[#5B6B68] transition hover:border-[#0F766E]/30 hover:text-[#14211F] min-h-[44px]"
+                  className="rounded-full border border-[#15211D]/15 bg-transparent px-3 py-2 text-[11px] font-medium text-[#4B5A54] transition hover:border-[#15211D]/40 hover:text-[#15211D] min-h-[44px]"
                 >
                   {isEs ? 'Rechazar' : 'Reject'}
                 </button>
                 <button
                   onClick={accept}
-                  className="flex items-center gap-1 rounded-full bg-[#0F766E] px-4 py-2 text-[11px] font-semibold text-white transition hover:bg-[#0B5F58] min-h-[44px]"
+                  className="flex items-center gap-1 rounded-full bg-[#15211D] px-4 py-2 text-[11px] font-semibold text-[#F3EEE4] transition hover:bg-[#0C2B25] min-h-[44px]"
                 >
                   <Shield size={11} />
                   {isEs ? 'Aceptar' : 'Accept'}
