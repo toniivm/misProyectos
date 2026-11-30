@@ -334,7 +334,7 @@ export default function VisionProductDetail() {
                 poster="/images/vision/vision-road.jpg"
                 aria-label={isEs ? 'Nítida Visión en carretera' : 'Nítida Visión on the road'}
               >
-                <source src="/videos/vision-loop.mp4" type="video/mp4" />
+                <source src="/videos/vision-effect.mp4" type="video/mp4" />
               </video>
               <div className="px-6 pb-7 lg:py-8 lg:pr-8">
                 <h2 className="font-display text-[clamp(1.8rem,3.4vw,2.7rem)] font-normal leading-[1] tracking-[-0.03em] text-[#F3EEE4]">

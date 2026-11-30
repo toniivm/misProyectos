@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 import Header from './Header'
+import NightRoad from './NightRoad'
 
 const PLANS = [
   { slug: 'vision', qty: 1, price: 24.99, labelEs: '1 par', labelEn: '1 pair', perUnit: '24,99 €', saveEs: '', saveEn: '' },
@@ -51,7 +52,14 @@ const COPY = {
     fovLabel: 'Campo de visión',
     fovTitle: 'Como un caballo. Pero en tu coche.',
     fovText: 'Los caballos tienen los ojos a los lados y ven casi todo. Estas gafas hacen lo mismo con tu visión periférica: las ventanas laterales meten en tu campo lo que antes quedaba fuera.',
-    fovNote: 'Representación del campo visual. No es una medida médica ni una promesa de visión de 360°.',
+    fovNote: 'Simulación visual del efecto. No es una medición óptica ni una promesa de visión de 360°.',
+    heroCta: 'Ver más de noche',
+    heroNote: 'Se pone encima de tus gafas · Sin instalación · 30 días de prueba',
+    honestyLabel: 'Sin milagros',
+    honestyTitle: 'No es visión nocturna. No sustituye a tus gafas.',
+    honestyText: 'Amplía lo que entra por los lados y filtra el exceso de luz. Si eso te sirve, se nota. Si no, tienes 30 días para devolverlas.',
+    effectTitle: 'Póntelas. Mira.',
+    effectSub: 'El gesto dura un segundo. La diferencia, toda la noche.',
     fovWithout: 'Sin gafas',
     fovWith: 'Con Nítida Visión',
     detailLabel: 'El detalle',
@@ -81,6 +89,7 @@ const COPY = {
     faqSupport: '¿Otra duda? Escríbenos a hola@noctip.com',
     faqs: [
       ['¿Valen si llevo gafas graduadas?', 'Sí. Están diseñadas para ponerse por encima de tus gafas. No sustituyen a tus gafas ni a tu graduación.'],
+      ['¿Se nota de verdad?', 'Sí, sobre todo en los laterales y con luces de frente. No es visión nocturna: es más campo y menos resplandor. Si no lo notas, tienes 30 días.'],
       ['¿Puedo conducir de día?', 'Sí, aunque están pensadas para noche, lluvia y días grises. La lente amarilla reduce el contraste y el resplandor.'],
       ['¿Son legales para conducir?', 'Son gafas de sol con filtro UV400, no un dispositivo médico. Respeta la normativa de tu país y no las uses si notas que reducen tu visión.'],
       ['¿Se oscurecen con el sol?', 'No. La lente es amarilla fija. Para el sol directo fuerte, usa tus gafas de sol habituales.'],
@@ -127,7 +136,14 @@ const COPY = {
     fovLabel: 'Field of view',
     fovTitle: 'Like a horse. But in your car.',
     fovText: 'Horses have eyes on the sides and see almost everything. These glasses do the same with your peripheral vision: the side windows bring into view what used to stay outside.',
-    fovNote: 'A representation of the visual field. Not a medical measurement or a promise of 360° vision.',
+    fovNote: 'A visual simulation of the effect. Not an optical measurement or a promise of 360° vision.',
+    heroCta: 'See more at night',
+    heroNote: 'Fits over your glasses · No installation · 30-day trial',
+    honestyLabel: 'No miracles',
+    honestyTitle: 'It is not night vision. It does not replace your glasses.',
+    honestyText: 'It widens what comes in from the sides and filters excess light. If that helps you, you notice it. If not, you have 30 days to return them.',
+    effectTitle: 'Put them on. Look.',
+    effectSub: 'The gesture takes a second. The difference lasts all night.',
     fovWithout: 'Without glasses',
     fovWith: 'With Nítida Visión',
     detailLabel: 'The detail',
@@ -157,6 +173,7 @@ const COPY = {
     faqSupport: 'Another question? Write to hola@noctip.com',
     faqs: [
       ['Do they work if I wear prescription glasses?', 'Yes. They are designed to go over your glasses. They do not replace your glasses or your prescription.'],
+      ['Do you really notice it?', 'Yes, especially at the sides and with oncoming lights. It is not night vision: it is more field and less glare. If you do not notice it, you have 30 days.'],
       ['Can I drive during the day?', 'Yes, although they are intended for night, rain and grey days. The yellow lens reduces contrast and glare.'],
       ['Are they legal for driving?', 'They are sunglasses with a UV400 filter, not a medical device. Follow your local rules and do not use them if you feel they reduce your vision.'],
       ['Do they darken in the sun?', 'No. The lens is fixed yellow. For strong direct sun, use your usual sunglasses.'],
@@ -171,44 +188,6 @@ const COPY = {
     finalCta: 'Buy now',
     reviewsNote: 'New product. No reviews yet: any you see here will come from real purchases.',
   },
-}
-
-function FieldDiagram({ without, withLabel }: { without: string; withLabel: string }) {
-  return (
-    <div className="relative overflow-hidden rounded-[24px] border border-[#F3EEE4]/12 bg-[#04110F] p-4 sm:p-6">
-      <svg viewBox="0 0 600 340" className="w-full" role="img" aria-label="Comparación del campo de visión">
-        <defs>
-          <linearGradient id="wide" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0%" stopColor="#F5B301" stopOpacity="0.42" />
-            <stop offset="100%" stopColor="#F5B301" stopOpacity="0.04" />
-          </linearGradient>
-          <linearGradient id="narrow" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0%" stopColor="#F3EEE4" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#F3EEE4" stopOpacity="0.02" />
-          </linearGradient>
-        </defs>
-
-        <path d="M300 300 L120 20 L480 20 Z" fill="url(#narrow)" />
-        <path d="M300 300 L30 60 L570 60 Z" fill="url(#wide)" />
-
-        <path d="M300 300 L120 20" stroke="#F3EEE4" strokeOpacity="0.22" strokeDasharray="5 7" />
-        <path d="M300 300 L480 20" stroke="#F3EEE4" strokeOpacity="0.22" strokeDasharray="5 7" />
-        <path d="M300 300 L30 60" stroke="#F5B301" strokeOpacity="0.55" strokeDasharray="5 7" />
-        <path d="M300 300 L570 60" stroke="#F5B301" strokeOpacity="0.55" strokeDasharray="5 7" />
-
-        <rect x="270" y="286" width="60" height="30" rx="12" fill="#F5B301" />
-        <circle cx="284" cy="316" r="6" fill="#04110F" stroke="#F5B301" strokeWidth="3" />
-        <circle cx="316" cy="316" r="6" fill="#04110F" stroke="#F5B301" strokeWidth="3" />
-
-        <text x="300" y="332" textAnchor="middle" fill="#F3EEE4" fontSize="11" opacity="0.5">360°</text>
-      </svg>
-
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-3 text-[9px] font-bold uppercase tracking-[0.16em]">
-        <span className="flex items-center gap-2 text-[#F3EEE4]/45"><span className="h-2 w-2 rounded-full bg-[#F3EEE4]/25" />{without}</span>
-        <span className="flex items-center gap-2 text-[#F5B301]"><span className="h-2 w-2 rounded-full bg-[#F5B301]" />{withLabel}</span>
-      </div>
-    </div>
-  )
 }
 
 export default function NitidaVisionHome() {
@@ -269,7 +248,7 @@ export default function NitidaVisionHome() {
                     onClick={buy}
                     className="group inline-flex min-h-[56px] items-center justify-center gap-2 rounded-full bg-[#F5B301] px-7 py-4 text-[14px] font-bold text-[#071A18] transition-all hover:-translate-y-0.5 hover:bg-[#FFC72C] active:scale-[0.99]"
                   >
-                    {copy.cta} — {eur(selected.price)}
+                    {copy.heroCta} — {eur(selected.price)}
                     <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                   </button>
                   <a
@@ -279,6 +258,7 @@ export default function NitidaVisionHome() {
                     {copy.secondary}
                   </a>
                 </div>
+                <p className="mt-3 max-w-[440px] text-[10px] leading-[1.6] text-[#F3EEE4]/45">{copy.heroNote}</p>
               </div>
 
               {/* COMPOSITION */}
@@ -431,7 +411,7 @@ export default function NitidaVisionHome() {
                 </h2>
                 <p className="mt-3 max-w-[420px] text-[13px] leading-[1.7] text-[#F3EEE4]/55">{copy.fovText}</p>
                 <div className="mt-6">
-                  <FieldDiagram without={copy.fovWithout} withLabel={copy.fovWith} />
+                  <NightRoad isEs={isEs} />
                 </div>
                 <p className="mt-3 text-[9px] leading-[1.6] text-[#F3EEE4]/35">{copy.fovNote}</p>
               </div>
@@ -484,19 +464,17 @@ export default function NitidaVisionHome() {
                 playsInline
                 preload="metadata"
                 poster="/images/vision/vision-road.jpg"
-                aria-label={isEs ? 'Nítida Visión en carretera' : 'Nítida Visión on the road'}
+                aria-label={isEs ? 'Efecto de Nítida Visión al ponértelas' : 'Nítida Visión effect when you put them on'}
               >
-                <source src="/videos/vision-loop.mp4" type="video/mp4" />
+                <source src="/videos/vision-effect.mp4" type="video/mp4" />
               </video>
             </div>
             <div>
               <h2 className="font-display text-[clamp(2rem,4vw,3.2rem)] font-normal leading-[0.98] tracking-[-0.03em] text-[#F3EEE4]">
-                {isEs ? 'La noche, con más margen.' : 'The night, with more room.'}
+                {copy.effectTitle}
               </h2>
               <p className="mt-4 max-w-[360px] text-[13px] leading-[1.7] text-[#F3EEE4]/55">
-                {isEs
-                  ? 'Lentes laterales para lo que pasa al lado. Filtro amarillo para lo que viene de frente. Y todo encima de tus gafas.'
-                  : 'Side lenses for what happens beside you. A yellow filter for what comes head-on. And all of it over your glasses.'}
+                {copy.effectSub}
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {['UV400', isEs ? 'Sobre gafas' : 'Fit over', isEs ? 'Sin instalación' : 'No installation'].map((t) => (
@@ -539,6 +517,17 @@ export default function NitidaVisionHome() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* HONESTY */}
+        <section className="border-t border-[#F3EEE4]/10 bg-[#0C2B25] text-[#F3EEE4]">
+          <div className="mx-auto max-w-[900px] px-4 py-16 text-center sm:px-6 sm:py-20">
+            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#F5B301]">{copy.honestyLabel}</p>
+            <h2 className="font-display mt-4 text-[clamp(1.9rem,4.4vw,3.4rem)] font-normal leading-[1.02] tracking-[-0.03em]">
+              {copy.honestyTitle}
+            </h2>
+            <p className="mx-auto mt-4 max-w-[640px] text-[14px] leading-[1.75] text-[#F3EEE4]/60">{copy.honestyText}</p>
           </div>
         </section>
 
