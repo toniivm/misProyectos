@@ -289,7 +289,7 @@ export default function NitidaVisionHome() {
                 <img
                   src="/images/vision/vision-cut.png"
                   alt={isEs ? 'Nítida Visión, gafas con lentes laterales amarillas' : 'Nítida Visión glasses with yellow side lenses'}
-                  className="absolute bottom-[18%] left-[-2%] w-[104%] rotate-[-3deg] drop-shadow-[0_35px_45px_rgba(0,0,0,0.45)]"
+                  className="absolute bottom-[18%] left-[2%] w-[96%] rotate-[-3deg] drop-shadow-[0_35px_45px_rgba(0,0,0,0.45)]"
                   loading="eager"
                 />
                 <div className="absolute left-[2%] top-[6%] rounded-full border border-[#F3EEE4]/20 bg-[#071A18]/55 px-3 py-1.5 backdrop-blur-sm">

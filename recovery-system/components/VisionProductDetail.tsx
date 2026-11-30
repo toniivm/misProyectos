@@ -194,7 +194,7 @@ export default function VisionProductDetail() {
                     <img
                       src="/images/vision/vision-cut.png"
                       alt={isEs ? 'Nítida Visión, gafas con lentes laterales amarillas' : 'Nítida Visión glasses with yellow side lenses'}
-                      className="relative z-[2] w-[106%] rotate-[-3deg] drop-shadow-[0_30px_45px_rgba(0,0,0,0.5)]"
+                      className="relative z-[2] w-[98%] rotate-[-3deg] drop-shadow-[0_30px_45px_rgba(0,0,0,0.5)]"
                     />
                     <span className="absolute left-5 top-5 z-[3] rounded-full border border-[#F3EEE4]/20 bg-[#071A18]/55 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#F3EEE4]/70 backdrop-blur-sm">
                       {isEs ? 'Lente lateral' : 'Side lens'}
