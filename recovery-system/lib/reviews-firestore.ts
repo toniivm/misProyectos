@@ -1,5 +1,5 @@
 import {
-  collection, query, where, orderBy, getDocs, addDoc, serverTimestamp,
+  collection, query, where, getDocs, addDoc, serverTimestamp,
   doc, updateDoc, increment, onSnapshot, type DocumentData,
 } from 'firebase/firestore'
 import { getDb } from './firebase'
@@ -39,36 +39,53 @@ function docToReview(docSnap: DocumentData): Review {
   }
 }
 
+function visibleReviews(reviews: Review[]): Review[] {
+  return reviews
+    .filter((r) => r.published && !r.reported)
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+}
+
 export async function getProductReviews(productSlug: string): Promise<Review[]> {
   const db = getDb()
   if (!db) return []
-  const q = query(
-    collection(db, REVIEWS_COLLECTION),
-    where('productSlug', '==', productSlug),
-    where('published', '==', true),
-    where('reported', '==', false),
-    orderBy('createdAt', 'desc')
-  )
-  const snapshot = await getDocs(q)
-  return snapshot.docs.map(docToReview)
+  try {
+    // Single-field query on purpose: avoids requiring a composite index in Firestore.
+    const q = query(
+      collection(db, REVIEWS_COLLECTION),
+      where('productSlug', '==', productSlug)
+    )
+    const snapshot = await getDocs(q)
+    return visibleReviews(snapshot.docs.map(docToReview))
+  } catch {
+    return []
+  }
 }
 
 export function subscribeToProductReviews(
   productSlug: string,
-  callback: (reviews: Review[]) => void
+  callback: (reviews: Review[]) => void,
+  onError?: (error: unknown) => void
 ): () => void {
   const db = getDb()
   if (!db) { callback([]); return () => {} }
-  const q = query(
-    collection(db, REVIEWS_COLLECTION),
-    where('productSlug', '==', productSlug),
-    where('published', '==', true),
-    where('reported', '==', false),
-    orderBy('createdAt', 'desc')
-  )
-  return onSnapshot(q, (snapshot) => {
-    callback(snapshot.docs.map(docToReview))
-  })
+  try {
+    const q = query(
+      collection(db, REVIEWS_COLLECTION),
+      where('productSlug', '==', productSlug)
+    )
+    return onSnapshot(
+      q,
+      (snapshot) => callback(visibleReviews(snapshot.docs.map(docToReview))),
+      (error) => {
+        onError?.(error)
+        callback([])
+      }
+    )
+  } catch (error) {
+    onError?.(error)
+    callback([])
+    return () => {}
+  }
 }
 
 export async function hasUserReviewedProduct(userEmail: string, productSlug: string): Promise<boolean> {
@@ -133,7 +150,10 @@ export async function hasUserPurchasedProduct(userEmail: string, productSlug: st
   return false
 }
 
-export async function submitReview(review: Omit<Review, 'id' | 'helpful' | 'reported' | 'createdAt' | 'published'>): Promise<{ ok: boolean; error?: string }> {
+export async function submitReview(
+  review: Omit<Review, 'id' | 'helpful' | 'reported' | 'createdAt' | 'published'>,
+  options: { publish?: boolean } = {}
+): Promise<{ ok: boolean; error?: string }> {
   const db = getDb()
   if (!db) return { ok: false, error: 'Database not configured' }
 
@@ -143,7 +163,8 @@ export async function submitReview(review: Omit<Review, 'id' | 'helpful' | 'repo
   await addDoc(collection(db, REVIEWS_COLLECTION), {
     ...review,
     userEmail: review.userEmail.toLowerCase(),
-    published: false,
+    // Only auto-publish when the caller has verified a paid order for this product.
+    published: options.publish === true && review.verified === true,
     helpful: 0,
     reported: false,
     createdAt: serverTimestamp(),

@@ -9,6 +9,9 @@ import {
 } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 import Header from './Header'
+import NightRoad from './NightRoad'
+import VisionAdGallery from './VisionAdGallery'
+import VisionReviews from './VisionReviews'
 
 const PLANS = [
   { slug: 'vision', qty: 1, price: 24.99, labelEs: '1 par', labelEn: '1 pair', perUnit: '24,99 €', saveEs: '', saveEn: '' },
@@ -20,8 +23,8 @@ const eur = (n: number) => n.toFixed(2).replace('.', ',') + ' €'
 
 const GALLERY = [
   { kind: 'cut' as const },
-  { kind: 'img' as const, src: '/images/vision/vision-road.jpg' },
-  { kind: 'img' as const, src: '/images/vision/vision-colors.jpg' },
+  { kind: 'img' as const, src: '/images/vision/vision-detail-night.jpg' },
+  { kind: 'img' as const, src: '/images/vision/vision-detail-side.jpg' },
 ]
 
 const COPY = {
@@ -52,9 +55,9 @@ const COPY = {
     videoSub: 'Lentes laterales para lo que pasa al lado. Filtro amarillo para lo que viene de frente. Y todo encima de tus gafas.',
     detailTitle: 'Lo que no se ve en la foto.',
     details: [
-      { n: '01', img: '/images/vision/vision-side.jpg', title: 'Lente lateral', text: 'Una ventana en el lateral que amplía la visión periférica.', dark: false },
-      { n: '02', img: '/images/vision/vision-colors.jpg', title: 'Filtro amarillo', text: 'Corta el exceso de luz azul y el resplandor de los faros.', dark: false },
-      { n: '03', img: '/images/vision/vision-road.jpg', title: 'Se pone encima', text: 'Montura grande y ligera, compatible con tus gafas graduadas.', dark: false },
+      { n: '01', img: '/images/vision/vision-detail-side.jpg', title: 'Lente lateral', text: 'Una ventana en el lateral que amplía la visión periférica.', dark: false },
+      { n: '02', img: '/images/vision/vision-detail-filter.jpg', title: 'Filtro amarillo', text: 'Corta el exceso de luz azul y el resplandor de los faros.', dark: false },
+      { n: '03', img: '/images/vision/vision-detail-night.jpg', title: 'Se pone encima', text: 'Montura grande y ligera, compatible con tus gafas graduadas.', dark: false },
     ],
     specsTitle: 'Ficha técnica',
     specs: [
@@ -107,9 +110,9 @@ const COPY = {
     videoSub: 'Side lenses for what happens beside you. A yellow filter for what comes head-on. And all of it over your glasses.',
     detailTitle: 'What the photo does not show.',
     details: [
-      { n: '01', img: '/images/vision/vision-cut.png', title: 'Side lens', text: 'A window on the side that widens peripheral vision.', dark: true },
-      { n: '02', img: '/images/vision/vision-colors.jpg', title: 'Yellow filter', text: 'Cuts excess blue light and headlight glare.', dark: false },
-      { n: '03', img: '/images/vision/vision-road.jpg', title: 'Fits over', text: 'Large, lightweight frame compatible with your prescription glasses.', dark: false },
+      { n: '01', img: '/images/vision/vision-detail-side.jpg', title: 'Side lens', text: 'A window on the side that widens peripheral vision.', dark: false },
+      { n: '02', img: '/images/vision/vision-detail-filter.jpg', title: 'Yellow filter', text: 'Cuts excess blue light and headlight glare.', dark: false },
+      { n: '03', img: '/images/vision/vision-detail-night.jpg', title: 'Fits over', text: 'Large, lightweight frame compatible with your prescription glasses.', dark: false },
     ],
     specsTitle: 'Specs',
     specs: [
@@ -321,6 +324,36 @@ export default function VisionProductDetail() {
             </div>
           </div>
 
+          {/* EFFECT */}
+          <section className="mt-14 overflow-hidden rounded-[30px] bg-[#071A18] px-5 py-8 text-[#F3EEE4] sm:mt-20 sm:px-10 sm:py-10">
+            <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+              <NightRoad isEs={isEs} />
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="h-px w-8 bg-[#F3EEE4]/30" />
+                  <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#F5B301]">
+                    {isEs ? 'El efecto' : 'The effect'}
+                  </span>
+                </div>
+                <h2 className="font-display mt-4 text-[clamp(1.9rem,3.6vw,2.9rem)] font-normal leading-[0.98] tracking-[-0.03em]">
+                  {isEs ? 'El lateral, en tu campo.' : 'The side, in your field.'}
+                </h2>
+                <p className="mt-3 max-w-[380px] text-[12.5px] leading-[1.7] text-[#F3EEE4]/55">
+                  {isEs
+                    ? 'Arrastra la línea. A la izquierda, lo que ves sin gafas. A la derecha, lo que entra con las ventanas laterales. El resto es luz que deja de estorbar.'
+                    : 'Drag the line. On the left, what you see without them. On the right, what the side windows bring in. The rest is light that stops getting in the way.'}
+                </p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {[isEs ? 'Ventana lateral' : 'Side window', isEs ? 'Sobre gafas' : 'Fits over', 'UV400'].map((chip) => (
+                    <span key={chip} className="rounded-full border border-[#F3EEE4]/20 px-3 py-1.5 text-[10px] font-semibold text-[#F3EEE4]/70">
+                      {chip}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* VIDEO */}
           <section className="mt-14 overflow-hidden rounded-[26px] bg-[#071A18] sm:mt-20">
             <div className="grid items-center gap-6 lg:grid-cols-[1.25fr_0.75fr]">
@@ -331,7 +364,7 @@ export default function VisionProductDetail() {
                 loop
                 playsInline
                 preload="metadata"
-                poster="/images/vision/vision-road.jpg"
+                poster="/images/vision/vision-night.jpg"
                 aria-label={isEs ? 'Nítida Visión en carretera' : 'Nítida Visión on the road'}
               >
                 <source src="/videos/vision-effect.mp4" type="video/mp4" />
@@ -345,17 +378,21 @@ export default function VisionProductDetail() {
             </div>
           </section>
 
+          <div className="-mx-4 mt-14 sm:-mx-6 sm:mt-20">
+            <VisionAdGallery isEs={isEs} />
+          </div>
+
           {/* DETAIL */}
           <section className="mt-14 sm:mt-20">
             <h2 className="font-display text-[clamp(2rem,4vw,3.2rem)] font-normal leading-[0.96] tracking-[-0.04em]">{copy.detailTitle}</h2>
             <div className="mt-6 grid gap-4 md:grid-cols-3">
               {copy.details.map((d, i) => (
                 <figure key={d.n} className={i === 1 ? 'md:mt-8' : ''}>
-                  <div className={`flex items-center justify-center overflow-hidden rounded-[20px] ${d.dark ? 'bg-[#071A18]' : 'bg-[#E4D8C6]'}`}>
+                  <div className="flex items-center justify-center overflow-hidden rounded-[20px] bg-[#071A18]">
                     <img
                       src={d.img}
                       alt={d.title}
-                      className={`w-full ${d.dark ? 'object-contain p-5' : 'aspect-[4/5] object-cover'}`}
+                      className="aspect-[4/3] w-full object-cover"
                       loading="lazy"
                     />
                   </div>
@@ -401,6 +438,8 @@ export default function VisionProductDetail() {
             </div>
           </section>
 
+          <VisionReviews isEs={isEs} />
+
           {/* GUARANTEE */}
           <section className="mt-14 rounded-[26px] bg-[#F5B301] px-6 py-10 text-[#071A18] sm:mt-20 sm:px-10">
             <div className="flex flex-wrap items-center gap-6">
@@ -417,7 +456,11 @@ export default function VisionProductDetail() {
             </div>
           </section>
 
-          <p className="mt-4 text-[10px] leading-relaxed text-[#15211D]/45">{copy.reviewsNote}</p>
+          <p className="mt-4 text-[10px] leading-relaxed text-[#15211D]/45">
+            {isEs
+              ? 'Simulación visual del efecto. Nítida Visión no es visión nocturna ni un dispositivo médico y no sustituye a tus gafas graduadas.'
+              : 'Visual simulation of the effect. Nítida Visión is not night vision or a medical device and does not replace your prescription glasses.'}
+          </p>
         </div>
       </main>
 

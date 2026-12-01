@@ -10,6 +10,14 @@
 | `nitida-vision-static-1080x1350.jpg` | 1080×1350 | El faro de enfrente te deja a ciegas |
 | `../public/videos/vision-effect.mp4` | 1600×900 | Antes/después para la web |
 
+Los tres verticales también están servidos en la web:
+`/videos/ads/nitida-vision-a.mp4`, `-b.mp4`, `-c.mp4`, con portadas en
+`/images/vision/ads/ad-a.jpg`, `ad-b.jpg` y `ad-c.jpg`. Se muestran en la
+sección **"Tres formas de verlo"** de la home y de la ficha de producto.
+
+Textos, bios y calendario de publicación para YouTube Shorts y TikTok:
+`../social/README-social.md`.
+
 Los tres vídeos usan el mismo efecto: carretera nocturna real, sin gafas solo el centro, con gafas entra la farola y el arcén. Etiquetados como **simulación visual**.
 
 ## Texto principal (Meta)

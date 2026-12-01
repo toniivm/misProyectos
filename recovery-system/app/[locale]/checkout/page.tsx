@@ -91,9 +91,9 @@ const PRODUCT_ICON: Record<string, string> = {
 };
 
 const PRODUCT_IMAGE: Record<string, string> = {
-  'vision': '/images/vision/vision-road.jpg',
-  'vision-duo': '/images/vision/vision-colors.jpg',
-  'vision-trio': '/images/vision/vision-colors.jpg',
+  'vision': '/images/vision/vision-detail-night.jpg',
+  'vision-duo': '/images/vision/vision-detail-filter.jpg',
+  'vision-trio': '/images/vision/vision-detail-filter.jpg',
   'dry': '/images/dry/hero-boots.jpg',
   'dry-duo': '/images/dry/studio.jpg',
   'dry-trio': '/images/dry/folded.jpg',

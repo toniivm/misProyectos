@@ -10,6 +10,7 @@ import {
 import { useCart } from '../context/CartContext'
 import Header from './Header'
 import NightRoad from './NightRoad'
+import VisionAdGallery from './VisionAdGallery'
 
 const PLANS = [
   { slug: 'vision', qty: 1, price: 24.99, labelEs: '1 par', labelEn: '1 pair', perUnit: '24,99 €', saveEs: '', saveEn: '' },
@@ -65,9 +66,9 @@ const COPY = {
     detailLabel: 'El detalle',
     detailTitle: 'Lo que no se ve en la foto.',
     details: [
-      { n: '01', img: '/images/vision/vision-side.jpg', title: 'Lente lateral', text: 'Una ventana en el lateral que amplía la visión periférica.', dark: false },
-      { n: '02', img: '/images/vision/vision-colors.jpg', title: 'Filtro amarillo', text: 'Corta el exceso de luz azul y el resplandor de los faros.', dark: false },
-      { n: '03', img: '/images/vision/vision-road.jpg', title: 'Se pone encima', text: 'Montura grande y ligera, compatible con tus gafas graduadas.', dark: false },
+      { n: '01', img: '/images/vision/vision-detail-side.jpg', title: 'Lente lateral', text: 'Una ventana en el lateral que amplía la visión periférica.', dark: false },
+      { n: '02', img: '/images/vision/vision-detail-filter.jpg', title: 'Filtro amarillo', text: 'Corta el exceso de luz azul y el resplandor de los faros.', dark: false },
+      { n: '03', img: '/images/vision/vision-detail-night.jpg', title: 'Se pone encima', text: 'Montura grande y ligera, compatible con tus gafas graduadas.', dark: false },
     ],
     compareLabel: 'La comparativa',
     compareTitle: 'Gafas de sol normales o Nítida Visión.',
@@ -149,9 +150,9 @@ const COPY = {
     detailLabel: 'The detail',
     detailTitle: 'What the photo does not show.',
     details: [
-      { n: '01', img: '/images/vision/vision-cut.png', title: 'Side lens', text: 'A window on the side that widens peripheral vision.', dark: true },
-      { n: '02', img: '/images/vision/vision-colors.jpg', title: 'Yellow filter', text: 'Cuts excess blue light and headlight glare.', dark: false },
-      { n: '03', img: '/images/vision/vision-road.jpg', title: 'Fits over', text: 'Large, lightweight frame compatible with your prescription glasses.', dark: false },
+      { n: '01', img: '/images/vision/vision-detail-side.jpg', title: 'Side lens', text: 'A window on the side that widens peripheral vision.', dark: false },
+      { n: '02', img: '/images/vision/vision-detail-filter.jpg', title: 'Yellow filter', text: 'Cuts excess blue light and headlight glare.', dark: false },
+      { n: '03', img: '/images/vision/vision-detail-night.jpg', title: 'Fits over', text: 'Large, lightweight frame compatible with your prescription glasses.', dark: false },
     ],
     compareLabel: 'The comparison',
     compareTitle: 'Normal sunglasses or Nítida Visión.',
@@ -243,7 +244,7 @@ export default function NitidaVisionHome() {
                 </p>
                 <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F3EEE4]/40">{copy.meta}</p>
 
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="mt-7 hidden flex-col gap-3 sm:flex-row sm:items-center lg:flex">
                   <button
                     onClick={buy}
                     className="group inline-flex min-h-[56px] items-center justify-center gap-2 rounded-full bg-[#F5B301] px-7 py-4 text-[14px] font-bold text-[#071A18] transition-all hover:-translate-y-0.5 hover:bg-[#FFC72C] active:scale-[0.99]"
@@ -258,12 +259,12 @@ export default function NitidaVisionHome() {
                     {copy.secondary}
                   </a>
                 </div>
-                <p className="mt-3 max-w-[440px] text-[10px] leading-[1.6] text-[#F3EEE4]/45">{copy.heroNote}</p>
+                <p className="mt-3 hidden max-w-[440px] text-[10px] leading-[1.6] text-[#F3EEE4]/45 lg:block">{copy.heroNote}</p>
               </div>
 
               {/* COMPOSITION */}
-              <div className="relative h-[330px] sm:h-[430px] lg:h-[560px]">
-                <div className="absolute right-0 top-[4%] h-[86%] w-[84%] rounded-full bg-[#F5B301]" />
+              <div className="relative h-[280px] sm:h-[420px] lg:h-[560px]">
+                <div className="absolute right-0 top-[4%] h-[86%] w-[84%] rounded-full bg-[radial-gradient(circle_at_36%_30%,#FFD24A_0%,#F5B301_55%,#DE9B00_100%)]" />
                 <div className="absolute right-[6%] top-[10%] h-[74%] w-[72%] rounded-full border border-[#071A18]/20" />
                 <div className="absolute inset-x-[-10%] bottom-[12%] h-[2px] bg-[repeating-linear-gradient(90deg,#F3EEE4_0_24px,transparent_24px_48px)] opacity-25" />
                 <img
@@ -278,6 +279,26 @@ export default function NitidaVisionHome() {
                 <div className="absolute right-[2%] bottom-[6%] rounded-full border border-[#071A18]/20 bg-[#F3EEE4]/90 px-3 py-1.5">
                   <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#071A18]/70">UV400</span>
                 </div>
+              </div>
+
+              {/* MOBILE CTA — after the product, so the glasses are seen before buying */}
+              <div className="lg:hidden">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <button
+                    onClick={buy}
+                    className="group inline-flex min-h-[56px] items-center justify-center gap-2 rounded-full bg-[#F5B301] px-7 py-4 text-[14px] font-bold text-[#071A18] transition-all hover:bg-[#FFC72C] active:scale-[0.99]"
+                  >
+                    {copy.heroCta} — {eur(selected.price)}
+                    <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                  </button>
+                  <a
+                    href="#campo"
+                    className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-full border border-[#F3EEE4]/25 px-6 py-4 text-[13px] font-semibold text-[#F3EEE4] transition hover:border-[#F3EEE4]/60"
+                  >
+                    {copy.secondary}
+                  </a>
+                </div>
+                <p className="mt-3 max-w-[440px] text-[10px] leading-[1.6] text-[#F3EEE4]/45">{copy.heroNote}</p>
               </div>
             </div>
           </div>
@@ -431,11 +452,11 @@ export default function NitidaVisionHome() {
             <div className="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">
               {copy.details.map((d, i) => (
                 <figure key={d.n} className="group">
-                  <div className={`flex items-center justify-center overflow-hidden rounded-[20px] ${d.dark ? 'bg-[#071A18]' : 'bg-[#F3EEE4]'} ${i === 1 ? 'md:mt-10' : ''}`}>
+                  <div className={`flex items-center justify-center overflow-hidden rounded-[20px] bg-[#071A18] ${i === 1 ? 'md:mt-10' : ''}`}>
                     <img
                       src={d.img}
                       alt={d.title}
-                      className={`w-full transition-transform duration-700 group-hover:scale-[1.03] ${d.dark ? 'object-contain p-6' : 'aspect-[4/5] object-cover'}`}
+                      className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                       loading="lazy"
                     />
                   </div>
@@ -453,27 +474,54 @@ export default function NitidaVisionHome() {
         </section>
 
         {/* VIDEO */}
-        <section className="bg-[#071A18]">
-          <div className="mx-auto grid max-w-[1360px] items-center gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:py-20">
-            <div className="overflow-hidden rounded-[24px] border border-[#F3EEE4]/12">
-              <video
-                className="aspect-[16/9] w-full object-cover"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                poster="/images/vision/vision-road.jpg"
-                aria-label={isEs ? 'Efecto de Nítida Visión al ponértelas' : 'Nítida Visión effect when you put them on'}
-              >
-                <source src="/videos/vision-effect.mp4" type="video/mp4" />
-              </video>
+        <section className="relative overflow-hidden bg-[#071A18] text-[#F3EEE4]">
+          <video
+            className="absolute inset-0 h-full w-full object-cover opacity-30"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="none"
+            poster="/images/vision/vision-night.jpg"
+            aria-hidden="true"
+          >
+            <source src="/videos/night-road-loop.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,#071A18_0%,rgba(7,26,24,0.62)_42%,#071A18_100%)]" />
+
+          <div className="relative z-10 mx-auto grid max-w-[1360px] items-center gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
+            <div className="relative">
+              <div className="absolute -inset-8 rounded-[46px] bg-[#F5B301]/10 blur-3xl" aria-hidden="true" />
+              <div className="relative overflow-hidden rounded-[26px] border border-[#F3EEE4]/15 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)]">
+                <video
+                  className="aspect-[16/9] w-full object-cover"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  poster="/images/vision/vision-night.jpg"
+                  aria-label={isEs ? 'Efecto de Nítida Visión al ponértelas' : 'Nítida Visión effect when you put them on'}
+                >
+                  <source src="/videos/vision-effect.mp4" type="video/mp4" />
+                </video>
+                <span className="absolute right-3 top-3 rounded-full border border-white/20 bg-black/40 px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.16em] text-white/60 backdrop-blur-sm">
+                  {isEs ? 'simulación visual' : 'visual simulation'}
+                </span>
+              </div>
             </div>
+
             <div>
-              <h2 className="font-display text-[clamp(2rem,4vw,3.2rem)] font-normal leading-[0.98] tracking-[-0.03em] text-[#F3EEE4]">
+              <div className="flex items-center gap-3">
+                <span className="h-px w-10 bg-[#F3EEE4]/30" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#F5B301]">
+                  {isEs ? 'En movimiento' : 'In motion'}
+                </span>
+              </div>
+              <h2 className="font-display mt-5 text-[clamp(2.2rem,4.4vw,3.4rem)] font-normal leading-[0.96] tracking-[-0.04em]">
                 {copy.effectTitle}
               </h2>
-              <p className="mt-4 max-w-[360px] text-[13px] leading-[1.7] text-[#F3EEE4]/55">
+              <p className="mt-4 max-w-[360px] text-[13.5px] leading-[1.7] text-[#F3EEE4]/60">
                 {copy.effectSub}
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
@@ -484,6 +532,8 @@ export default function NitidaVisionHome() {
             </div>
           </div>
         </section>
+
+        <VisionAdGallery isEs={isEs} />
 
         {/* COMPARISON */}
         <section>

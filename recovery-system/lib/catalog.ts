@@ -100,8 +100,8 @@ export const CATALOG: CatalogProduct[] = [
     },
     // Imágenes del modelo OEM. Sustituir por fotos propias en cuanto llegue la unidad.
     images: [
-      '/images/vision/vision-road.jpg',
-      '/images/vision/vision-colors.jpg',
+      '/images/vision/vision-detail-night.jpg',
+      '/images/vision/vision-detail-side.jpg',
       '/images/vision/vision-cut.png',
     ],
     icon: '',
@@ -146,7 +146,7 @@ export const CATALOG: CatalogProduct[] = [
       'Montura': 'Envolvente, sobre gafas',
       'Garantía': '2 años',
     },
-    images: ['/images/vision/vision-colors.jpg'],
+    images: ['/images/vision/vision-detail-filter.jpg'],
     icon: '',
     cartIcon: '',
     color: '#071A18',
@@ -189,7 +189,7 @@ export const CATALOG: CatalogProduct[] = [
       'Montura': 'Envolvente, sobre gafas',
       'Garantía': '2 años',
     },
-    images: ['/images/vision/vision-colors.jpg'],
+    images: ['/images/vision/vision-detail-filter.jpg'],
     icon: '',
     cartIcon: '',
     color: '#071A18',

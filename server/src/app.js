@@ -299,6 +299,11 @@ const confirmationEmailLimiter = rateLimit({
   max: 3,
   message: { error: 'Too many email requests. Please wait a few minutes.' }
 });
+const reviewLimiter = rateLimit({
+  windowMs: 60*60*1000,
+  max: 8,
+  message: { error: 'TOO_MANY_REVIEWS' }
+});
 
 app.use(morgan(isProd ? ':status :response-time ms' : ':date[iso] :method :url :status :response-time ms'));
 app.use('/stripe/webhook', express.raw({ type: 'application/json' }));
@@ -566,6 +571,134 @@ app.get('/products', async (_req,res) => {
   } catch (e){
     console.error('Error returning products', e);
     res.status(500).json({ error: 'PRODUCTS_FETCH_FAILED' });
+  }
+});
+
+// ─────────────────────────────────────────────────────────────────────────
+// Reviews — only from paid orders, verified against the order in Firestore
+// ─────────────────────────────────────────────────────────────────────────
+const REVIEWABLE_PRODUCTS = new Set(['vision']);
+
+const reviewSchema = Joi.object({
+  product: Joi.string().valid(...REVIEWABLE_PRODUCTS).required(),
+  email: Joi.string().trim().email({ tlds: false }).max(160).required(),
+  rating: Joi.number().integer().min(1).max(5).required(),
+  title: Joi.string().trim().allow('').max(80),
+  comment: Joi.string().trim().min(10).max(800).required(),
+});
+
+function reviewCollection() {
+  if (!db) return null;
+  const col = db.collection('reviews');
+  return typeof col.where === 'function' ? col : null;
+}
+
+function matchesReviewedProduct(items, product) {
+  return (Array.isArray(items) ? items : []).some((item) => {
+    const id = String(item?.id || item?.slug || '');
+    return id === product || id.startsWith(`${product}-`);
+  });
+}
+
+function reviewerName(order, email) {
+  const shipping = order?.shipping || {};
+  const raw = String(shipping.name || shipping.fullName || shipping.firstName || '').trim();
+  if (!raw) return email.split('@')[0];
+  const parts = raw.split(/\s+/);
+  return parts.length > 1 ? `${parts[0]} ${parts[1][0].toUpperCase()}.` : parts[0];
+}
+
+app.get('/reviews', async (req, res) => {
+  const product = String(req.query.product || 'vision');
+  if (!REVIEWABLE_PRODUCTS.has(product)) return res.status(400).json({ error: 'INVALID_PRODUCT' });
+
+  const col = reviewCollection();
+  if (!col) return res.json({ ok: true, reviews: [] });
+
+  try {
+    const snap = await col.where('productSlug', '==', product).get();
+    const reviews = snap.docs
+      .map((doc) => {
+        const v = doc.data() || {};
+        const created = v.createdAt?.toDate?.() || (v.createdAt instanceof Date ? v.createdAt : null);
+        return {
+          id: doc.id,
+          author: v.author || 'Cliente',
+          rating: Number(v.rating) || 0,
+          title: v.title || '',
+          comment: v.comment || '',
+          verified: v.verified === true,
+          helpful: Number(v.helpful) || 0,
+          published: v.published !== false,
+          reported: v.reported === true,
+          createdAt: created ? created.toISOString() : null,
+        };
+      })
+      .filter((r) => r.published && !r.reported && r.rating >= 1 && r.comment)
+      .sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime())
+      .map(({ published, reported, ...review }) => review);
+
+    res.set('Cache-Control', 'public, max-age=60');
+    return res.json({ ok: true, reviews });
+  } catch (e) {
+    console.error('reviews: list failed', e.message);
+    return res.json({ ok: true, reviews: [] });
+  }
+});
+
+app.post('/reviews', reviewLimiter, async (req, res) => {
+  const col = reviewCollection();
+  if (!col) return res.status(503).json({ error: 'REVIEWS_UNAVAILABLE' });
+
+  const { error, value } = reviewSchema.validate(req.body || {}, { abortEarly: false });
+  if (error) {
+    return res.status(400).json({ error: 'INVALID_PAYLOAD', detail: error.details.map((d) => d.message).join(', ') });
+  }
+
+  const email = value.email.toLowerCase();
+
+  try {
+    // 1. The reviewer must own a paid order containing the product.
+    const ordersSnap = await db.collection('orders').where('email', '==', email).get();
+    const paidOrders = ordersSnap.docs
+      .map((doc) => doc.data() || {})
+      .filter((order) => ['paid', 'shipped', 'delivered'].includes(order.status))
+      .filter((order) => matchesReviewedProduct(order.items, value.product));
+
+    if (!paidOrders.length) {
+      return res.status(403).json({
+        error: 'NOT_PURCHASED',
+        detail: 'No encontramos un pedido pagado con este email para este producto.',
+      });
+    }
+
+    // 2. One review per person and product.
+    const existingSnap = await col.where('userEmail', '==', email).get();
+    const alreadyReviewed = existingSnap.docs.some((doc) => (doc.data() || {}).productSlug === value.product);
+    if (alreadyReviewed) {
+      return res.status(409).json({ error: 'ALREADY_REVIEWED' });
+    }
+
+    // 3. Store it as a verified, published review.
+    const review = {
+      productSlug: value.product,
+      author: reviewerName(paidOrders[0], email),
+      userEmail: email,
+      rating: value.rating,
+      title: value.title || '',
+      comment: value.comment,
+      verified: true,
+      published: true,
+      helpful: 0,
+      reported: false,
+      createdAt: admin.firestore.FieldValue.serverTimestamp(),
+    };
+
+    const ref = await col.add(review);
+    return res.status(201).json({ ok: true, id: ref.id, review: { ...review, id: ref.id, createdAt: new Date().toISOString() } });
+  } catch (e) {
+    console.error('reviews: create failed', e.message);
+    return res.status(500).json({ error: 'REVIEW_CREATE_FAILED' });
   }
 });
 
