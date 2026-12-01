@@ -40,6 +40,7 @@ const COPY = {
     already: 'Ya has dejado una reseña de este producto. Gracias.',
     done: 'Gracias. Tu reseña ya está publicada.',
     formTitle: 'Tu opinión',
+    formBadge: 'Solo compradores',
     formRating: 'Puntuación',
     formEmail: 'Email del pedido',
     formEmailPlaceholder: 'el mismo que usaste al comprar',
@@ -74,6 +75,7 @@ const COPY = {
     already: 'You have already reviewed this product. Thank you.',
     done: 'Thank you. Your review is now published.',
     formTitle: 'Your review',
+    formBadge: 'Buyers only',
     formRating: 'Rating',
     formEmail: 'Order email',
     formEmailPlaceholder: 'the one you used to buy',
@@ -361,7 +363,7 @@ export default function VisionReviews({ isEs }: { isEs: boolean }) {
               <div className="flex items-center justify-between gap-4">
                 <h3 className="font-display text-[26px] leading-none tracking-[-0.03em]">{copy.formTitle}</h3>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#15211D]/[0.06] px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-[#15211D]/55">
-                  <BadgeCheck size={11} /> {copy.verified}
+                  <BadgeCheck size={11} /> {copy.formBadge}
                 </span>
               </div>
 
