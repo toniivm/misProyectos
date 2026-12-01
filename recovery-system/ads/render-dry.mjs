@@ -8,7 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const temp = 'D:/OpenCode/temp'
 const ffmpeg = 'D:/OpenCode/ffmpeg/ffmpeg-9.0.2-essentials_build/bin/ffmpeg.exe'
 
-const [html, outArg, wArg, hArg, durArg, crfArg] = process.argv.slice(2)
+const [html, outArg, wArg, hArg, durArg, crfArg, queryArg] = process.argv.slice(2)
 if (!html || !outArg) {
   console.error('Uso: node render-dry.mjs <html> <out.mp4> [w] [h] [dur] [crf]')
   process.exit(1)
@@ -31,9 +31,10 @@ const context = await browser.newContext({
 })
 const t0 = Date.now()
 const page = await context.newPage()
-await page.goto('file:///' + path.join(__dirname, html).replace(/\\/g, '/'), { waitUntil: 'load' })
+await page.goto('file:///' + path.join(__dirname, html).replace(/\\/g, '/') + (queryArg || ''), { waitUntil: 'load' })
 await page.waitForLoadState('networkidle').catch(() => null)
 await page.waitForFunction(() => Array.from(document.images).every((i) => i.complete), null, { timeout: 20000 }).catch(() => null)
+await page.waitForFunction(() => Array.from(document.querySelectorAll('video')).every((v) => v.readyState >= 2), null, { timeout: 30000 }).catch(() => null)
 await page.waitForTimeout(350)
 await page.evaluate(() => window.__playAd && window.__playAd())
 const lead = (Date.now() - t0) / 1000
