@@ -1,71 +1,56 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Play, X } from 'lucide-react'
+import { ArrowRight, Check, Play, X } from 'lucide-react'
 
-type Ad = {
-  id: string
-  src: string
-  poster: string
-  label: string
-  title: string
-  line: string
+const AD = {
+  src: '/videos/ads/noctip-9x16.mp4',
+  poster: '/images/vision/ads/noctip-poster.jpg',
 }
-
-const ADS: Ad[] = [
-  {
-    id: '01',
-    src: '/videos/ads/nitida-vision-a.mp4',
-    poster: '/images/vision/ads/ad-a.jpg',
-    label: 'El faro',
-    title: 'El faro de enfrente',
-    line: 'El problema, en primera persona.',
-  },
-  {
-    id: '02',
-    src: '/videos/ads/nitida-vision-b.mp4',
-    poster: '/images/vision/ads/ad-b.jpg',
-    label: 'Sobre tus gafas',
-    title: '¿Llevas gafas?',
-    line: 'Se ponen encima. Sin graduación.',
-  },
-  {
-    id: '03',
-    src: '/videos/ads/nitida-vision-c.mp4',
-    poster: '/images/vision/ads/ad-c.jpg',
-    label: 'Como un caballo',
-    title: 'Como un caballo',
-    line: 'Más campo. Otra mirada.',
-  },
-]
 
 const COPY = {
   es: {
-    eyebrow: 'En 15 segundos',
-    title: 'Tres formas de verlo.',
-    sub: 'Los mismos vídeos que estamos probando en redes. Carretera real, sin actores y con la etiqueta de simulación donde toca.',
-    note: 'Toca uno para verlo entero.',
-    close: 'Cerrar vídeo',
+    eyebrow: 'El anuncio',
+    title: 'Así se ve el tip para la noche.',
+    sub: '25 segundos. Carretera real, producto real y una simulación honesta del efecto. Sin actores y sin promesas de visión nocturna.',
+    bullets: [
+      'El faro que te deja a ciegas, en primera persona',
+      'La ventana lateral y el filtro UV400, de cerca',
+      'Precio, envío y garantía sin letra pequeña',
+    ],
+    play: 'Ver el anuncio',
+    watch: 'Ver anuncio',
+    note: 'El mismo vídeo que estamos probando en Meta, TikTok y YouTube Shorts.',
+    sim: 'simulación visual',
+    close: 'Cerrar anuncio',
   },
   en: {
-    eyebrow: 'In 15 seconds',
-    title: 'Three ways to see it.',
-    sub: 'The same videos we are testing on social. Real road footage, no actors, and labelled as a simulation where it matters.',
-    note: 'Tap one to watch it in full.',
-    close: 'Close video',
+    eyebrow: 'The ad',
+    title: 'This is what the night tip looks like.',
+    sub: '25 seconds. Real road, real product and an honest simulation of the effect. No actors, no night-vision promises.',
+    bullets: [
+      'The headlight that leaves you blind, first person',
+      'The side window and the UV400 filter, up close',
+      'Price, shipping and warranty with no small print',
+    ],
+    play: 'Watch the ad',
+    watch: 'Watch ad',
+    note: 'The same video we are testing on Meta, TikTok and YouTube Shorts.',
+    sim: 'visual simulation',
+    close: 'Close ad',
   },
 }
 
 export default function VisionAdGallery({ isEs }: { isEs: boolean }) {
   const copy = isEs ? COPY.es : COPY.en
-  const [open, setOpen] = useState<Ad | null>(null)
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
     if (!open) return
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(null)
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
     }
     window.addEventListener('keydown', onKey)
     return () => {
@@ -76,59 +61,61 @@ export default function VisionAdGallery({ isEs }: { isEs: boolean }) {
 
   return (
     <section id="videos" className="relative overflow-hidden bg-[#0C2B25] text-[#F3EEE4]">
-      <div className="mx-auto max-w-[1360px] px-4 py-16 sm:px-6 sm:py-24">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <div className="flex items-center gap-3">
-              <span className="h-px w-10 bg-[#F3EEE4]/30" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#F5B301]">{copy.eyebrow}</span>
-            </div>
-            <h2 className="font-display mt-5 text-[clamp(2.2rem,4.8vw,3.8rem)] font-normal leading-[0.96] tracking-[-0.04em]">
-              {copy.title}
-            </h2>
+      <div className="mx-auto grid max-w-[1360px] items-center gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,400px)_1fr] lg:gap-16">
+        <button
+          onClick={() => setOpen(true)}
+          className="group relative mx-auto w-full max-w-[380px] overflow-hidden rounded-[28px] border border-[#F3EEE4]/12 bg-[#04110F] text-left transition hover:border-[#F5B301]/45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5B301]"
+          aria-label={`${copy.watch} — Noctip`}
+        >
+          <div className="relative aspect-[9/16] overflow-hidden">
+            <img
+              src={AD.poster}
+              alt={isEs ? 'Anuncio de Noctip en carretera nocturna' : 'Noctip ad on a night road'}
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+              loading="lazy"
+              decoding="async"
+            />
+            <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-md transition duration-300 group-hover:scale-110 group-hover:border-[#F5B301] group-hover:bg-[#F5B301] group-hover:text-[#071A18]">
+              <Play size={20} fill="currentColor" className="ml-0.5" />
+            </span>
+            <span className="absolute bottom-3 left-3 rounded-full bg-[#04110F]/70 px-2.5 py-1 font-mono text-[9px] tracking-[0.16em] text-white/60 backdrop-blur-sm">
+              0:25
+            </span>
+            <span className="absolute bottom-3 right-3 rounded-full border border-white/20 bg-black/35 px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.16em] text-white/55 backdrop-blur-sm">
+              {copy.sim}
+            </span>
           </div>
-          <p className="max-w-[330px] text-[12px] leading-[1.7] text-[#F3EEE4]/55">{copy.sub}</p>
+        </button>
+
+        <div>
+          <div className="flex items-center gap-3">
+            <span className="h-px w-10 bg-[#F3EEE4]/30" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#F5B301]">{copy.eyebrow}</span>
+          </div>
+
+          <h2 className="font-display mt-5 text-[clamp(2.2rem,4.8vw,3.8rem)] font-normal leading-[0.96] tracking-[-0.04em]">
+            {copy.title}
+          </h2>
+          <p className="mt-4 max-w-[460px] text-[13.5px] leading-[1.7] text-[#F3EEE4]/60">{copy.sub}</p>
+
+          <ul className="mt-7 space-y-3 border-t border-[#F3EEE4]/12 pt-6">
+            {copy.bullets.map((bullet) => (
+              <li key={bullet} className="flex items-start gap-2.5 text-[12.5px] leading-[1.55] text-[#F3EEE4]/75">
+                <Check size={14} className="mt-0.5 shrink-0 text-[#F5B301]" />
+                {bullet}
+              </li>
+            ))}
+          </ul>
+
+          <button
+            onClick={() => setOpen(true)}
+            className="group mt-8 inline-flex min-h-[54px] items-center gap-2 rounded-full bg-[#F5B301] px-7 py-4 text-[14px] font-bold text-[#071A18] transition hover:-translate-y-0.5 hover:bg-[#FFC72C]"
+          >
+            {copy.play}
+            <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+          </button>
+          <p className="mt-3 max-w-[420px] text-[10px] leading-[1.6] text-[#F3EEE4]/35">{copy.note}</p>
         </div>
-
-        <div className="-mx-4 mt-9 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:px-6 lg:mx-auto lg:grid lg:max-w-[1120px] lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0">
-          {ADS.map((ad) => (
-            <button
-              key={ad.id}
-              onClick={() => setOpen(ad)}
-              className="group relative w-[72%] shrink-0 snap-center overflow-hidden rounded-[24px] border border-[#F3EEE4]/12 bg-[#04110F] text-left transition duration-500 hover:border-[#F5B301]/45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5B301] sm:w-[44%] lg:w-auto"
-              aria-label={`${isEs ? 'Ver vídeo' : 'Watch video'}: ${ad.title}`}
-            >
-              <div className="relative aspect-[9/16] overflow-hidden">
-                <img
-                  src={ad.poster}
-                  alt={`${ad.title} — Nítida Visión`}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                  loading="lazy"
-                  decoding="async"
-                />
-
-                <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-md transition duration-300 group-hover:scale-110 group-hover:border-[#F5B301] group-hover:bg-[#F5B301] group-hover:text-[#071A18]">
-                  <Play size={18} fill="currentColor" className="ml-0.5" />
-                </span>
-              </div>
-
-              <div className="border-t border-[#F3EEE4]/10 px-4 pb-4 pt-3.5">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#F5B301]">
-                    {ad.id} · {ad.label}
-                  </span>
-                  <span className="font-mono text-[9px] tracking-[0.14em] text-[#F3EEE4]/30">0:15</span>
-                </div>
-                <div className="font-display mt-1.5 text-[22px] leading-[0.98] tracking-[-0.03em] text-[#F3EEE4]">
-                  {ad.title}
-                </div>
-                <div className="mt-1.5 text-[11px] leading-[1.5] text-[#F3EEE4]/50">{ad.line}</div>
-              </div>
-            </button>
-          ))}
-        </div>
-
-        <p className="mt-4 text-[10px] uppercase tracking-[0.16em] text-[#F3EEE4]/30">{copy.note}</p>
       </div>
 
       {open && (
@@ -136,14 +123,14 @@ export default function VisionAdGallery({ isEs }: { isEs: boolean }) {
           className="fixed inset-0 z-[100] flex items-center justify-center bg-[#04110F]/95 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
-          aria-label={open.title}
-          onClick={() => setOpen(null)}
+          aria-label={copy.watch}
+          onClick={() => setOpen(false)}
         >
-          <div className="relative w-full max-w-[400px]" onClick={(e) => e.stopPropagation()}>
+          <div className="relative w-full max-w-[400px]" onClick={(event) => event.stopPropagation()}>
             <video
-              key={open.src}
-              src={open.src}
-              poster={open.poster}
+              key={AD.src}
+              src={AD.src}
+              poster={AD.poster}
               className="aspect-[9/16] w-full rounded-[26px] border border-white/10 bg-black object-cover"
               controls
               autoPlay
@@ -151,8 +138,8 @@ export default function VisionAdGallery({ isEs }: { isEs: boolean }) {
               loop
             />
             <button
-              onClick={() => setOpen(null)}
-              className="absolute -top-3 -right-3 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-[#04110F] text-[#F3EEE4] transition hover:border-[#F5B301] hover:text-[#F5B301]"
+              onClick={() => setOpen(false)}
+              className="absolute -right-3 -top-3 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-[#04110F] text-[#F3EEE4] transition hover:border-[#F5B301] hover:text-[#F5B301]"
               aria-label={copy.close}
             >
               <X size={18} />

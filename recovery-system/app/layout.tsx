@@ -31,24 +31,24 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: 'Nítida Visión™ — Gafas con lentes laterales para conducir de noche',
-    template: '%s | Nítida™',
+    default: 'Noctip™ — Gafas con lentes laterales para conducir de noche',
+    template: '%s | Noctip™',
   },
   description:
     'Gafas con lentes laterales que amplían tu campo de visión y filtro amarillo UV400 que reduce el deslumbramiento. Se ponen encima de tus gafas graduadas. Envío gratis, 30 días de prueba y 2 años de garantía.',
   keywords: [
-    'nitida', 'gafas para conducir de noche', 'gafas antideslumbrantes', 'lentes laterales', 'visión periférica',
+    'noctip', 'gafas para conducir de noche', 'gafas antideslumbrantes', 'lentes laterales', 'visión periférica',
     'gafas sobre gafas', 'gafas amarillas', 'UV400', 'night driving glasses', 'anti glare', 'peripheral vision',
   ],
-  authors: [{ name: 'Nítida', url: 'https://noctip.com' }],
-  creator: 'Nítida',
-  publisher: 'Nítida',
+  authors: [{ name: 'Noctip', url: 'https://noctip.com' }],
+  creator: 'Noctip',
+  publisher: 'Noctip',
   metadataBase: new URL('https://noctip.com'),
   openGraph: {
-    title: 'Nítida Visión™ — Ve lo que pasa a los lados',
+    title: 'Noctip™ — Ve lo que pasa a los lados',
     description: 'Gafas con lentes laterales y filtro amarillo UV400. Se ponen encima de tus gafas. Envío gratis, 30 días de prueba y 2 años de garantía.',
     url: 'https://noctip.com',
-    siteName: 'Nítida',
+    siteName: 'Noctip',
     locale: 'es_ES',
     type: 'website',
     images: [
@@ -56,13 +56,13 @@ export const metadata: Metadata = {
         url: 'https://noctip.com/images/vision/og-vision.jpg',
         width: 1200,
         height: 630,
-        alt: 'Nítida Visión — Ve lo que pasa a los lados',
+        alt: 'Noctip — Ve lo que pasa a los lados',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nítida Visión™ — Ve lo que pasa a los lados',
+    title: 'Noctip™ — Ve lo que pasa a los lados',
     description: 'Gafas con lentes laterales y filtro amarillo UV400. Se ponen encima de tus gafas. Envío gratis, 30 días de prueba y 2 años de garantía.',
     images: ['https://noctip.com/images/vision/og-vision.jpg'],
   },

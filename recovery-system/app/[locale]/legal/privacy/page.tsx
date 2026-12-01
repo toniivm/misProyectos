@@ -14,7 +14,7 @@ export default function PrivacyPage(){
         <div className="mx-auto flex max-w-4xl items-center justify-between">
           <Link href={`/${locale}`} className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#14211F]">
             <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#0F766E] text-[13px] font-extrabold leading-none text-[#FFFFFF]">N</span>
-            <span className="hidden sm:block">Nítida</span>
+            <span className="hidden sm:block">Noctip</span>
           </Link>
           <Link href={`/${locale}`} className="flex items-center gap-1.5 text-[13px] text-[#5B6B68] hover:text-[#14211F] transition-colors">
             <ArrowLeft size={14} />
@@ -30,7 +30,7 @@ export default function PrivacyPage(){
         <div className="mt-8 space-y-8 text-[14px] leading-7 text-[#5B6B68]">
           <section>
             <h2 className="text-[18px] font-semibold text-[#14211F] mb-3">{isEs ? '1. Responsable del tratamiento' : '1. Data Controller'}</h2>
-            <p><strong>Nítida</strong> — {isEs ? 'Domicilio: C/ Fernando Vela Nº 18, 28023 Madrid, España. NIF/CIF: [pendiente]. Contacto: hola@noctip.com · Tel: [pendiente +34 911 234 567]' : 'Address: C/ Fernando Vela Nº 18, 28023 Madrid, Spain. NIF/CIF: [pending]. Contact: hola@noctip.com · Tel: [pending +34 911 234 567]'}</p>
+            <p><strong>Noctip</strong> — {isEs ? 'Domicilio: C/ Fernando Vela Nº 18, 28023 Madrid, España. NIF/CIF: [pendiente]. Contacto: hola@noctip.com · Tel: [pendiente +34 911 234 567]' : 'Address: C/ Fernando Vela Nº 18, 28023 Madrid, Spain. NIF/CIF: [pending]. Contact: hola@noctip.com · Tel: [pending +34 911 234 567]'}</p>
           </section>
 
           <section>

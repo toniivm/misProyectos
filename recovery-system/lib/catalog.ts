@@ -55,18 +55,18 @@ export const CATEGORIES: Category[] = [
 export const CATALOG: CatalogProduct[] = [
   {
     slug: 'vision',
-    name: 'Nítida Visión',
-    name_en: 'Nítida Visión',
-    name_es: 'Nítida Visión',
+    name: 'Noctip',
+    name_en: 'Noctip',
+    name_es: 'Noctip',
     category: 'vision',
     price: 24.99,
     comparePrice: 24.99,
     rating: 0,
     reviewCount: 0,
     badge: 'new',
-    shortDescription: 'Más campo de visión. Menos deslumbramiento.',
-    shortDescription_en: 'More field of view. Less glare.',
-    shortDescription_es: 'Más campo de visión. Menos deslumbramiento.',
+    shortDescription: 'El tip para la noche. Más campo, menos deslumbramiento.',
+    shortDescription_en: 'The night tip. More field, less glare.',
+    shortDescription_es: 'El tip para la noche. Más campo, menos deslumbramiento.',
     description:
       'Gafas con lentes laterales que amplían tu visión periférica y lente amarilla UV400 que reduce el resplandor de los faros. Se ponen encima de tus gafas graduadas. Sin instalación.\n\nLa montura envolvente cubre más ángulo que unas gafas normales y las ventanas laterales te dejan ver lo que pasa a los lados sin girar la cabeza. La lente amarilla filtra la luz azul dispersa y suaviza el contraste de la noche.\n\nNo son gafas graduadas ni un dispositivo médico. Incluyen 30 días para probarlas y 2 años de garantía.',
     description_en:
@@ -110,9 +110,9 @@ export const CATALOG: CatalogProduct[] = [
   },
   {
     slug: 'vision-duo',
-    name: 'Nítida Visión — Pack Dúo',
-    name_en: 'Nítida Visión — Duo Pack',
-    name_es: 'Nítida Visión — Pack Dúo',
+    name: 'Noctip — Pack Dúo',
+    name_en: 'Noctip — Duo Pack',
+    name_es: 'Noctip — Pack Dúo',
     category: 'vision',
     price: 39.99,
     comparePrice: 39.99,
@@ -123,11 +123,11 @@ export const CATALOG: CatalogProduct[] = [
     shortDescription_en: 'Two pairs: one for the car, one for home. Save €9.99.',
     shortDescription_es: 'Dos pares: uno para el coche y otro para casa. Ahorras 9,99 €.',
     description:
-      'Pack de 2 pares de Nítida Visión. Uno para el coche y otro para casa, el bolso o para regalar. Mismas lentes laterales, filtro amarillo UV400 y montura que se pone encima de las gafas.',
+      'Pack de 2 pares de Noctip. Uno para el coche y otro para casa, el bolso o para regalar. Mismas lentes laterales, filtro amarillo UV400 y montura que se pone encima de las gafas.',
     description_en:
-      'Pack of 2 Nítida Visión pairs. One for the car and one for home, your bag or to gift. Same side lenses, yellow UV400 filter and fit-over frame.',
+      'Pack of 2 Noctip pairs. One for the car and one for home, your bag or to gift. Same side lenses, yellow UV400 filter and fit-over frame.',
     description_es:
-      'Pack de 2 pares de Nítida Visión. Uno para el coche y otro para casa, el bolso o para regalar. Mismas lentes laterales, filtro amarillo UV400 y montura que se pone encima de las gafas.',
+      'Pack de 2 pares de Noctip. Uno para el coche y otro para casa, el bolso o para regalar. Mismas lentes laterales, filtro amarillo UV400 y montura que se pone encima de las gafas.',
     features: [
       '2 pares completos',
       'Ahorras 9,99 € frente a comprar dos sueltos',
@@ -141,7 +141,7 @@ export const CATALOG: CatalogProduct[] = [
       '2-year warranty on both pairs',
     ],
     specs: {
-      'Contenido': '2 × Nítida Visión',
+      'Contenido': '2 × Noctip',
       'Lentes': 'Amarillas, UV400',
       'Montura': 'Envolvente, sobre gafas',
       'Garantía': '2 años',
@@ -153,9 +153,9 @@ export const CATALOG: CatalogProduct[] = [
   },
   {
     slug: 'vision-trio',
-    name: 'Nítida Visión — Pack Familia',
-    name_en: 'Nítida Visión — Family Pack',
-    name_es: 'Nítida Visión — Pack Familia',
+    name: 'Noctip — Pack Familia',
+    name_en: 'Noctip — Family Pack',
+    name_es: 'Noctip — Pack Familia',
     category: 'vision',
     price: 54.99,
     comparePrice: 54.99,
@@ -166,11 +166,11 @@ export const CATALOG: CatalogProduct[] = [
     shortDescription_en: 'Three pairs: car, home and gift. Save €19.98.',
     shortDescription_es: 'Tres pares: coche, casa y regalo. Ahorras 19,98 €.',
     description:
-      'Pack de 3 pares de Nítida Visión. Tres pares completos para el coche, casa y para regalar. Mismas lentes laterales y filtro amarillo UV400.',
+      'Pack de 3 pares de Noctip. Tres pares completos para el coche, casa y para regalar. Mismas lentes laterales y filtro amarillo UV400.',
     description_en:
-      'Pack of 3 Nítida Visión pairs. Three complete pairs for the car, home and gifting. Same side lenses and yellow UV400 filter.',
+      'Pack of 3 Noctip pairs. Three complete pairs for the car, home and gifting. Same side lenses and yellow UV400 filter.',
     description_es:
-      'Pack de 3 pares de Nítida Visión. Tres pares completos para el coche, casa y para regalar. Mismas lentes laterales y filtro amarillo UV400.',
+      'Pack de 3 pares de Noctip. Tres pares completos para el coche, casa y para regalar. Mismas lentes laterales y filtro amarillo UV400.',
     features: [
       '3 pares completos',
       'Ahorras 19,98 € frente a comprar tres sueltos',
@@ -184,7 +184,7 @@ export const CATALOG: CatalogProduct[] = [
       '2-year warranty on all three pairs',
     ],
     specs: {
-      'Contenido': '3 × Nítida Visión',
+      'Contenido': '3 × Noctip',
       'Lentes': 'Amarillas, UV400',
       'Montura': 'Envolvente, sobre gafas',
       'Garantía': '2 años',

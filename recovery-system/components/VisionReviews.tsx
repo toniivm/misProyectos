@@ -26,7 +26,7 @@ const COPY = {
     titleEmpty: 'Aquí no hay reseñas inventadas.',
     titleSome: 'Lo que dicen quienes ya las tienen.',
     emptyText:
-      'Nítida Visión acaba de salir. Las primeras opiniones aparecerán cuando lleguen los primeros pedidos, con la compra verificada.',
+      'Noctip acaba de salir. Las primeras opiniones aparecerán cuando lleguen los primeros pedidos, con la compra verificada.',
     emptyCardTitle: 'Sé el primero.',
     emptyCardText: 'Solo publicamos opiniones de pedidos pagados. Ni una inventada.',
     rules: [
@@ -36,7 +36,7 @@ const COPY = {
     ],
     write: 'Escribir una reseña',
     noPurchase:
-      'No encontramos un pedido pagado con este email para Nítida Visión. Usa el email con el que compraste, espera unos minutos si acabas de pagar o escríbenos a hola@noctip.com.',
+      'No encontramos un pedido pagado con este email para Noctip. Usa el email con el que compraste, espera unos minutos si acabas de pagar o escríbenos a hola@noctip.com.',
     already: 'Ya has dejado una reseña de este producto. Gracias.',
     done: 'Gracias. Tu reseña ya está publicada.',
     formTitle: 'Tu opinión',
@@ -61,7 +61,7 @@ const COPY = {
     titleEmpty: 'No invented reviews here.',
     titleSome: 'What people who own them say.',
     emptyText:
-      'Nítida Visión has just launched. The first reviews will appear when the first orders arrive, with a verified purchase.',
+      'Noctip has just launched. The first reviews will appear when the first orders arrive, with a verified purchase.',
     emptyCardTitle: 'Be the first.',
     emptyCardText: 'We only publish reviews from paid orders. Not a single made-up one.',
     rules: [
@@ -71,7 +71,7 @@ const COPY = {
     ],
     write: 'Write a review',
     noPurchase:
-      'We could not find a paid order for Nítida Visión with this email. Use the email you bought with, wait a few minutes if you have just paid, or write to hola@noctip.com.',
+      'We could not find a paid order for Noctip with this email. Use the email you bought with, wait a few minutes if you have just paid, or write to hola@noctip.com.',
     already: 'You have already reviewed this product. Thank you.',
     done: 'Thank you. Your review is now published.',
     formTitle: 'Your review',

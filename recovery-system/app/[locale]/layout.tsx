@@ -29,14 +29,14 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
 
   return {
     title: isEs
-      ? 'Gafas con Lentes Laterales para Conducir de Noche | Nítida Visión'
-      : 'Glasses with Side Lenses for Night Driving | Nítida Visión',
+      ? 'Gafas con Lentes Laterales para Conducir de Noche | Noctip'
+      : 'Glasses with Side Lenses for Night Driving | Noctip',
     description: isEs
       ? 'Gafas con lentes laterales que amplían tu campo de visión y filtro amarillo UV400 que reduce el deslumbramiento. Se ponen encima de tus gafas graduadas. Envío gratis, 30 días de prueba y 2 años de garantía.'
       : 'Glasses with side lenses that widen your field of view and a yellow UV400 filter that reduces glare. They fit over your prescription glasses. Free shipping, 30-day trial and 2-year warranty.',
     keywords: isEs
-      ? 'gafas para conducir de noche, gafas antideslumbrantes, lentes laterales, visión periférica, gafas sobre gafas, UV400, nitida'
-      : 'night driving glasses, anti glare glasses, side lenses, peripheral vision, fit over glasses, UV400, nitida',
+      ? 'gafas para conducir de noche, gafas antideslumbrantes, lentes laterales, visión periférica, gafas sobre gafas, UV400, noctip'
+      : 'night driving glasses, anti glare glasses, side lenses, peripheral vision, fit over glasses, UV400, noctip',
     alternates: {
       canonical: `https://noctip.com/${locale}`,
       languages: {
@@ -51,13 +51,13 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
     },
     openGraph: {
       title: isEs
-        ? 'Nítida Visión™ — Ve lo que pasa a los lados'
-        : 'Nítida Visión™ — See what happens to the sides',
+        ? 'Noctip™ — Ve lo que pasa a los lados'
+        : 'Noctip™ — See what happens to the sides',
       description: isEs
         ? 'Gafas con lentes laterales y filtro amarillo UV400. Se ponen encima de tus gafas. Envío gratis, 30 días de prueba y 2 años de garantía.'
         : 'Glasses with side lenses and a yellow UV400 filter. They fit over your glasses. Free shipping, 30-day trial and 2-year warranty.',
       url: 'https://noctip.com',
-      siteName: 'Nítida',
+      siteName: 'Noctip',
       type: 'website',
       locale: isEs ? 'es_ES' : 'en_US',
       images: [
@@ -65,15 +65,15 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
           url: 'https://noctip.com/images/vision/og-vision.jpg',
           width: 1200,
           height: 630,
-          alt: isEs ? 'Nítida Visión — Ve lo que pasa a los lados' : 'Nítida Visión — See what happens to the sides',
+          alt: isEs ? 'Noctip — Ve lo que pasa a los lados' : 'Noctip — See what happens to the sides',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
       title: isEs
-        ? 'Nítida Visión™ — Ve lo que pasa a los lados'
-        : 'Nítida Visión™ — See what happens to the sides',
+        ? 'Noctip™ — Ve lo que pasa a los lados'
+        : 'Noctip™ — See what happens to the sides',
       description: isEs
         ? 'Gafas con lentes laterales y filtro amarillo UV400. Se ponen encima de tus gafas. Envío gratis, 30 días de prueba y 2 años de garantía.'
         : 'Glasses with side lenses and a yellow UV400 filter. They fit over your glasses. Free shipping, 30-day trial and 2-year warranty.',
@@ -103,12 +103,12 @@ export default async function LocaleLayout({children, params}: Props) {
   const organizationJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Nítida',
+    name: 'Noctip',
     url: 'https://noctip.com',
     logo: 'https://noctip.com/favicon.svg',
     description: isEs
-      ? 'Nítida diseña gafas con lentes laterales que amplían el campo de visión y filtran el deslumbramiento. Se ponen encima de tus gafas, con 30 días de prueba y 2 años de garantía.'
-      : 'Nítida designs glasses with side lenses that widen your field of view and cut glare. They fit over your glasses, with a 30-day trial and a 2-year warranty.',
+      ? 'Noctip diseña gafas con lentes laterales que amplían el campo de visión y filtran el deslumbramiento. Se ponen encima de tus gafas, con 30 días de prueba y 2 años de garantía.'
+      : 'Noctip designs glasses with side lenses that widen your field of view and cut glare. They fit over your glasses, with a 30-day trial and a 2-year warranty.',
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
@@ -120,7 +120,7 @@ export default async function LocaleLayout({children, params}: Props) {
   const websiteJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Nítida',
+    name: 'Noctip',
     url: 'https://noctip.com',
     potentialAction: {
       '@type': 'SearchAction',
@@ -133,7 +133,7 @@ export default async function LocaleLayout({children, params}: Props) {
   const storeJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'OnlineStore',
-    name: 'Nítida',
+    name: 'Noctip',
     url: 'https://noctip.com',
     description: isEs
       ? 'Tienda online de gafas para conducir de noche'

@@ -8,10 +8,9 @@ import { usePathname } from 'next/navigation'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 import {
-  ShoppingCart, Menu, X, ChevronDown, User, LogOut,
-  ArrowLeft, PackageCheck, Search, Sparkles, ChevronRight, Wind,
+  ShoppingCart, Menu, X, User, LogOut,
+  ArrowLeft, PackageCheck, Search, Sparkles,
 } from 'lucide-react'
-import { CATALOG } from '../lib/catalog'
 
 interface HeaderProps {
   showBackButton?: boolean
@@ -27,8 +26,6 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
   const auth = useAuth()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [productsOpen, setProductsOpen] = useState(false)
-  const productsRef = useRef<HTMLDivElement>(null)
 
   const switchHref = (() => {
     let p = pathname
@@ -54,16 +51,6 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
       return () => { document.body.style.overflow = prev || '' }
     }
   }, [mobileMenuOpen])
-
-  useEffect(() => {
-    const handleClick = (e: MouseEvent) => {
-      if (productsRef.current && !productsRef.current.contains(e.target as Node)) {
-        setProductsOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handleClick)
-    return () => document.removeEventListener('mousedown', handleClick)
-  }, [])
 
   const FlagES = () => (
     <svg className="w-[22px] h-[15px] rounded-[2px]" viewBox="0 0 750 500" xmlns="http://www.w3.org/2000/svg">
@@ -114,51 +101,10 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
                 </Link>
               )}
 
-              {/* Productos Dropdown */}
-              <div ref={productsRef} className="relative">
-                <button
-                  onClick={() => setProductsOpen(!productsOpen)}
-                  onMouseEnter={() => setProductsOpen(true)}
-                  aria-haspopup="menu"
-                  aria-controls="products-menu"
-                  className="flex items-center gap-1.5 rounded-lg px-4 py-2 text-[13px] font-bold text-[#1a1a1a] hover:bg-[#f5f0eb] transition-all uppercase tracking-wide"
-                  aria-expanded={productsOpen}>
-                  {isEs ? 'Productos' : 'Products'}
-                  <ChevronDown size={13} className={`transition-transform duration-200 text-[#6b7785] ${productsOpen ? 'rotate-180' : ''}`} />
-                </button>
-                <AnimatePresence>
-                  {productsOpen && (
-                    <motion.div
-                      id="products-menu"
-                      role="menu"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 10 }}
-                      transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                      onMouseLeave={() => setProductsOpen(false)}
-                      className="absolute left-0 top-full mt-1 w-[260px] rounded-2xl border border-[#e8e2d8] bg-white p-2 shadow-[0_20px_60px_rgba(0,0,0,0.12)] z-50">
-                      <Link href={`/${locale}/products/vision`} onClick={() => setProductsOpen(false)}
-                        className="flex items-center gap-3 rounded-xl px-4 py-3 text-[13px] font-bold text-[#1a1a1a] hover:bg-[#f5f0eb] transition-colors">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0F766E]/15 text-[#0F766E]">
-                          <Search size={14} />
-                        </span>
-                        {isEs ? 'Ver todos' : 'View all'}
-                      </Link>
-                      <div className="my-1.5 mx-3 h-px bg-[#e8e2d8]" />
-                      {CATALOG.filter((p) => !p.hidden).slice(0, 4).map((product) => (
-                        <Link key={product.slug} href={`/${locale}/products/${product.slug}`} onClick={() => setProductsOpen(false)}
-                          className="flex items-center gap-3 rounded-xl px-4 py-2.5 text-[13px] text-[#4a4a4a] hover:text-[#1a1a1a] hover:bg-[#f5f0eb] transition-colors">
-                          <span className="flex h-7 w-7 items-center justify-center text-[#0F766E]">
-                            {product.icon || <Wind size={14} />}
-                          </span>
-                          <span className="truncate font-medium">{isEs ? (product.name_es ?? product.name) : (product.name_en ?? product.name)}</span>
-                          <ChevronRight size={13} className="ml-auto text-[#6b7785] shrink-0" />
-                        </Link>
-                      ))}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+              <Link href={`/${locale}/products/vision`}
+                className="rounded-lg px-4 py-2 text-[13px] font-bold text-[#1a1a1a] hover:bg-[#f5f0eb] transition-all uppercase tracking-wide">
+                {isEs ? 'El producto' : 'The product'}
+              </Link>
 
               <Link href={`/${locale}/contact`}
                 className="rounded-lg px-4 py-2 text-[13px] font-bold text-[#1a1a1a] hover:bg-[#f5f0eb] transition-all uppercase tracking-wide">
@@ -173,8 +119,8 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
             {/* Center: Logo */}
             <Link href={`/${locale}`} className="group flex shrink-0 items-center gap-2.5 mx-2 sm:mx-4 lg:mx-8">
               <span className="h-1.5 w-1.5 rounded-full bg-[#B64E2E] transition-transform duration-300 group-hover:scale-125" />
-              <span className="font-display text-[26px] leading-none tracking-[-0.04em] text-[#15211D]">Nítida</span>
-              <span className="hidden rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50 sm:inline-block">Visión</span>
+              <span className="font-display text-[26px] leading-none tracking-[-0.04em] text-[#15211D]">Noctip</span>
+              <span className="hidden rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50 sm:inline-block">Night</span>
             </Link>
 
             {/* Right: Actions */}
@@ -252,8 +198,8 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
               <div className="flex items-center justify-between px-6 py-5 border-b border-[#e8e2d8]">
                 <Link href={`/${locale}`} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#B64E2E]" />
-                  <span className="font-display text-[24px] leading-none tracking-[-0.04em] text-[#15211D]">Nítida</span>
-                  <span className="rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50">Visión</span>
+                  <span className="font-display text-[24px] leading-none tracking-[-0.04em] text-[#15211D]">Noctip</span>
+                  <span className="rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50">Night</span>
                 </Link>
                 <button onClick={() => setMobileMenuOpen(false)}
                   className="flex h-12 w-12 items-center justify-center rounded-full text-[#1a1a1a] hover:bg-[#f5f0eb] active:scale-95"
@@ -265,26 +211,14 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
               {/* Mobile Links */}
               <nav className="flex-1 overflow-y-auto px-5 py-6">
                 <div className="mb-2 px-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#6b7785]">
-                  {isEs ? 'Productos' : 'Products'}
+                  {isEs ? 'El producto' : 'The product'}
                 </div>
                 <MobileLink href={`/${locale}/products/vision`} onClick={() => setMobileMenuOpen(false)} delay={0.03}>
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0F766E]/15 text-[#0F766E]">
                     <Search size={16} />
                   </span>
-                  {isEs ? 'Ver todos' : 'View all'}
+                  Noctip
                 </MobileLink>
-                {CATALOG.filter((p) => !p.hidden).slice(0, 4).map((product, idx) => (
-                  <motion.div key={product.slug} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 + idx * 0.04 }}>
-                    <Link href={`/${locale}/products/${product.slug}`} onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center gap-3.5 rounded-xl px-4 py-3.5 text-[14px] text-[#4a4a4a] hover:text-[#1a1a1a] hover:bg-[#f5f0eb] transition-all min-h-[52px]">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0F766E]/10 text-[#0F766E]">
-                        {product.icon || <Wind size={15} />}
-                      </span>
-                      <span className="flex-1 truncate font-semibold">{isEs ? (product.name_es ?? product.name) : (product.name_en ?? product.name)}</span>
-                      <ChevronRight size={16} className="text-[#6b7785] shrink-0" />
-                    </Link>
-                  </motion.div>
-                ))}
 
                 <div className="my-4 mx-2 h-px bg-[#e8e2d8]" />
 
@@ -320,7 +254,7 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
                 <Link href={`/${locale}/products/vision`} onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center justify-center gap-2.5 rounded-full bg-[#0F766E] px-5 py-4 text-[15px] font-extrabold text-white min-h-[56px] active:scale-[0.98] transition-transform shadow-[0_6px_24px_rgba(16,191,216,0.35)]">
                   <Sparkles size={16} />
-                  {isEs ? 'Ver todos los productos' : 'View all products'}
+                  {isEs ? 'Comprar Noctip' : 'Buy Noctip'}
                 </Link>
               </div>
             </motion.div>

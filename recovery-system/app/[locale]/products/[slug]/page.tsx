@@ -12,8 +12,8 @@ export function generateStaticParams() {
 
 const SEO_TITLES: Record<string, { es: string; en: string }> = {
   vision: {
-    es: 'Nítida Visión — Gafas con Lentes Laterales y Filtro Amarillo UV400 para Conducir',
-    en: 'Nítida Visión — Glasses with Side Lenses and Yellow UV400 Filter for Driving',
+    es: 'Noctip — Gafas con Lentes Laterales y Filtro Amarillo UV400 para Conducir',
+    en: 'Noctip — Glasses with Side Lenses and Yellow UV400 Filter for Driving',
   },
 }
 
@@ -40,15 +40,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cp = getCatalogProductBySlug(params.slug);
   if (!cp) return {};
   const isEs = params.locale === 'es';
-  const seoTitle = SEO_TITLES[cp.slug]?.[isEs ? 'es' : 'en'] ?? `${cp.name} — Nítida™`
+  const seoTitle = SEO_TITLES[cp.slug]?.[isEs ? 'es' : 'en'] ?? `${cp.name} — Noctip™`
   const seoDesc = SEO_DESCS[cp.slug]?.[isEs ? 'es' : 'en'] ?? (isEs ? (cp.shortDescription_es ?? cp.shortDescription) : (cp.shortDescription_en ?? cp.shortDescription))
 
   return {
     title: seoTitle,
     description: seoDesc,
     keywords: isEs
-      ? 'gafas para conducir de noche, gafas antideslumbrantes, lentes laterales, visión periférica, gafas sobre gafas, UV400, nitida'
-      : 'night driving glasses, anti glare glasses, side lenses, peripheral vision, fit over glasses, UV400, nitida',
+      ? 'gafas para conducir de noche, gafas antideslumbrantes, lentes laterales, visión periférica, gafas sobre gafas, UV400, noctip'
+      : 'night driving glasses, anti glare glasses, side lenses, peripheral vision, fit over glasses, UV400, noctip',
     alternates: {
       canonical: `https://noctip.com/${params.locale}/products/${params.slug}`,
       languages: {
@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: seoTitle,
       description: seoDesc,
       url: `https://noctip.com/${params.locale}/products/${params.slug}`,
-      siteName: 'Nítida',
+      siteName: 'Noctip',
       type: 'website',
       images: [],
     },
@@ -90,7 +90,7 @@ export default function ProductPage({ params }: Props) {
       : (cp.description_en ?? cp.description),
     brand: {
       '@type': 'Brand',
-      name: 'Nítida',
+      name: 'Noctip',
     },
     image: (cp.images ?? []).map((src) => `https://noctip.com${src}`),
     offers: {
@@ -103,7 +103,7 @@ export default function ProductPage({ params }: Props) {
       availability: 'https://schema.org/InStock',
       seller: {
         '@type': 'Organization',
-        name: 'Nítida',
+        name: 'Noctip',
       },
     },
   };

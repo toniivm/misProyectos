@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face{font-family:'Fraunces';src:url('fonts/Fraunces.ttf') format('truetype');font-weight:100 900}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#04110F;font-family:"Segoe UI",Arial,sans-serif;color:#F3EEE4}
+
+  #stage{position:absolute;inset:0;overflow:hidden;background:#04110F}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #baseC{filter:brightness(.78) contrast(1.14) saturate(.86);transform:scale(1.30);transform-origin:center}
+  #withC{filter:brightness(1.16) contrast(1.02) saturate(1.06);transform:scale(1.01);transform-origin:center}
+  #withLayer{position:absolute;inset:0;overflow:hidden;opacity:0}
+
+  #glare{position:absolute;inset:0;background:radial-gradient(circle at 55% 71%,rgba(255,255,255,.98) 0%,rgba(255,246,220,.58) 7%,rgba(255,236,190,.16) 18%,transparent 40%);pointer-events:none}
+  #vignette{position:absolute;inset:0;box-shadow:inset 0 0 240px 140px rgba(3,12,10,.96);pointer-events:none}
+  #tint{position:absolute;inset:0;background:#F5B301;mix-blend-mode:screen;opacity:.10;pointer-events:none}
+  #dark{position:absolute;inset:0;background:#04110F;opacity:.16;pointer-events:none}
+  #glow{position:absolute;left:50%;top:54%;width:1300px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(245,179,1,.18) 0%,transparent 62%);opacity:0;pointer-events:none}
+
+  #wipe{position:absolute;top:0;bottom:0;width:4px;background:#F5B301;box-shadow:0 0 34px 8px rgba(245,179,1,.55);left:52%;opacity:0}
+
+  #brand{position:absolute;left:58px;top:56px;display:flex;align-items:center;gap:14px;z-index:20}
+  #brand .mark{width:46px;height:46px;border-radius:50%;background:#F5B301;color:#071A18;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:28px}
+  #brand .txt b{display:block;font-size:24px;letter-spacing:.18em;line-height:1}
+  #brand .txt span{display:block;margin-top:6px;font-size:11px;letter-spacing:.22em;color:#F5B301;font-weight:700}
+  #sim{position:absolute;right:58px;top:64px;font-size:11px;font-weight:700;letter-spacing:.2em;color:rgba(243,238,228,.38);text-transform:uppercase}
+
+  .block{position:absolute;left:64px;right:64px;z-index:15;opacity:0}
+  .block .l{display:block;opacity:0}
+  .kicker{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#F5B301;margin-bottom:20px}
+  .kicker::before{content:"";width:42px;height:1px;background:rgba(245,179,1,.6)}
+  h1{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-weight:400;font-size:96px;line-height:.95;letter-spacing:-.045em;text-shadow:0 8px 40px rgba(0,0,0,.55)}
+  h1 em{font-style:italic;color:#F5B301}
+  h1.amber{color:#F5B301}
+  .sub{margin-top:22px;font-size:32px;line-height:1.35;color:rgba(243,238,228,.78);max-width:780px;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+  .pill{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(243,238,228,.28);background:rgba(4,17,15,.42);backdrop-filter:blur(8px);border-radius:999px;padding:12px 22px;font-size:17px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+
+  #b-hook{bottom:280px}
+  #b-problem{top:250px}
+  #b-problem h1{font-size:84px}
+  #b-benefit h1{font-size:92px}
+  #b-feature{bottom:250px}
+  #b-fit{top:270px}
+  #b-fit .pill{display:inline-flex;width:auto}
+  #b-mid .pill{display:inline-flex;width:auto}
+  #b-benefit{bottom:300px}
+  #b-price{top:560px;left:0;right:0;text-align:center}
+  #b-end{top:470px;left:0;right:0;text-align:center}
+  #b-mid{top:210px;left:0;right:0;text-align:center}
+
+  #product{position:absolute;left:50%;top:850px;width:1000px;z-index:14;opacity:0;filter:drop-shadow(0 45px 60px rgba(0,0,0,.65));pointer-events:none}
+
+  .callout{position:absolute;z-index:16;opacity:0}
+  .callout .dot{position:absolute;width:10px;height:10px;border-radius:50%;background:#F5B301;box-shadow:0 0 0 5px rgba(245,179,1,.22)}
+  .callout .line{position:absolute;height:1px;background:rgba(245,179,1,.7)}
+  .callout .lab{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#F5B301;white-space:nowrap}
+  #c1{left:86px;top:902px}
+  #c1 .dot{left:0;top:34px}
+  #c1 .line{left:12px;top:38px;width:150px}
+  #c1 .lab{position:absolute;left:0;top:0}
+  #c2{right:86px;top:1018px;text-align:right}
+  #c2 .dot{right:0;top:34px}
+  #c2 .line{right:12px;top:38px;width:150px}
+  #c2 .lab{position:absolute;right:0;top:0}
+
+  .price{font-family:"Fraunces",Georgia,serif;font-size:178px;line-height:1;letter-spacing:-.02em;text-shadow:0 10px 50px rgba(0,0,0,.5)}
+  .price small{font-family:"Segoe UI",Arial,sans-serif;font-size:26px;font-weight:700;letter-spacing:0;color:rgba(243,238,228,.5);margin-left:16px}
+  .perks{margin-top:26px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+  .perk{border:1px solid rgba(243,238,228,.28);border-radius:999px;padding:12px 20px;font-size:20px;font-weight:700;color:rgba(243,238,228,.86)}
+  .tiny{margin-top:18px;font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,238,228,.4)}
+
+  .ba{position:absolute;bottom:250px;z-index:17;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:11px 18px;border-radius:999px;opacity:0}
+  #ba-sin{left:64px;background:rgba(0,0,0,.55);border:1px solid rgba(243,238,228,.24);color:rgba(243,238,228,.8)}
+  #ba-con{right:64px;background:#F5B301;color:#071A18}
+
+  .endbrand{font-family:"Fraunces",Georgia,serif;font-size:150px;line-height:.9;letter-spacing:-.02em;text-shadow:0 12px 60px rgba(0,0,0,.6)}
+  .endtag{margin-top:18px;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:44px;color:#F5B301}
+  .endurl{margin-top:30px;display:inline-flex;align-items:center;gap:12px;background:#F5B301;color:#071A18;border-radius:999px;padding:20px 34px;font-size:26px;font-weight:800;letter-spacing:.02em}
+  .endperks{margin-top:20px;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,238,228,.42)}
+
+  #grain{position:absolute;inset:0;z-index:30;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E")}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="baseC" width="1080" height="1920"></canvas>
+  <div id="vignette"></div>
+  <div id="glare"></div>
+
+  <div id="withLayer">
+    <canvas id="withC" width="1080" height="1920"></canvas>
+    <div id="tint"></div>
+  </div>
+
+  <div id="dark"></div>
+  <div id="glow"></div>
+  <div id="wipe"></div>
+
+  <div id="brand">
+    <span class="mark">N</span>
+    <span class="txt"><b>NOCTIP</b><span>EL TIP PARA LA NOCHE</span></span>
+  </div>
+  <span id="sim">simulación visual</span>
+
+  <img id="product" src="../public/images/vision/vision-cut.png" alt="">
+
+  <div class="callout" id="c1" data-in="6.9" data-out="9.7">
+    <span class="dot"></span><span class="line"></span><span class="lab">Lente lateral</span>
+  </div>
+  <div class="callout" id="c2" data-in="7.15" data-out="9.7">
+    <span class="dot"></span><span class="line"></span><span class="lab">UV400 · amarillo</span>
+  </div>
+
+  <div class="block" id="b-hook" data-in="0" data-out="3.05">
+    <span class="l kicker">POV · carretera nocturna</span>
+    <h1 class="l">El coche de enfrente<br>te deja <em>a ciegas.</em></h1>
+  </div>
+
+  <div class="block" id="b-problem" data-in="3.25" data-out="6.45">
+    <h1 class="l">No es que veas mal.</h1>
+    <h1 class="l amber"><em>Es que la luz entra directa.</em></h1>
+    <p class="sub l">La pupila se cierra. El lateral desaparece.</p>
+  </div>
+
+  <div class="block" id="b-feature" data-in="6.75" data-out="9.65">
+    <h1 class="l">Lentes laterales.<br><em>Filtro UV400.</em></h1>
+  </div>
+
+  <div class="block" id="b-fit" data-in="9.95" data-out="11.7">
+    <span class="pill l">Sin graduación</span>
+    <h1 class="l" style="margin-top:24px">Se ponen <em>encima</em><br>de tus gafas.</h1>
+  </div>
+
+  <div class="block" id="b-mid" data-in="11.95" data-out="13.85">
+    <span class="pill l">Mira el lateral</span>
+  </div>
+
+  <div class="block" id="b-benefit" data-in="14.1" data-out="16.75">
+    <h1 class="l amber">Más campo.</h1>
+    <h1 class="l"><em>Menos deslumbramiento.</em></h1>
+  </div>
+
+  <div class="block" id="b-price" data-in="17.0" data-out="21.1">
+    <div class="l price">24,99 €<small>IVA incluido</small></div>
+    <div class="l perks">
+      <span class="perk">Envío gratis</span>
+      <span class="perk">30 días de prueba</span>
+      <span class="perk">2 años</span>
+    </div>
+    <div class="l tiny">Tarjeta · PayPal · Bizum</div>
+  </div>
+
+  <div class="block" id="b-end" data-in="21.45" data-out="26">
+    <div class="l endbrand">NOCTIP</div>
+    <div class="l endtag">El tip para la noche</div>
+    <div class="l"><span class="endurl">Pídelas en noctip.com →</span></div>
+    <div class="l endperks">Envío gratis · 30 días · 2 años</div>
+  </div>
+
+  <span class="ba" id="ba-sin" data-in="11.95" data-out="16.8">Sin gafas</span>
+  <span class="ba" id="ba-con" data-in="12.15" data-out="16.8">Con Noctip</span>
+
+  <div id="grain"></div>
+</div>
+
+<script>
+  const FPS = 30
+  const TOTAL = 25
+  const COUNT = FPS * TOTAL
+  const baseC = document.getElementById('baseC')
+  const withC = document.getElementById('withC')
+  const bctx = baseC.getContext('2d')
+  const wctx = withC.getContext('2d')
+  const withLayer = document.getElementById('withLayer')
+  const glare = document.getElementById('glare')
+  const vignette = document.getElementById('vignette')
+  const dark = document.getElementById('dark')
+  const glow = document.getElementById('glow')
+  const wipe = document.getElementById('wipe')
+  const product = document.getElementById('product')
+  const blocks = [...document.querySelectorAll('.block')]
+  const callouts = [...document.querySelectorAll('.callout')]
+  const bas = [...document.querySelectorAll('.ba')]
+
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
+  const ease = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3)
+
+  const frames = []
+  for (let i = 1; i <= COUNT; i++) {
+    const im = new Image()
+    im.src = `frames/f${String(i).padStart(4, '0')}.jpg`
+    frames.push(im)
+  }
+
+  const productImg = document.getElementById('product')
+
+  window.__ready = false
+  Promise.all([
+    ...frames.map((im) => im.decode().catch(() => null)),
+    productImg.decode().catch(() => null),
+  ]).then(() => { window.__ready = true })
+
+  function fadeEl(el, t, inT, outT, stagger = 0.07) {
+    const lines = el.querySelectorAll('.l')
+    if (!lines.length) {
+      const a = clamp((t - inT) / 0.4, 0, 1)
+      const b = clamp((outT - t) / 0.25, 0, 1)
+      el.style.opacity = String(Math.min(ease(a), ease(b)))
+      return
+    }
+    el.style.opacity = '1'
+    lines.forEach((line, i) => {
+      const a = clamp((t - (inT + i * stagger)) / 0.42, 0, 1)
+      const b = clamp((outT - t) / 0.22, 0, 1)
+      const o = Math.min(ease(a), ease(b))
+      line.style.opacity = String(o)
+      line.style.transform = `translateY(${(1 - ease(a)) * 18}px)`
+    })
+  }
+
+  function setBaseStage(stage) {
+    if (stage === 'hook') {
+      baseC.style.filter = 'brightness(.78) contrast(1.14) saturate(.86)'
+      baseC.style.transform = 'scale(1.30)'
+    } else if (stage === 'prod') {
+      baseC.style.filter = 'brightness(.44) contrast(1.06) blur(4px)'
+      baseC.style.transform = 'scale(1.40)'
+    } else if (stage === 'price') {
+      baseC.style.filter = 'brightness(.26) blur(7px)'
+      baseC.style.transform = 'scale(1.24)'
+    } else if (stage === 'end') {
+      baseC.style.filter = 'brightness(.18) blur(10px)'
+      baseC.style.transform = 'scale(1.16)'
+    }
+  }
+
+  window.__seek = (t) => {
+    t = clamp(t, 0, TOTAL)
+    const i = clamp(Math.round(t * FPS), 0, COUNT - 1)
+    const im = frames[i]
+    if (im && im.complete) {
+      bctx.drawImage(im, 0, 0, 1080, 1920)
+      wctx.drawImage(im, 0, 0, 1080, 1920)
+    }
+
+    const isSplit = t >= 11.8 && t < 16.9
+    const stage = t >= 21.35 ? 'end' : t >= 16.9 ? 'price' : (t >= 6.6 && t < 11.8) ? 'prod' : 'hook'
+    setBaseStage(stage)
+
+    withLayer.style.opacity = isSplit ? '1' : '0'
+    glare.style.opacity = String(t < 6.6 ? 1 : 0)
+    vignette.style.boxShadow = isSplit
+      ? 'inset 0 0 110px 24px rgba(3,12,10,.55)'
+      : 'inset 0 0 240px 140px rgba(3,12,10,.96)'
+    dark.style.opacity = t < 11.8 ? '.16' : t < 16.9 ? '0' : '.38'
+    glow.style.opacity = String(t >= 16.9 ? 1 : 0)
+
+    let w = 0
+    if (t >= 11.8) {
+      if (t < 12.15) w = 0
+      else if (t < 13.25) w = 0.52 * ease((t - 12.15) / 1.1)
+      else if (t < 13.85) w = 0.52 + 0.48 * ease((t - 13.25) / 0.6)
+      else w = 1
+    }
+    withLayer.style.clipPath = `inset(0 0 0 ${w * 100}%)`
+    wipe.style.left = `${w * 100}%`
+    wipe.style.opacity = String(t >= 11.95 && t <= 13.9 && w > 0.02 && w < 0.98 ? 1 : 0)
+
+    const price = t >= 16.9 && t < 21.35
+    const end = t >= 21.45
+    let pOp = 0
+    if (t >= 6.75 && t < 11.75) pOp = Math.min(ease(clamp((t - 6.75) / 0.45, 0, 1)), ease(clamp((11.75 - t) / 0.3, 0, 1)))
+    else if (price) pOp = Math.min(ease(clamp((t - 16.9) / 0.4, 0, 1)), ease(clamp((21.35 - t) / 0.3, 0, 1)))
+    else if (end) pOp = ease(clamp((t - 21.45) / 0.5, 0, 1))
+    product.style.opacity = String(pOp)
+    product.style.width = end ? '820px' : price ? '720px' : '1000px'
+    product.style.top = end ? `${1290 + Math.sin(t * 1.8) * 7}px` : price ? `${1300 + Math.sin(t * 1.8) * 6}px` : `${850 + Math.sin(t * 1.8) * 8}px`
+    product.style.transform = `translateX(-50%) rotate(${end ? -5 : -3}deg)`
+
+    for (const el of blocks) {
+      fadeEl(el, t, parseFloat(el.dataset.in), parseFloat(el.dataset.out))
+    }
+    for (const el of callouts) {
+      const a = clamp((t - parseFloat(el.dataset.in)) / 0.35, 0, 1)
+      const b = clamp((parseFloat(el.dataset.out) - t) / 0.25, 0, 1)
+      el.style.opacity = String(Math.min(ease(a), ease(b)))
+    }
+    for (const el of bas) {
+      const a = clamp((t - parseFloat(el.dataset.in)) / 0.3, 0, 1)
+      const b = clamp((parseFloat(el.dataset.out) - t) / 0.25, 0, 1)
+      el.style.opacity = String(Math.min(ease(a), ease(b)))
+    }
+
+    document.getElementById('brand').style.opacity = end ? '0' : '1'
+    document.getElementById('sim').style.opacity = end ? '0' : '1'
+  }
+
+  window.__seek(0)
+</script>
+</body>
+</html>

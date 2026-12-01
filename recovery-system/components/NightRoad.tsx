@@ -31,7 +31,7 @@ export default function NightRoad({ isEs }: { isEs: boolean }) {
         onPointerUp={() => setDragging(false)}
         onPointerCancel={() => setDragging(false)}
         role="group"
-        aria-label={isEs ? 'Comparación del efecto sin gafas y con Nítida Visión' : 'Comparison without glasses and with Nítida Visión'}
+        aria-label={isEs ? 'Comparación del efecto sin gafas y con Noctip' : 'Comparison without glasses and with Noctip'}
       >
         {/* Without glasses: narrower field, blown-out headlight, heavy vignette */}
         <div className="absolute inset-0 overflow-hidden">
@@ -45,7 +45,7 @@ export default function NightRoad({ isEs }: { isEs: boolean }) {
           <div className="absolute inset-0 shadow-[inset_0_0_150px_90px_rgba(4,17,15,0.94)]" />
         </div>
 
-        {/* With Nítida Visión: wider field, yellow filter, softer vignette */}
+        {/* With Noctip: wider field, yellow filter, softer vignette */}
         <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
           <img
             src="/images/vision/vision-night.jpg"
@@ -69,7 +69,7 @@ export default function NightRoad({ isEs }: { isEs: boolean }) {
           {isEs ? 'sin gafas' : 'without glasses'}
         </span>
         <span className="absolute bottom-3 right-3 rounded-full bg-[#F5B301] px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.14em] text-[#071A18]">
-          {isEs ? 'con Nítida Visión' : 'with Nítida Visión'}
+          {isEs ? 'con Noctip' : 'with Noctip'}
         </span>
         <span className="absolute right-3 top-3 rounded-full border border-white/20 bg-black/35 px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.16em] text-white/55 backdrop-blur-sm">
           {isEs ? 'simulación' : 'simulation'}

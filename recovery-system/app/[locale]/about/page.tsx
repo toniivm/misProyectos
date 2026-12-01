@@ -68,8 +68,8 @@ export default function AboutPage() {
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-7 text-[#5B6B68]">
             {isEs
-              ? 'Somos una marca pequeña e independiente con una idea clara: quitar fricción a lo que haces cada día. Empezamos con Nítida Visión, unas gafas con lentes laterales que amplían el campo de visión y filtran el deslumbramiento. Sin inversores, sin juntas directivas y sin márgenes inflados.'
-              : 'We are a small, independent brand with one clear idea: remove friction from everyday tasks. We start with Nítida Visión, glasses with side lenses that widen your field of view and cut glare. No investors, no board meetings, no inflated margins.'}
+              ? 'Somos una marca pequeña e independiente con una idea clara: quitar fricción a lo que haces cada día. Empezamos con Noctip, unas gafas con lentes laterales que amplían el campo de visión y filtran el deslumbramiento. Sin inversores, sin juntas directivas y sin márgenes inflados.'
+              : 'We are a small, independent brand with one clear idea: remove friction from everyday tasks. We start with Noctip, glasses with side lenses that widen your field of view and cut glare. No investors, no board meetings, no inflated margins.'}
           </p>
         </motion.div>
 

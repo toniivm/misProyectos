@@ -1,67 +1,46 @@
-# Nítida Visión — kit de anuncios
+# Noctip — anuncio principal
 
-## Archivos
+## Archivo
 
-| Archivo | Formato | Hook |
+| Archivo | Formato | Duración | Qué es |
+|---|---|---|---|
+| `noctip-9x16.mp4` | 1080×1920 · H.264 + AAC | 25 s | Anuncio principal, con voz en off y música |
+| `noctip-static-1080x1350.jpg` | 1080×1350 | — | Estático para feed |
+| `noctip-ad.html` | — | — | Fuente editable del anuncio |
+| `audio/vo-es.mp3` | — | 24,2 s | Voz en off en español |
+| `audio/music.mp3` | — | 25 s | Música original |
+
+## Estructura
+
+| Tiempo | Plano | Texto |
 |---|---|---|
-| `nitida-vision-a.mp4` | 1080×1920 · 15 s | El faro de enfrente te deja a ciegas |
-| `nitida-vision-b.mp4` | 1080×1920 · 15 s | ¿Llevas gafas? Estas se ponen encima |
-| `nitida-vision-c.mp4` | 1080×1920 · 15 s | Los caballos ven casi 360°. Tú, más |
-| `nitida-vision-static-1080x1350.jpg` | 1080×1350 | El faro de enfrente te deja a ciegas |
-| `../public/videos/vision-effect.mp4` | 1600×900 | Antes/después para la web |
+| 0-3 s | POV nocturno, faro que deslumbra | El coche de enfrente te deja a ciegas |
+| 3-6,5 s | Mismo plano, pupila cerrada | No es que veas mal: es que la luz entra directa |
+| 6,6-9,7 s | Producto grande, lentes laterales | Lentes laterales · Filtro UV400 |
+| 9,9-11,7 s | Producto, montura | Se ponen encima de tus gafas |
+| 11,8-14 s | Barrido antes/después | Mira el lateral |
+| 14-16,8 s | Vista amplia con filtro | Más campo · Menos deslumbramiento |
+| 17-21,2 s | Precio y garantías | 24,99 € · Envío gratis · 30 días |
+| 21,4-25 s | Cierre de marca | Noctip · El tip para la noche · noctip.com |
 
-Los tres verticales también están servidos en la web:
-`/videos/ads/nitida-vision-a.mp4`, `-b.mp4`, `-c.mp4`, con portadas en
-`/images/vision/ads/ad-a.jpg`, `ad-b.jpg` y `ad-c.jpg`. Se muestran en la
-sección **"Tres formas de verlo"** de la home y de la ficha de producto.
+La voz dice el precio, el envío y la URL. El vídeo no promete visión nocturna: la etiqueta **simulación visual** está arriba a la derecha durante todo el anuncio.
 
-Textos, bios y calendario de publicación para YouTube Shorts y TikTok:
-`../social/README-social.md`.
+## Cómo se hizo
 
-Los tres vídeos usan el mismo efecto: carretera nocturna real, sin gafas solo el centro, con gafas entra la farola y el arcén. Etiquetados como **simulación visual**.
+- Metraje real de carretera nocturna (Pexels), a 1080×1920.
+- Producto recortado sobre el metraje, sin manos falsas ni montajes que engañen.
+- Voz en off en español de España (ElevenLabs).
+- Música original generada para el corte.
+- Render frame a frame a 30 fps, sin depender de la velocidad del navegador.
 
-## Texto principal (Meta)
+## Por qué este formato
 
-**Versión problema**
-> El faro del coche de enfrente te deja a ciegas. No es que veas mal: es que la luz entra directa y los laterales se quedan fuera.
-> Nítida Visión lleva lentes laterales y filtro amarillo UV400. Se pone encima de tus gafas. Nada que instalar.
-> 24,99 € · Envío gratis · 30 días de prueba.
-
-**Versión gafas graduadas**
-> ¿Llevas gafas? Estas se ponen encima. Sin graduación, sin quitar las tuyas.
-> Más campo de visión y menos deslumbramiento para conducir de noche.
-> 24,99 € · Envío gratis · 30 días de prueba.
-
-**Versión curiosidad**
-> Los caballos ven casi 360°. Tú no necesitas tanto: necesitas ver lo que pasa a los lados.
-> Lentes laterales + filtro amarillo UV400. Encima de tus gafas.
-> 24,99 € · Envío gratis · 30 días de prueba.
-
-## Titulares
-
-- Ve lo que pasa a los lados.
-- Más campo. Menos deslumbramiento.
-- La noche te enseña solo el centro.
-- Se ponen encima de tus gafas.
-- Como un caballo. Pero en tu coche.
-
-## Descripción
-
-Gafas con lentes laterales y filtro amarillo UV400. Se colocan sobre las gafas graduadas. No son visión nocturna ni un dispositivo médico. 30 días para probarlas y 2 años de garantía.
-
-## Plan de test
-
-- 3 anuncios, mismo presupuesto: **20 €/día** repartidos.
-- España, 35-65, amplio. Sin intereses cerrados al principio.
-- 3-4 días o 1.000 impresiones por anuncio.
-- Mata el que pase de **15 € de CPA** sin ventas.
-- Escala el que quede por debajo de **10 €**.
-- Empieza con el hook A (dolor) y el B (gafas graduadas). El C es para probar curiosidad.
+Los anuncios que aguantan en Meta y TikTok en esta categoría no son carteles: son demostración. Primer segundo con el problema real, tres segundos de producto, un antes/después claro y el precio al final. El nuestro enseña el efecto dos veces, dice lo que no hace y cierra con una sola llamada a la acción.
 
 ## Reglas
 
-- No decir “visión nocturna” como si fuera un dispositivo.
+- No decir “visión nocturna”.
 - No decir que sustituye a las gafas graduadas.
-- No inventar reseñas ni descuentos.
-- Mantener la etiqueta “simulación visual” en el creativo.
-- La web promete 5-9 días laborables: confirmarlo con el proveedor antes de escalar.
+- Mantener la etiqueta de simulación.
+- No inventar reseñas, descuentos ni stock.
+- No cambiar el precio del cierre sin cambiarlo también en la web y en el backend.

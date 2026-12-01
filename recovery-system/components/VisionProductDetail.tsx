@@ -30,7 +30,7 @@ const GALLERY = [
 const COPY = {
   es: {
     breadcrumb: 'Visión al volante',
-    eyebrow: 'NÍTIDA VISIÓN · UV400',
+    eyebrow: 'NOCTIP · UV400',
     titleA: 'Ve lo que pasa',
     titleB: 'a los lados.',
     sub: 'Gafas con lentes laterales que amplían tu campo de visión y filtran el deslumbramiento. Se ponen encima de tus gafas. Nada que instalar.',
@@ -85,7 +85,7 @@ const COPY = {
   },
   en: {
     breadcrumb: 'Vision on the road',
-    eyebrow: 'NÍTIDA VISIÓN · UV400',
+    eyebrow: 'NOCTIP · UV400',
     titleA: 'See what happens',
     titleB: 'to the sides.',
     sub: 'Glasses with side lenses that widen your field of view and cut glare. They fit over your own glasses. Nothing to install.',
@@ -161,7 +161,7 @@ export default function VisionProductDetail() {
   const addToCart = (goCheckout = false) => {
     add({
       slug: selected.slug,
-      name: selected.qty === 1 ? 'Nítida Visión' : `Nítida Visión — Pack ${selected.qty}`,
+      name: selected.qty === 1 ? 'Noctip' : `Noctip — Pack ${selected.qty}`,
       price: selected.price,
       icon: '',
     })
@@ -196,7 +196,7 @@ export default function VisionProductDetail() {
                     <div className="absolute inset-x-[-10%] bottom-[22%] h-[2px] bg-[repeating-linear-gradient(90deg,#F3EEE4_0_24px,transparent_24px_48px)] opacity-25" />
                     <img
                       src="/images/vision/vision-cut.png"
-                      alt={isEs ? 'Nítida Visión, gafas con lentes laterales amarillas' : 'Nítida Visión glasses with yellow side lenses'}
+                      alt={isEs ? 'Noctip, gafas con lentes laterales amarillas' : 'Noctip glasses with yellow side lenses'}
                       className="relative z-[2] w-[98%] rotate-[-3deg] drop-shadow-[0_30px_45px_rgba(0,0,0,0.5)]"
                     />
                     <span className="absolute left-5 top-5 z-[3] rounded-full border border-[#F3EEE4]/20 bg-[#071A18]/55 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#F3EEE4]/70 backdrop-blur-sm">
@@ -204,7 +204,7 @@ export default function VisionProductDetail() {
                     </span>
                   </>
                 ) : (
-                  <img src={active.src} alt="Nítida Visión" className="h-full w-full object-cover" />
+                  <img src={active.src} alt="Noctip" className="h-full w-full object-cover" />
                 )}
               </div>
 
@@ -365,7 +365,7 @@ export default function VisionProductDetail() {
                 playsInline
                 preload="metadata"
                 poster="/images/vision/vision-night.jpg"
-                aria-label={isEs ? 'Nítida Visión en carretera' : 'Nítida Visión on the road'}
+                aria-label={isEs ? 'Noctip en carretera' : 'Noctip on the road'}
               >
                 <source src="/videos/vision-effect.mp4" type="video/mp4" />
               </video>
@@ -458,8 +458,8 @@ export default function VisionProductDetail() {
 
           <p className="mt-4 text-[10px] leading-relaxed text-[#15211D]/45">
             {isEs
-              ? 'Simulación visual del efecto. Nítida Visión no es visión nocturna ni un dispositivo médico y no sustituye a tus gafas graduadas.'
-              : 'Visual simulation of the effect. Nítida Visión is not night vision or a medical device and does not replace your prescription glasses.'}
+              ? 'Simulación visual del efecto. Noctip no es visión nocturna ni un dispositivo médico y no sustituye a tus gafas graduadas.'
+              : 'Visual simulation of the effect. Noctip is not night vision or a medical device and does not replace your prescription glasses.'}
           </p>
         </div>
       </main>

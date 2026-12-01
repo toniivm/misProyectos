@@ -50,7 +50,7 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-4 space-y-5">
             <div className="flex items-center gap-2.5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#B64E2E]" />
-              <span className="font-display text-[26px] leading-none tracking-[-0.04em] text-[#15211D]">Nítida</span>
+              <span className="font-display text-[26px] leading-none tracking-[-0.04em] text-[#15211D]">Noctip</span>
               <span className="rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50">Visión</span>
             </div>
             <p className="max-w-sm text-[12px] sm:text-[13px] leading-[1.7] text-[#6b7785]">
@@ -208,7 +208,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-6 flex flex-col gap-3 border-t border-[#e8e2d8] pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[10px] text-[#9a9a9a]">
-            &copy; {new Date().getFullYear()} Nítida&trade;. {isEs ? 'Todos los derechos reservados.' : 'All rights reserved.'}
+            &copy; {new Date().getFullYear()} Noctip&trade;. {isEs ? 'Todos los derechos reservados.' : 'All rights reserved.'}
           </p>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1.5 rounded-lg border border-[#e8e2d8] bg-white px-2.5 py-1">

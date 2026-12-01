@@ -26,7 +26,7 @@ export default function LegalNoticePage() {
         </div>
         <div className="flex gap-2">
           <span className="text-[#3E4F4B] font-medium w-48 shrink-0">{isEs ? 'Denominación comercial:' : 'Trading name:'}</span>
-          <span>Nítida™</span>
+          <span>Noctip™</span>
         </div>
         <div className="flex gap-2">
           <span className="text-[#3E4F4B] font-medium w-48 shrink-0">{isEs ? 'Domicilio:' : 'Address:'}</span>

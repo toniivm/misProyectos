@@ -22,13 +22,13 @@ const eur = (n: number) => n.toFixed(2).replace('.', ',') + ' €'
 
 const COPY = {
   es: {
-    eyebrow: 'Nº 01 — Visión panorámica',
+    eyebrow: 'Noctip — El tip para la noche',
     titleA: 'Ve lo que',
     titleB: 'pasa a',
     titleC: 'los lados.',
     sub: 'Gafas con lentes laterales que amplían tu campo de visión y filtran el deslumbramiento. Se ponen encima de tus gafas. Nada que instalar.',
     meta: 'Lentes laterales · Antideslumbrante · UV400 · Sobre gafas',
-    cta: 'Comprar Nítida Visión',
+    cta: 'Comprar Noctip',
     secondary: 'Ver cómo funciona',
     priceNote: 'IVA incluido · Envío gratis',
     choose: 'Elige tu pack',
@@ -62,7 +62,7 @@ const COPY = {
     effectTitle: 'Póntelas. Mira.',
     effectSub: 'El gesto dura un segundo. La diferencia, toda la noche.',
     fovWithout: 'Sin gafas',
-    fovWith: 'Con Nítida Visión',
+    fovWith: 'Con Noctip',
     detailLabel: 'El detalle',
     detailTitle: 'Lo que no se ve en la foto.',
     details: [
@@ -71,9 +71,9 @@ const COPY = {
       { n: '03', img: '/images/vision/vision-detail-night.jpg', title: 'Se pone encima', text: 'Montura grande y ligera, compatible con tus gafas graduadas.', dark: false },
     ],
     compareLabel: 'La comparativa',
-    compareTitle: 'Gafas de sol normales o Nítida Visión.',
+    compareTitle: 'Gafas de sol normales o Noctip.',
     compareIntro: 'No es cuestión de moda. Es cuestión de lo que entra en tu campo de visión.',
-    compareHead: ['', 'Nítida Visión', 'Gafas normales'],
+    compareHead: ['', 'Noctip', 'Gafas normales'],
     compareRows: [
       ['Amplía la visión lateral', true, false],
       ['Filtra el deslumbramiento', true, 'Parcial'],
@@ -99,20 +99,20 @@ const COPY = {
       ['¿Cuánto tarda el envío?', 'Preparamos el pedido en 24 horas laborables. La entrega suele tardar entre 5 y 9 días laborables con seguimiento.'],
       ['¿Puedo devolverlas?', 'Sí. Tienes 30 días desde la entrega. Nos escribes y te indicamos cómo devolverlas.'],
     ],
-    finalLabel: 'Nítida Visión',
+    finalLabel: 'Noctip',
     finalTitle: 'Esta noche, ve más.',
     finalSub: 'Lentes laterales · Filtro amarillo UV400 · Se pone sobre tus gafas.',
     finalCta: 'Comprar ahora',
     reviewsNote: 'Producto nuevo. Aún no hay reseñas: las que veas aquí serán de compras reales.',
   },
   en: {
-    eyebrow: 'No. 01 — Panoramic vision',
+    eyebrow: 'Noctip — The night tip',
     titleA: 'See what',
     titleB: 'happens to',
     titleC: 'the sides.',
     sub: 'Glasses with side lenses that widen your field of view and cut glare. They fit over your own glasses. Nothing to install.',
     meta: 'Side lenses · Anti-glare · UV400 · Fit over glasses',
-    cta: 'Buy Nítida Visión',
+    cta: 'Buy Noctip',
     secondary: 'See how it works',
     priceNote: 'VAT included · Free shipping',
     choose: 'Choose your pack',
@@ -146,7 +146,7 @@ const COPY = {
     effectTitle: 'Put them on. Look.',
     effectSub: 'The gesture takes a second. The difference lasts all night.',
     fovWithout: 'Without glasses',
-    fovWith: 'With Nítida Visión',
+    fovWith: 'With Noctip',
     detailLabel: 'The detail',
     detailTitle: 'What the photo does not show.',
     details: [
@@ -155,9 +155,9 @@ const COPY = {
       { n: '03', img: '/images/vision/vision-detail-night.jpg', title: 'Fits over', text: 'Large, lightweight frame compatible with your prescription glasses.', dark: false },
     ],
     compareLabel: 'The comparison',
-    compareTitle: 'Normal sunglasses or Nítida Visión.',
+    compareTitle: 'Normal sunglasses or Noctip.',
     compareIntro: 'It is not about fashion. It is about what enters your field of view.',
-    compareHead: ['', 'Nítida Visión', 'Normal glasses'],
+    compareHead: ['', 'Noctip', 'Normal glasses'],
     compareRows: [
       ['Widens side vision', true, false],
       ['Filters glare', true, 'Partial'],
@@ -183,7 +183,7 @@ const COPY = {
       ['How long does shipping take?', 'We prepare the order within 24 working hours. Delivery usually takes 5 to 9 working days with tracking.'],
       ['Can I return them?', 'Yes. You have 30 days from delivery. Write to us and we will tell you how to return them.'],
     ],
-    finalLabel: 'Nítida Visión',
+    finalLabel: 'Noctip',
     finalTitle: 'Tonight, see more.',
     finalSub: 'Side lenses · Yellow UV400 filter · Fits over your glasses.',
     finalCta: 'Buy now',
@@ -210,7 +210,7 @@ export default function NitidaVisionHome() {
   const buy = () => {
     add({
       slug: selected.slug,
-      name: selected.qty === 1 ? 'Nítida Visión' : `Nítida Visión — Pack ${selected.qty}`,
+      name: selected.qty === 1 ? 'Noctip' : `Noctip — Pack ${selected.qty}`,
       price: selected.price,
       icon: '',
     })
@@ -269,7 +269,7 @@ export default function NitidaVisionHome() {
                 <div className="absolute inset-x-[-10%] bottom-[12%] h-[2px] bg-[repeating-linear-gradient(90deg,#F3EEE4_0_24px,transparent_24px_48px)] opacity-25" />
                 <img
                   src="/images/vision/vision-cut.png"
-                  alt={isEs ? 'Nítida Visión, gafas con lentes laterales amarillas' : 'Nítida Visión glasses with yellow side lenses'}
+                  alt={isEs ? 'Noctip, gafas con lentes laterales amarillas' : 'Noctip glasses with yellow side lenses'}
                   className="absolute bottom-[18%] left-[2%] w-[96%] rotate-[-3deg] drop-shadow-[0_35px_45px_rgba(0,0,0,0.45)]"
                   loading="eager"
                 />
@@ -501,7 +501,7 @@ export default function NitidaVisionHome() {
                   playsInline
                   preload="metadata"
                   poster="/images/vision/vision-night.jpg"
-                  aria-label={isEs ? 'Efecto de Nítida Visión al ponértelas' : 'Nítida Visión effect when you put them on'}
+                  aria-label={isEs ? 'Efecto de Noctip al ponértelas' : 'Noctip effect when you put them on'}
                 >
                   <source src="/videos/vision-effect.mp4" type="video/mp4" />
                 </video>
@@ -601,7 +601,7 @@ export default function NitidaVisionHome() {
                 <div className="text-center">
                   <ShieldCheck size={26} className="mx-auto" />
                   <div className="font-display mt-2 text-[17px] leading-tight">{copy.guaranteeSeal}</div>
-                  <div className="mt-1 text-[8px] font-bold uppercase tracking-[0.24em] text-[#071A18]/55">Nítida</div>
+                  <div className="mt-1 text-[8px] font-bold uppercase tracking-[0.24em] text-[#071A18]/55">Noctip</div>
                 </div>
               </div>
             </div>
@@ -659,7 +659,7 @@ export default function NitidaVisionHome() {
               <div className="absolute left-1/2 top-1/2 h-[80%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F5B301]" />
               <img
                 src="/images/vision/vision-cut.png"
-                alt="Nítida Visión"
+                alt="Noctip"
                 className="absolute left-1/2 top-1/2 w-[108%] max-w-none -translate-x-1/2 -translate-y-1/2 rotate-[-4deg] drop-shadow-[0_30px_50px_rgba(0,0,0,0.45)]"
                 loading="lazy"
               />
