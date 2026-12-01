@@ -181,7 +181,8 @@ export default function VisionReviews({ isEs }: { isEs: boolean }) {
 
   const list = reviews ?? []
   const visible = showAll ? list : list.slice(0, 6)
-  const isEmpty = reviews !== null && list.length === 0
+  // Start from the honest empty state: it is the real state until a review arrives.
+  const isEmpty = list.length === 0
 
   const sendReview = async () => {
     const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())
