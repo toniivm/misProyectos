@@ -54,3 +54,9 @@ firebase-debug.log
 .firebase/
 recovery-system/.env.production
 nul
+
+# Referencias de terceros (no se suben)
+recovery-system/ads/refs/*.mp4
+recovery-system/ads/refs/frames/
+recovery-system/ads/raw-b/*.mp4
+recovery-system/ads/raw-b/*.mov
