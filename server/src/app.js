@@ -238,6 +238,7 @@ const envOrigins = (process.env.CORS_ORIGIN || process.env.CORS_ORIGINS || '')
 const allowedOrigins = Array.from(new Set([...defaultOrigins, ...envOrigins]));
 
 app.use(helmet({ 
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
   crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
   contentSecurityPolicy: {
     directives: {

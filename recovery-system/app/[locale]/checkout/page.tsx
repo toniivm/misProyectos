@@ -474,6 +474,7 @@ export default function CheckoutPage() {
       </header>
 
       <div className="mx-auto max-w-6xl px-3 sm:px-5 py-4 sm:py-8 lg:py-10">
+        <h1 className="sr-only">{t('title')}</h1>
         {/* Progress indicator */}
         <div className="mb-5 sm:mb-8">
           <div className="flex items-center justify-center gap-0">

@@ -28,9 +28,11 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   const isEs = locale === 'es';
 
   return {
-    title: isEs
-      ? 'Gafas con Lentes Laterales para Conducir de Noche | Noctip'
-      : 'Glasses with Side Lenses for Night Driving | Noctip',
+    title: {
+      absolute: isEs
+        ? 'Gafas con Lentes Laterales para Conducir de Noche | Noctip™'
+        : 'Glasses with Side Lenses for Night Driving | Noctip™',
+    },
     description: isEs
       ? 'Gafas con lentes laterales que amplían tu campo de visión y filtro amarillo UV400 que reduce el deslumbramiento. Se ponen encima de tus gafas graduadas. Envío gratis, 30 días de prueba y 2 años de garantía.'
       : 'Glasses with side lenses that widen your field of view and a yellow UV400 filter that reduces glare. They fit over your prescription glasses. Free shipping, 30-day trial and 2-year warranty.',

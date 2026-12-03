@@ -38,15 +38,19 @@ function reducer(state: CartState, action: Action): CartState {
   switch (action.type) {
     case 'HYDRATE': {
       // Validate prices against current catalog and enforce max quantity
-      const validated = action.items.map((item) => {
-        const catalogProduct = getCatalogProductBySlug(item.slug);
-        const currentPrice = catalogProduct?.price ?? item.price;
-        return {
-          ...item,
-          price: currentPrice,
-          quantity: Math.min(item.quantity, MAX_QUANTITY),
-        };
-      });
+      const validated = action.items
+        // Drop items that no longer exist in the catalog (old products, renamed slugs)
+        .filter((item) => Boolean(item && typeof item.slug === 'string' && getCatalogProductBySlug(item.slug)))
+        .map((item) => {
+          const catalogProduct = getCatalogProductBySlug(item.slug)!;
+          const qty = Number.isFinite(item.quantity) ? Math.floor(item.quantity) : 1;
+          return {
+            ...item,
+            name: catalogProduct.name,
+            price: catalogProduct.price,
+            quantity: Math.min(Math.max(qty, 1), MAX_QUANTITY),
+          };
+        });
       return { ...state, items: validated };
     }
     case 'ADD': {
