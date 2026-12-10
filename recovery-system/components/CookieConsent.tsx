@@ -74,7 +74,7 @@ export default function CookieConsent() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-          className="fixed bottom-0 left-0 right-0 z-50 p-2 sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-md sm:p-0"
+          className="fixed bottom-[84px] left-2 right-2 z-50 p-0 sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-md"
         >
           <div className="mx-auto max-w-3xl rounded-xl border border-[#15211D]/12 bg-[#F3EEE4]/97 px-3 py-2.5 shadow-[0_18px_40px_rgba(21,33,29,0.14)] backdrop-blur-xl sm:px-5 sm:py-4">
             <div className="flex items-center gap-3">
