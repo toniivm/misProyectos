@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peluquería Marta · Oviedo</title>
+<style>
+  :root{--ink:#1d1a17;--cream:#f6f1e7;--warm:#c96f4a;--soft:#e9dfd0;--muted:#6f655c}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--cream);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:520px;margin:0 auto;padding:0 22px}
+  header{border-bottom:1px solid var(--soft);background:rgba(246,241,231,.92);position:sticky;top:0;backdrop-filter:blur(10px);z-index:5}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .brand{font-weight:800;letter-spacing:-.02em;font-size:17px}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  .call{font-size:12px;font-weight:700;text-decoration:none;border:1px solid var(--ink);border-radius:999px;padding:8px 12px}
+  .hero{padding:46px 0 28px}
+  .eyebrow{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--warm)}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:46px;line-height:.98;letter-spacing:-.04em;margin:12px 0 0}
+  h1 em{font-style:italic;color:var(--warm)}
+  .lead{margin:14px 0 0;color:#4b443d;font-size:15px;max-width:34ch}
+  .cta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none}
+  .btn.primary{background:var(--ink);color:var(--cream)}
+  .btn.ghost{border:1px solid rgba(29,26,23,.25);color:var(--ink)}
+  .hours{display:flex;gap:14px;margin-top:18px;font-size:12px;color:var(--muted)}
+  .hours b{color:var(--ink)}
+  .cards{display:grid;gap:10px;padding:10px 0 8px}
+  .card{background:#fffdf8;border:1px solid var(--soft);border-radius:16px;padding:16px 16px 14px}
+  .card .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .card h3{font-size:15px;letter-spacing:-.01em}
+  .card .price{font-weight:800;font-size:15px;color:var(--warm);white-space:nowrap}
+  .card p{color:var(--muted);font-size:12.5px;margin-top:4px}
+  h2{font-family:Georgia,serif;font-weight:400;font-size:30px;letter-spacing:-.03em;margin:30px 0 10px}
+  .about p{color:#4b443d;font-size:14px}
+  .reviews{display:grid;gap:10px;margin-top:12px}
+  .review{background:#fffdf8;border:1px solid var(--soft);border-radius:14px;padding:14px}
+  .review p{font-size:13.5px;color:#3f3832}
+  .review span{display:block;margin-top:8px;font-size:11px;color:var(--muted)}
+  .stars{color:var(--warm);font-size:12px;letter-spacing:2px}
+  .book{background:var(--ink);color:var(--cream);border-radius:22px;padding:26px 22px;margin:30px 0}
+  .book h2{color:var(--cream);margin:0 0 8px}
+  .book p{color:rgba(246,241,231,.72);font-size:13.5px}
+  .book .btn{background:var(--cream);color:var(--ink);margin-top:16px;width:100%}
+  .map{height:120px;border-radius:16px;background:
+    linear-gradient(90deg,rgba(29,26,23,.06) 1px,transparent 1px) 0 0/34px 34px,
+    linear-gradient(rgba(29,26,23,.06) 1px,transparent 1px) 0 0/34px 34px,
+    #efe7da;
+    display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);border:1px solid var(--soft)}
+  footer{padding:26px 0 40px;color:var(--muted);font-size:11.5px;border-top:1px solid var(--soft);margin-top:30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">Peluquería Marta<small>Oviedo · desde 1998</small></div>
+    <a class="call" href="tel:+34980000000">Llamar</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Corte · Color · Peinado</div>
+    <h1>Tu pelo, en manos <em>de siempre.</em></h1>
+    <p class="lead">Sin prisas y sin sorpresas. Cita en dos minutos, café mientras esperas.</p>
+    <div class="cta">
+      <a class="btn primary" href="#cita">Pedir cita</a>
+      <a class="btn ghost" href="#servicios">Ver precios</a>
+    </div>
+    <div class="hours">
+      <div><b>Mar-Vie</b><br>9:30-19:00</div>
+      <div><b>Sábado</b><br>9:00-14:00</div>
+      <div><b>Domingo</b><br>Cerrado</div>
+    </div>
+  </section>
+
+  <section id="servicios" class="cards">
+    <div class="card"><div class="row"><h3>Corte y peinado</h3><span class="price">18 €</span></div><p>Lavado, corte y secado. 45 minutos.</p></div>
+    <div class="card"><div class="row"><h3>Color completo</h3><span class="price">42 €</span></div><p>Color, matiz y tratamiento. 90 minutos.</p></div>
+    <div class="card"><div class="row"><h3>Mechas y balayage</h3><span class="price">55 €</span></div><p>Desde 55 € según largo. Presupuesto sin compromiso.</p></div>
+  </section>
+
+  <section class="about">
+    <h2>Marta, y 27 años de tijera.</h2>
+    <p>Empecé en este barrio en 1998. Sigo aquí, con las mismas clientas y algunas nuevas. Lo que mejor se me da es escuchar antes de cortar.</p>
+  </section>
+
+  <section>
+    <h2>Lo que dicen.</h2>
+    <div class="reviews">
+      <div class="review"><div class="stars">★★★★★</div><p>“Salgo siempre contenta. Marta te dice lo que te queda bien, no lo que está de moda.”</p><span>Lucía · hace 2 semanas</span></div>
+      <div class="review"><div class="stars">★★★★★</div><p>“Pedí cita por WhatsApp y me atendieron en el día. Muy fácil.”</p><span>Carmen · hace 1 mes</span></div>
+    </div>
+  </section>
+
+  <section id="cita" class="book">
+    <h2>Pide tu cita.</h2>
+    <p>Escríbenos por WhatsApp con el día que te viene bien. Te contestamos en menos de una hora.</p>
+    <a class="btn" href="#">Abrir WhatsApp</a>
+  </section>
+
+  <section>
+    <h2>Dónde estamos.</h2>
+    <div class="map">Calle Uría 24, Oviedo</div>
+  </section>
+
+  <footer>
+    Peluquería Marta · Calle Uría 24, Oviedo · 984 000 000<br>
+    Lunes cerrado. Cita previa recomendada.
+  </footer>
+</main>
+</body>
+</html>
