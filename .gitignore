@@ -60,3 +60,7 @@ recovery-system/ads/refs/*.mp4
 recovery-system/ads/refs/frames/
 recovery-system/ads/raw-b/*.mp4
 recovery-system/ads/raw-b/*.mov
+
+# Metraje de stock y b-roll (no se suben)
+recovery-system/ads/footage/
+recovery-system/ads/broll/
