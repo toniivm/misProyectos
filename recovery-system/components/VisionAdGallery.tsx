@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { ArrowRight, Check, Play, X } from 'lucide-react'
 
 const AD = {
-  src: '/videos/ads/noctip-9x16.mp4',
+  src: '/videos/ads/noctip-ugc-9x16.mp4',
   poster: '/images/vision/ads/noctip-poster.jpg',
 }
 
@@ -12,11 +12,11 @@ const COPY = {
   es: {
     eyebrow: 'El anuncio',
     title: 'Así se ve el tip para la noche.',
-    sub: '25 segundos. Carretera real, producto real y una simulación honesta del efecto. Sin actores y sin promesas de visión nocturna.',
+    sub: '13 segundos. Un conductor en su coche, el producto real y una simulación honesta del efecto. El personaje está generado con IA; la carretera y las gafas son reales.',
     bullets: [
       'El faro que te deja a ciegas, en primera persona',
-      'La ventana lateral y el filtro UV400, de cerca',
-      'Precio, envío y garantía sin letra pequeña',
+      'La lente lateral y el filtro UV400, de cerca',
+      'Dos pares por 39,99 y envío gratis',
     ],
     play: 'Ver el anuncio',
     watch: 'Ver anuncio',
@@ -27,11 +27,11 @@ const COPY = {
   en: {
     eyebrow: 'The ad',
     title: 'This is what the night tip looks like.',
-    sub: '25 seconds. Real road, real product and an honest simulation of the effect. No actors, no night-vision promises.',
+    sub: '13 seconds. A driver in his car, the real product and an honest simulation of the effect. The person is AI-generated; the road and the glasses are real.',
     bullets: [
       'The headlight that leaves you blind, first person',
-      'The side window and the UV400 filter, up close',
-      'Price, shipping and warranty with no small print',
+      'The side lens and the UV400 filter, up close',
+      'Two pairs for €39.99 and free shipping',
     ],
     play: 'Watch the ad',
     watch: 'Watch ad',
@@ -79,7 +79,7 @@ export default function VisionAdGallery({ isEs }: { isEs: boolean }) {
               <Play size={20} fill="currentColor" className="ml-0.5" />
             </span>
             <span className="absolute bottom-3 left-3 rounded-full bg-[#04110F]/70 px-2.5 py-1 font-mono text-[9px] tracking-[0.16em] text-white/60 backdrop-blur-sm">
-              0:25
+              0:13
             </span>
             <span className="absolute bottom-3 right-3 rounded-full border border-white/20 bg-black/35 px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.16em] text-white/55 backdrop-blur-sm">
               {copy.sim}
