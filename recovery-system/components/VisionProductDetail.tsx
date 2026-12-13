@@ -37,6 +37,7 @@ const COPY = {
     titleB: 'a los lados.',
     sub: 'Gafas con lentes laterales que amplían tu campo de visión y filtran el deslumbramiento. Se ponen encima de tus gafas. Nada que instalar.',
     priceNote: 'IVA incluido · Envío gratis',
+    priceNotePaused: 'Precio previsto · Sin cobro',
     choose: 'Elige tu pack',
     recommended: 'Recomendado',
     add: 'Añadir al carrito',
@@ -92,6 +93,7 @@ const COPY = {
     titleB: 'to the sides.',
     sub: 'Glasses with side lenses that widen your field of view and cut glare. They fit over your own glasses. Nothing to install.',
     priceNote: 'VAT included · Free shipping',
+    priceNotePaused: 'Expected price · No charge',
     choose: 'Choose your pack',
     recommended: 'Recommended',
     add: 'Add to cart',
@@ -253,7 +255,7 @@ export default function VisionProductDetail() {
 
               <div className="mt-5 flex items-end gap-3 border-b border-[#15211D]/12 pb-4">
                 <div className="font-display text-[40px] leading-none tracking-[-0.03em]">{eur(selected.price)}</div>
-                <div className="pb-1 text-[10px] uppercase tracking-[0.12em] text-[#15211D]/45">{copy.priceNote}</div>
+                <div className="pb-1 text-[10px] uppercase tracking-[0.12em] text-[#15211D]/45">{SALES_PAUSED ? copy.priceNotePaused : copy.priceNote}</div>
               </div>
 
               <ul className="mt-4 space-y-2">
@@ -482,7 +484,7 @@ export default function VisionProductDetail() {
           <div className="mx-auto flex max-w-[520px] items-center gap-3">
             <div className="min-w-0 flex-1">
               <div className="font-display text-[18px] leading-none">{eur(selected.price)}</div>
-              <div className="mt-0.5 truncate text-[9px] uppercase tracking-[0.08em] text-[#15211D]/45">{copy.priceNote}</div>
+              <div className="mt-0.5 truncate text-[9px] uppercase tracking-[0.08em] text-[#15211D]/45">{SALES_PAUSED ? copy.priceNotePaused : copy.priceNote}</div>
             </div>
             <button
               onClick={() => {

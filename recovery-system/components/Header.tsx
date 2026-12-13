@@ -11,6 +11,7 @@ import {
   ShoppingCart, Menu, X, User, LogOut,
   ArrowLeft, PackageCheck, Search, Sparkles,
 } from 'lucide-react'
+import { SALES_PAUSED } from '../lib/commerce'
 
 interface HeaderProps {
   showBackButton?: boolean
@@ -75,7 +76,7 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
       <div className="bg-[#0C2B25] text-[#F3EEE4]">
         <div className="mx-auto max-w-[1320px] px-4">
           <div className="flex items-center justify-center gap-3 sm:gap-6 py-2 text-[10px] sm:text-[11px] font-semibold tracking-[0.02em] text-center">
-            <span>{isEs ? 'Envío 5-9 días con seguimiento' : '5-9 day tracked shipping'}</span>
+            <span>{SALES_PAUSED ? (isEs ? 'Primera remesa en camino · apúntate a la lista' : 'First batch on the way · join the list') : (isEs ? 'Envío 5-9 días con seguimiento' : '5-9 day tracked shipping')}</span>
             <span className="hidden sm:inline h-1 w-1 rotate-45 bg-[#D98A63]" />
             <span className="hidden sm:inline">{isEs ? '30 días para probarlo' : '30-day trial'}</span>
             <span className="hidden sm:inline h-1 w-1 rotate-45 bg-[#D98A63]" />
