@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Segoe UI,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H70000000,-1,0,0,0,100,100,0,0,1,7,3,2,70,70,210,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:02.55,Cap,,0,0,0,,{\fad(100,70)}¿Te dejan ciego los faros de noche?
+Dialogue: 0,0:00:02.65,0:00:04.50,Cap,,0,0,0,,{\fad(80,70)}Dos segundos sin ver el arcén.
+Dialogue: 0,0:00:04.55,0:00:07.00,Cap,,0,0,0,,{\fad(80,80)}Mira: lente también en el lado.
+Dialogue: 0,0:00:07.05,0:00:10.00,Cap,,0,0,0,,{\fad(80,80)}Se ponen encima de tus gafas.
+Dialogue: 0,0:00:10.05,0:00:11.10,Cap,,0,0,0,,{\fad(60,60)}Sin graduación.
+Dialogue: 0,0:00:11.15,0:00:13.20,Cap,,0,0,0,,{\fad(80,80)}24,99 € · Dos por 39,99 €
+Dialogue: 0,0:00:13.25,0:00:14.60,Cap,,0,0,0,,{\fad(80,70)}Envío gratis · 30 días de prueba
+Dialogue: 0,0:00:14.65,0:00:16.70,Cap,,0,0,0,,{\fad(70,70)}Link abajo.

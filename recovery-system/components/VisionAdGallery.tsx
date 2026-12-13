@@ -12,11 +12,11 @@ const COPY = {
   es: {
     eyebrow: 'El anuncio',
     title: 'Así se ve el tip para la noche.',
-    sub: '13 segundos. Un conductor en su coche, el producto real y una simulación honesta del efecto. El personaje está generado con IA; la carretera y las gafas son reales.',
+    sub: '17 segundos. El problema real, el producto en varios ángulos, una foto real puesto encima de unas gafas y una simulación honesta del efecto etiquetada como tal.',
     bullets: [
       'El faro que te deja a ciegas, en primera persona',
-      'La lente lateral y el filtro UV400, de cerca',
-      'Dos pares por 39,99 y envío gratis',
+      'El producto real en tres ángulos, con el filtro UV400',
+      'Foto real del encaje encima de unas gafas graduadas',
     ],
     play: 'Ver el anuncio',
     watch: 'Ver anuncio',
@@ -27,11 +27,11 @@ const COPY = {
   en: {
     eyebrow: 'The ad',
     title: 'This is what the night tip looks like.',
-    sub: '13 seconds. A driver in his car, the real product and an honest simulation of the effect. The person is AI-generated; the road and the glasses are real.',
+    sub: '17 seconds. The real problem, the product from several angles, a real photo of it over prescription glasses and an honest, labelled simulation of the effect.',
     bullets: [
       'The headlight that leaves you blind, first person',
-      'The side lens and the UV400 filter, up close',
-      'Two pairs for €39.99 and free shipping',
+      'The real product from three angles, with the UV400 filter',
+      'Real photo of it fitting over prescription glasses',
     ],
     play: 'Watch the ad',
     watch: 'Watch ad',
@@ -79,7 +79,7 @@ export default function VisionAdGallery({ isEs }: { isEs: boolean }) {
               <Play size={20} fill="currentColor" className="ml-0.5" />
             </span>
             <span className="absolute bottom-3 left-3 rounded-full bg-[#04110F]/70 px-2.5 py-1 font-mono text-[9px] tracking-[0.16em] text-white/60 backdrop-blur-sm">
-              0:13
+              0:17
             </span>
             <span className="absolute bottom-3 right-3 rounded-full border border-white/20 bg-black/35 px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.16em] text-white/55 backdrop-blur-sm">
               {copy.sim}

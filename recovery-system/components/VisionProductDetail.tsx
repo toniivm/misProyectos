@@ -453,6 +453,32 @@ export default function VisionProductDetail() {
             </div>
           </section>
 
+          {/* FIT / NO FIT */}
+          <section className="mt-14 grid gap-3 sm:mt-20 sm:grid-cols-2">
+            <div className="rounded-[24px] border border-[#15211D]/12 bg-white/60 p-6">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B64E2E]">
+                {isEs ? 'Es para ti si…' : 'It is for you if…'}
+              </p>
+              <ul className="mt-4 space-y-2.5 text-[13px] leading-[1.6] text-[#3E4B45]">
+                {(isEs
+                  ? ['Conduces de noche y los faros te deslumbran.', 'Ya llevas gafas graduadas.', 'Quieres ver el lateral del coche.', 'Buscas algo que se ponga en un segundo.']
+                  : ['You drive at night and headlights dazzle you.', 'You already wear prescription glasses.', 'You want to see the side of the road.', 'You want something you can put on in a second.']
+                ).map((t) => <li key={t}>✓ {t}</li>)}
+              </ul>
+            </div>
+            <div className="rounded-[24px] border border-[#15211D]/12 bg-[#F3EEE4] p-6">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#5B6B68]">
+                {isEs ? 'No es para ti si…' : 'It is not for you if…'}
+              </p>
+              <ul className="mt-4 space-y-2.5 text-[13px] leading-[1.6] text-[#5B6B68]">
+                {(isEs
+                  ? ['Buscas visión nocturna o un dispositivo médico.', 'Quieres sustituir tus gafas graduadas.', 'Conduces solo por ciudad con mucha luz.', 'Esperas ver como si fuera de día.']
+                  : ['You want night vision or a medical device.', 'You want to replace your prescription glasses.', 'You only drive in well-lit cities.', 'You expect to see as if it were daytime.']
+                ).map((t) => <li key={t}>× {t}</li>)}
+              </ul>
+            </div>
+          </section>
+
           <VisionReviews isEs={isEs} />
 
           {/* GUARANTEE */}
