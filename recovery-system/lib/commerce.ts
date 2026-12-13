@@ -5,4 +5,4 @@
  * waitlist instead of add-to-cart and checkout refuses to take money.
  * Flip it to false the moment there are real units to ship.
  */
-export const SALES_PAUSED = true
+export const SALES_PAUSED = false
