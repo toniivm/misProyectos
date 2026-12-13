@@ -12,6 +12,8 @@ import { getActiveBundle } from '../../../lib/catalog';
 import PaymentLogos from '../../../components/PaymentLogos';
 import { trackBeginCheckout } from '../../../components/GoogleAnalytics';
 import { trackMetaInitiateCheckout } from '../../../components/MetaPixel';
+import WaitlistForm from '../../../components/WaitlistForm';
+import { SALES_PAUSED } from '../../../lib/commerce';
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') ||
@@ -453,6 +455,43 @@ export default function CheckoutPage() {
     if (validFields[name] && hasValue) return 'input-premium input-success';
     return 'input-premium';
   };
+
+  if (SALES_PAUSED) {
+    return (
+      <div className="min-h-screen bg-[#F3EEE4] text-[#15211D]">
+        <header className="border-b border-[#15211D]/10 bg-[#F3EEE4]/90 px-5 py-4 backdrop-blur-xl">
+          <div className="mx-auto flex max-w-6xl items-center justify-between">
+            <Link href={`/${locale}`} className="flex items-center gap-2 text-[#15211D]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#B64E2E]" />
+              <span className="font-display text-[24px] leading-none tracking-[-0.04em]">Noctip</span>
+            </Link>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B64E2E]">
+              {isEs ? 'Ventas pausadas' : 'Sales paused'}
+            </span>
+          </div>
+        </header>
+        <main className="mx-auto max-w-xl px-5 py-14 sm:py-20">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B64E2E]">
+            {isEs ? 'Todavía no hay stock' : 'No stock yet'}
+          </p>
+          <h1 className="mt-4 text-[clamp(2rem,7vw,3rem)] font-bold leading-[1.02] tracking-[-0.04em]">
+            {isEs ? 'No vamos a cobrarte por algo que aún no tenemos.' : 'We will not charge you for something we do not have yet.'}
+          </h1>
+          <p className="mt-4 text-[15px] leading-[1.7] text-[#4B5A54]">
+            {isEs
+              ? 'La primera remesa está en camino. Déjanos tu correo y te avisamos antes que a nadie, con el precio y el plazo confirmados.'
+              : 'The first batch is on its way. Leave your email and we will tell you first, with the price and delivery date confirmed.'}
+          </p>
+          <div className="mt-8">
+            <WaitlistForm isEs={isEs} />
+          </div>
+          <Link href={`/${locale}`} className="mt-8 inline-flex items-center gap-1.5 text-[13px] text-[#4B5A54] underline decoration-[#4B5A54]/30 underline-offset-4 hover:text-[#15211D]">
+            <ArrowLeft size={14} /> {isEs ? 'Volver a la tienda' : 'Back to the store'}
+          </Link>
+        </main>
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-screen bg-[#F3EEE4] text-[#15211D]">

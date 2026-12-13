@@ -5,9 +5,11 @@ import { X, ShoppingBag, Plus, Minus, Trash2, ArrowRight, ShieldCheck, Truck, Ro
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { getCatalogProductBySlug } from '../lib/catalog';
+import { SALES_PAUSED } from '../lib/commerce'
 
 export default function CartSidebar() {
   const { isOpen, close, items, remove, updateQty, subtotal, totalItems, activeBundle, bundleDiscount, totalWithDiscount } = useCart();
@@ -183,16 +185,27 @@ export default function CartSidebar() {
                   </div>
                 </div>
 
-                <button
-                  onClick={() => {
-                    close();
-                    router.push(`/${locale}/checkout`);
-                  }}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0F766E] px-4 sm:px-5 py-3.5 sm:py-4 text-[14px] sm:text-[15px] font-semibold text-white transition-all duration-200 hover:bg-[#0B5F58] hover:-translate-y-[1px] active:scale-[0.98] min-h-[48px] sm:min-h-[52px]"
-                >
-                  {t('checkout')}
-                  <ArrowRight size={14} />
-                </button>
+                {SALES_PAUSED ? (
+                  <Link
+                    href={`/${locale}/products/vision#waitlist`}
+                    onClick={close}
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0F766E] px-4 sm:px-5 py-3.5 sm:py-4 text-[14px] sm:text-[15px] font-semibold text-white transition-all duration-200 hover:bg-[#0B5F58] min-h-[48px] sm:min-h-[52px]"
+                  >
+                    {locale === 'es' ? 'Avísame cuando esté' : 'Notify me when available'}
+                    <ArrowRight size={14} />
+                  </Link>
+                ) : (
+                  <button
+                    onClick={() => {
+                      close();
+                      router.push(`/${locale}/checkout`);
+                    }}
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0F766E] px-4 sm:px-5 py-3.5 sm:py-4 text-[14px] sm:text-[15px] font-semibold text-white transition-all duration-200 hover:bg-[#0B5F58] hover:-translate-y-[1px] active:scale-[0.98] min-h-[48px] sm:min-h-[52px]"
+                  >
+                    {t('checkout')}
+                    <ArrowRight size={14} />
+                  </button>
+                )}
 
                 <div className="flex items-center justify-center gap-1.5 text-[11px] sm:text-[12px] text-[#5B6B68]">
                   <ShieldCheck size={11} />

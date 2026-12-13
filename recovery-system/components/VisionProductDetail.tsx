@@ -12,6 +12,8 @@ import Header from './Header'
 import NightRoad from './NightRoad'
 import VisionAdGallery from './VisionAdGallery'
 import VisionReviews from './VisionReviews'
+import WaitlistForm from './WaitlistForm'
+import { SALES_PAUSED } from '../lib/commerce'
 
 const PLANS = [
   { slug: 'vision', qty: 1, price: 24.99, labelEs: '1 par', labelEn: '1 pair', perUnit: '24,99 €', saveEs: '', saveEn: '' },
@@ -294,20 +296,31 @@ export default function VisionProductDetail() {
               </div>
 
               <div className="mt-4 space-y-2">
-                <button
-                  onClick={() => addToCart(false)}
-                  className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-[#F5B301] px-6 py-4 text-[14px] font-bold text-[#071A18] transition-all hover:bg-[#FFC72C] active:scale-[0.99]"
-                >
-                  {added ? <Check size={16} /> : null}
-                  {added ? copy.added : copy.add}
-                  {!added && <ArrowRight size={16} />}
-                </button>
-                <button
-                  onClick={() => addToCart(true)}
-                  className="flex min-h-[50px] w-full items-center justify-center rounded-full border border-[#15211D]/25 px-6 py-3.5 text-[12px] font-semibold text-[#15211D] transition hover:border-[#15211D]"
-                >
-                  {copy.buyNow}
-                </button>
+                {SALES_PAUSED ? (
+                  <div className="space-y-3">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-[#B64E2E]/25 bg-[#B64E2E]/8 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#B64E2E]">
+                      {isEs ? 'Próximamente · sin cobro' : 'Coming soon · no charge'}
+                    </div>
+                    <WaitlistForm isEs={isEs} />
+                  </div>
+                ) : (
+                  <>
+                    <button
+                      onClick={() => addToCart(false)}
+                      className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-[#F5B301] px-6 py-4 text-[14px] font-bold text-[#071A18] transition-all hover:bg-[#FFC72C] active:scale-[0.99]"
+                    >
+                      {added ? <Check size={16} /> : null}
+                      {added ? copy.added : copy.add}
+                      {!added && <ArrowRight size={16} />}
+                    </button>
+                    <button
+                      onClick={() => addToCart(true)}
+                      className="flex min-h-[50px] w-full items-center justify-center rounded-full border border-[#15211D]/25 px-6 py-3.5 text-[12px] font-semibold text-[#15211D] transition hover:border-[#15211D]"
+                    >
+                      {copy.buyNow}
+                    </button>
+                  </>
+                )}
               </div>
 
               <div className="mt-4 grid grid-cols-3 gap-2">
@@ -472,10 +485,17 @@ export default function VisionProductDetail() {
               <div className="mt-0.5 truncate text-[9px] uppercase tracking-[0.08em] text-[#15211D]/45">{copy.priceNote}</div>
             </div>
             <button
-              onClick={() => addToCart(false)}
+              onClick={() => {
+                if (SALES_PAUSED) {
+                  document.getElementById('waitlist-email')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                  document.getElementById('waitlist-email')?.focus({ preventScroll: true })
+                  return
+                }
+                addToCart(false)
+              }}
               className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#071A18] px-5 py-3 text-[12px] font-bold text-[#F3EEE4] active:scale-[0.99]"
             >
-              {copy.add}
+              {SALES_PAUSED ? (isEs ? 'Avísame' : 'Notify me') : copy.add}
               <ArrowRight size={14} />
             </button>
           </div>
