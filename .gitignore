@@ -41,6 +41,9 @@ flagvibe-app/node_modules/
 *.7z
 *.zip
 
+# OpenCode local data (contiene sesiones y credenciales locales)
+.opencode-data/
+
 # Sensitive config files
 RENDER_ENV*.txt
 VALORES_RENDER*.txt

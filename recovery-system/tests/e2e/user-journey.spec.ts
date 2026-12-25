@@ -10,16 +10,16 @@ test.describe('User Journey: TikTok ad -> Order Complete', () => {
     await expect(page).toHaveTitle(/NOCTIP/i);
     
     // 2. Verify homepage loaded with products
-    await expect(page.locator('#products').locator('h3:has-text("Noctip Halo")').first()).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('#products').locator('h3:has-text("Noctip")').first()).toBeVisible({ timeout: 15000 });
     
     // 3. User sees categories and clicks one
-    await page.locator('a[href*="/shop/sleep-audio"]').first().click();
-    await page.waitForURL('**/shop/sleep-audio**');
-    await expect(page.locator('h3:has-text("Noctip Halo")').first()).toBeVisible();
+    await page.locator('a[href*="/shop/vision"]').first().click();
+    await page.waitForURL('**/shop/vision**');
+    await expect(page.locator('h3:has-text("Noctip")').first()).toBeVisible();
     
     // 4. User goes back and adds product to cart
     await page.goto(`${BASE}/es`);
-    await expect(page.locator('#products').locator('h3:has-text("Noctip Halo")').first()).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('#products').locator('h3:has-text("Noctip")').first()).toBeVisible({ timeout: 10000 });
     
     // Click Añadir button
     const addBtn = page.locator('#products').locator('text=Añadir').first();
@@ -29,7 +29,7 @@ test.describe('User Journey: TikTok ad -> Order Complete', () => {
     // 5. Cart drawer opens - verify product is there
     const cartPanel = page.locator('aside');
     await expect(cartPanel).toBeVisible({ timeout: 5000 });
-    await expect(cartPanel.locator('text=Noctip Halo').first()).toBeVisible();
+    await expect(cartPanel.locator('text=Noctip').first()).toBeVisible();
     
     // 6. User proceeds to checkout
     await cartPanel.locator('text=Ir al pago').click();
@@ -42,7 +42,7 @@ test.describe('User Journey: TikTok ad -> Order Complete', () => {
   test('language switching works correctly', async ({ page }) => {
     // Start in Spanish
     await page.goto(`${BASE}/es`);
-    await expect(page.locator('#products').locator('h3:has-text("Noctip Halo")').first()).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('#products').locator('h3:has-text("Noctip")').first()).toBeVisible({ timeout: 15000 });
     
     // Find EN switcher and click
     const langSwitch = page.locator('a[aria-label="Switch to English"]').first();
@@ -51,18 +51,18 @@ test.describe('User Journey: TikTok ad -> Order Complete', () => {
     await page.waitForURL('**/en**', { timeout: 10000 });
     
     // Verify English content - products section should show English
-    await expect(page.locator('#products').locator('h3:has-text("Noctip Halo")').first()).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('#products').locator('h3:has-text("Noctip")').first()).toBeVisible({ timeout: 10000 });
     
     // Nav should show English
     await expect(page.locator('text=Sign in').first()).toBeVisible();
     
     // Category links should be in English
-    await expect(page.locator('text=Sleep & Anti-Snoring').first()).toBeVisible();
+    await expect(page.locator('text=Vision on the road').first()).toBeVisible();
   });
 
   test('cart persistence across page reload', async ({ page }) => {
     await page.goto(`${BASE}/es`);
-    await expect(page.locator('#products').locator('h3:has-text("Noctip Halo")').first()).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('#products').locator('h3:has-text("Noctip")').first()).toBeVisible({ timeout: 15000 });
     
     // Add product
     const addBtn = page.locator('#products').locator('text=Añadir').first();
@@ -72,11 +72,11 @@ test.describe('User Journey: TikTok ad -> Order Complete', () => {
     // Verify cart panel opened
     const cartPanel = page.locator('aside');
     await expect(cartPanel).toBeVisible({ timeout: 5000 });
-    await expect(cartPanel.locator('text=Noctip Halo').first()).toBeVisible();
+    await expect(cartPanel.locator('text=Noctip').first()).toBeVisible();
     
     // Reload page
     await page.reload();
-    await expect(page.locator('#products').locator('h3:has-text("Noctip Halo")').first()).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('#products').locator('h3:has-text("Noctip")').first()).toBeVisible({ timeout: 10000 });
     
     // Cart should persist (check cart count badge)
     const cartButton = page.locator('button[aria-label*="Carrito"]').first();

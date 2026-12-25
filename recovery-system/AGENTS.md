@@ -1,11 +1,11 @@
 # Guía del Proyecto Noctip
 
 ## Identidad del Proyecto
-Noctip es una marca de productos de sueño y recuperación. Vende 4 productos:
-- **Noctip Halo** — Férula anti-ronquidos (€17.99, antes €29.99)
-- **Noctip Back** — Corrector postural (€19.99, antes €31.99)
-- **Noctip Rest** — Banda de audio para dormir (€11.99, antes €21.99)
-- **Noctip Cervical** — Masajeador cervical (€14.99, antes €24.99)
+Noctip es una marca de gafas para conducción nocturna. Vende **un único producto** (más packs ocultos):
+- **Noctip** (`slug: vision`) — Gafas con lentes laterales y filtro amarillo UV400 que se ponen encima de las gafas graduadas (24,99 €). Categoría: `vision` («Visión al volante»).
+- Packs ocultos (`hidden: true`, solo para el selector de la home): `vision-duo` (39,99 €) y `vision-trio` (54,99 €).
+
+**NO existen productos de versiones anteriores** (Halo, Back, Rest, Cervical, Nítida, Dry, Vapor, antifaz, cepillo). `OLD_SLUGS` en `lib/catalog.ts` solo redirige URLs antiguas a `vision`; no añadas productos nuevos ni restaures antiguos.
 
 Mercado: Europa. Idiomas: Español (`es`) e Inglés (`en`). Locale por defecto: `es`.
 
@@ -279,15 +279,13 @@ BREVO_LIST_ID=3
 | Estilos globales | `app/globals.css` |
 
 ## Mapeo de Slugs (IMPORTANTE)
-El catálogo usa slugs que NO coinciden con los nombres de carpeta:
 | Producto | Slug en catálogo | Carpeta de imágenes |
 |----------|-----------------|---------------------|
-| Noctip Halo | `halo` | `halo/` |
-| Noctip Back | `wave` | `back/` |
-| Noctip Rest | `sleep-headband` | `rest/` |
-| Noctip Cervical | `neck-massager` | `cervical/` |
+| Noctip | `vision` | `/images/vision/` |
+| Noctip — Pack Dúo | `vision-duo` (oculto) | `/images/vision/` |
+| Noctip — Pack Familia | `vision-trio` (oculto) | `/images/vision/` |
 
-**Cuidado al editar:** `ProductWhatYouGet.tsx`, `ProductDetails.tsx` y `product-images.ts` necesitan keys para BOTH `wave` y `back`, BOTH `sleep-headband` y `rest`, BOTH `neck-massager` y `cervical`.
+`OLD_SLUGS` en `lib/catalog.ts` redirige cualquier slug antiguo a `vision`. No hay que mantener keys de productos antiguos.
 
 ## Sistema de Reseñas
 - **Storage:** localStorage key `noctip_reviews` (array de objetos Review)

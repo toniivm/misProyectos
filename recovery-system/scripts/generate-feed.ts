@@ -9,72 +9,21 @@
 import fs from 'fs'
 import path from 'path'
 
-// Import catalog directly (avoid TS path issues)
+// Sincronizado con recovery-system/lib/catalog.ts — solo el producto activo
 const CATALOG = [
   {
-    slug: 'halo',
-    name: 'Noctip Halo',
-    category: 'sleep-audio',
-    price: 13.99,
-    comparePrice: 29.99,
-    images: ['/images/mouthpiece-1.jpg','/images/mouthpiece-2.jpg','/images/mouthpiece-3.jpg'],
-    shortDescription: 'Elimina los ronquidos desde la primera noche. Tu pareja también dormirá mejor.',
-    description: 'Férula de avanzamiento mandibular 10mm, silicona médica hipoalergénica, diseño doble capa, estuche viaje.',
+    slug: 'vision',
+    name: 'Noctip',
+    category: 'vision',
+    price: 24.99,
+    comparePrice: 24.99,
+    images: ['/images/vision/vision-detail-night.jpg','/images/vision/vision-detail-side.jpg','/images/vision/vision-cut.png'],
+    shortDescription: 'El tip para la noche. Más campo, menos deslumbramiento.',
+    description: 'Gafas con lentes laterales que amplían tu visión periférica y lente amarilla UV400 que reduce el resplandor de los faros. Se ponen encima de tus gafas graduadas. Sin instalación.',
     brand: 'Noctip',
     gtin: '', // pon GTIN si tienes, si no deja vacío y identifier_exists=no
-    googleCategory: 'Health & Beauty > Health Care > Sleep & Snoring',
-    googleCategoryId: '469',
-    condition: 'new',
-    availability: 'in stock',
-    shippingCountry: 'ES',
-  },
-  {
-    slug: 'sleep-headband',
-    name: 'Noctip Rest',
-    category: 'sleep-audio',
-    price: 19.99,
-    comparePrice: 31.99,
-    images: ['/images/sleep-headband-1.webp','/images/sleep-headband-2.webp','/images/sleep-headband-3.webp'],
-    shortDescription: 'Audio para dormir sin auriculares. 45 gramos que desaparecen al ponértelos.',
-    description: 'Banda de sueño Bluetooth 5.0, altavoces ultrafinos, lavable a máquina, 10+ horas batería, talla única elástica.',
-    brand: 'Noctip',
-    gtin: '',
-    googleCategory: 'Electronics > Audio > Headphones > Headbands',
-    googleCategoryId: '180',
-    condition: 'new',
-    availability: 'in stock',
-    shippingCountry: 'ES',
-  },
-  {
-    slug: 'wave',
-    name: 'Noctip Back',
-    category: 'neck-recovery',
-    price: 19.99,
-    comparePrice: 31.99,
-    images: ['/images/posture-corrector-1.webp','/images/posture-corrector-2.webp','/images/posture-corrector-3.webp'],
-    shortDescription: 'Corrige tu postura en 2 semanas. Adiós al dolor de espalda del escritorio.',
-    description: 'Corrector postural en Y, tallas XS-XL, malla transpirable, invisible bajo ropa, 15 min/día.',
-    brand: 'Noctip',
-    gtin: '',
-    googleCategory: 'Health & Beauty > Health Care > Back & Posture Support',
-    googleCategoryId: '465',
-    condition: 'new',
-    availability: 'in stock',
-    shippingCountry: 'ES',
-  },
-  {
-    slug: 'neck-massager',
-    name: 'Noctip Cervical',
-    category: 'neck-recovery',
-    price: 21.99,
-    comparePrice: 34.99,
-    images: ['/images/cervical-gallery-1.jpg','/images/cervical-gallery-2.jpg','/images/cervical-gallery-3.jpg'],
-    shortDescription: 'Alivio cervical profesional en 15 minutos. Tres capas de relajación.',
-    description: 'Masajeador cervical electrodos curvos, 3 capas relajación, 15 min auto, portátil, USB.',
-    brand: 'Noctip',
-    gtin: '',
-    googleCategory: 'Health & Beauty > Health Care > Massage & Relaxation',
-    googleCategoryId: '468',
+    googleCategory: 'Apparel & Accessories > Clothing Accessories > Eyewear Accessories > Sunglasses',
+    googleCategoryId: '187',
     condition: 'new',
     availability: 'in stock',
     shippingCountry: 'ES',
@@ -91,16 +40,16 @@ function esc(s: string): string {
 function buildTitle(p: typeof CATALOG[0], locale: string): string {
   // Fórmula Marca + tipo + atributo clave (≤150c) — GMC pide keyword delante
   const titles: Record<string, Record<string,string>> = {
-    halo: { es: 'Noctip Halo — Férula Anti-ronquidos Ajustable 10mm | Silicona Médica + Estuche', en: 'Noctip Halo — Adjustable Anti-Snoring Mouthpiece 10mm | Medical Silicone + Case' },
-    'sleep-headband': { es: 'Noctip Rest — Banda Sueño Bluetooth 5.0 Lavable | 45g Altavoces Ultrafinos 10h', en: 'Noctip Rest — Sleep Headband Bluetooth 5.0 Washable | 45g Ultra-thin Speakers 10h' },
-    wave: { es: 'Noctip Back — Corrector Postural Y Invisible | XS-XL Malla Transpirable 15min/día', en: 'Noctip Back — Posture Corrector Y Invisible | XS-XL Breathable Mesh 15min/day' },
-    'neck-massager': { es: 'Noctip Cervical — Masajeador Cuello Portátil | Electrodos Curvos 3 Capas 15min', en: 'Noctip Cervical — Neck Massager Portable | Curved Electrodes 3 Layers 15min' },
+    vision: {
+      es: 'Noctip — Gafas de Conducción Nocturna con Lentes Laterales | Filtro Amarillo UV400',
+      en: 'Noctip — Night Driving Glasses with Side Lenses | Yellow UV400 Glare Filter',
+    },
   }
   return titles[p.slug]?.[locale] ?? `${p.name} — ${p.shortDescription}`
 }
 
 function buildDescription(p: typeof CATALOG[0]): string {
-  return `${p.shortDescription} ${p.description} Envío 7-20 días con seguimiento. 30 noches de prueba o reembolso total. Pago seguro Stripe.`.slice(0, 500)
+  return `${p.shortDescription} ${p.description} 30 días para probarlas y 2 años de garantía. Pago seguro Stripe.`.slice(0, 500)
 }
 
 function itemXml(p: typeof CATALOG[0], locale: string): string {
