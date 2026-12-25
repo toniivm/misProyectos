@@ -64,44 +64,18 @@ const PRODUCT_BG: Record<string, string> = {
   'vision': '#071A18',
   'vision-duo': '#071A18',
   'vision-trio': '#071A18',
-  'dry': '#F3E7D7',
-  'dry-duo': '#F3E7D7',
-  'dry-trio': '#F3E7D7',
-  'vapor': '#E6F4EF',
-  'vapor-duo': '#E6F4EF',
-  'vapor-trio': '#E6F4EF',
-  'halo': '#0b0f14',
-  'wave': '#131020',
-  'sleep-headband': '#101828',
-  'neck-massager': '#121a24',
 };
 
 const PRODUCT_ICON: Record<string, string> = {
   'vision': '🕶️',
   'vision-duo': '🕶️',
   'vision-trio': '🕶️',
-  'dry': '🧦',
-  'dry-duo': '🧦',
-  'dry-trio': '🧦',
-  'vapor': '💨',
-  'vapor-duo': '💨',
-  'vapor-trio': '💨',
-  'halo': '',
-  'wave': '',
-  'sleep-headband': '',
-  'neck-massager': '',
 };
 
 const PRODUCT_IMAGE: Record<string, string> = {
   'vision': '/images/vision/vision-detail-night.jpg',
   'vision-duo': '/images/vision/vision-detail-filter.jpg',
   'vision-trio': '/images/vision/vision-detail-filter.jpg',
-  'dry': '/images/dry/hero-boots.jpg',
-  'dry-duo': '/images/dry/studio.jpg',
-  'dry-trio': '/images/dry/folded.jpg',
-  'vapor': '/images/vapor/vs-studio-product-800.webp',
-  'vapor-duo': '/images/vapor/vs-studio-kit.webp',
-  'vapor-trio': '/images/vapor/vs-studio-kit.webp',
 };
 
 const SPAIN_PROVINCES = [

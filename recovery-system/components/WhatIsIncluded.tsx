@@ -16,57 +16,19 @@ interface IncludedItem {
 }
 
 const INCLUDED: Record<string, IncludedItem[]> = {
-  'sleep-headband': [
-    { name: 'Banda de sueño Noctip Rest', nameEn: 'Noctip Rest sleep headband' },
-    { name: 'Cable de carga Micro-USB', nameEn: 'Micro-USB charging cable' },
+  vision: [
+    { name: 'Gafas Noctip con lentes laterales', nameEn: 'Noctip glasses with side lenses' },
+    { name: 'Filtro amarillo UV400', nameEn: 'Yellow UV400 filter' },
     { name: 'Manual de usuario', nameEn: 'User manual' },
-    { name: 'Guía de inicio rápido', nameEn: 'Quick start guide' },
-  ],
-  halo: [
-    { name: 'Férula anti-ronquidos Noctip Halo', nameEn: 'Noctip Halo anti-snoring mouthpiece' },
-    { name: 'Estuche de viaje compacto', nameEn: 'Compact travel case' },
-    { name: 'Manual de usuario', nameEn: 'User manual' },
-    { name: 'Guía de ajuste personalizado', nameEn: 'Custom fit guide' },
-  ],
-  wave: [
-    { name: 'Corrector postural Noctip Back', nameEn: 'Noctip Back posture corrector' },
-    { name: 'Guía de tallas', nameEn: 'Size guide' },
-    { name: 'Manual de usuario', nameEn: 'User manual' },
-    { name: 'Bolsa de transporte', nameEn: 'Carrying pouch' },
-  ],
-  'neck-massager': [
-    { name: 'Masajeador cervical Noctip Cervical', nameEn: 'Noctip Cervical neck massager' },
-    { name: 'Cable USB de carga', nameEn: 'USB charging cable' },
-    { name: 'Manual de usuario', nameEn: 'User manual' },
-    { name: 'Bolsa de transporte', nameEn: 'Carrying pouch' },
   ],
 }
 
 const SPECS: Record<string, { label: string; labelEn: string; value: string; valueEn: string }[]> = {
-  'sleep-headband': [
-    { label: 'Peso', labelEn: 'Weight', value: '≈45g', valueEn: '≈45g' },
-    { label: 'Batería', labelEn: 'Battery', value: '10+ horas', valueEn: '10+ hours' },
-    { label: 'Conectividad', labelEn: 'Connectivity', value: 'Bluetooth 5.0', valueEn: 'Bluetooth 5.0' },
-    { label: 'Material', labelEn: 'Material', value: 'Poliéster transpirable', valueEn: 'Breathable polyester' },
-    { label: 'Talla', labelEn: 'Size', value: 'Única — elástica', valueEn: 'One size — stretch' },
-  ],
-  halo: [
-    { label: 'Ajuste', labelEn: 'Fit', value: '10mm micro-ajustes', valueEn: '10 mm micro-adjustments' },
-    { label: 'Material', labelEn: 'Material', value: 'Silicona médica', valueEn: 'Medical silicone' },
-    { label: 'Diseño', labelEn: 'Design', value: 'Doble capa', valueEn: 'Dual layer' },
-    { label: 'Moldeado', labelEn: 'Molding', value: 'Hervir y morder', valueEn: 'Boil & bite' },
-  ],
-  wave: [
-    { label: 'Tallas', labelEn: 'Sizes', value: 'XS / S / M / L / XL', valueEn: 'XS / S / M / L / XL' },
-    { label: 'Material', labelEn: 'Material', value: 'Malla transpirable', valueEn: 'Breathable mesh' },
-    { label: 'Peso', labelEn: 'Weight', value: '≈120g', valueEn: '≈120g' },
-    { label: 'Ajuste', labelEn: 'Fit', value: 'Correas de velcro', valueEn: 'Hook-and-loop straps' },
-  ],
-  'neck-massager': [
-    { label: 'Peso', labelEn: 'Weight', value: '200g', valueEn: '200g' },
-    { label: 'Dimensiones', labelEn: 'Dimensions', value: '17 × 5 × 17 cm', valueEn: '17 × 5 × 17 cm' },
-    { label: 'Tiempo', labelEn: 'Time', value: '15 min (auto)', valueEn: '15 min (auto)' },
-    { label: 'Material', labelEn: 'Material', value: 'ABS y TPR', valueEn: 'ABS and TPR' },
+  vision: [
+    { label: 'Filtro', labelEn: 'Filter', value: 'Amarillo UV400', valueEn: 'Yellow UV400' },
+    { label: 'Lentes', labelEn: 'Lenses', value: 'Frontales + laterales', valueEn: 'Front + side lenses' },
+    { label: 'Uso', labelEn: 'Fit', value: 'Sobre gafas graduadas', valueEn: 'Over prescription glasses' },
+    { label: 'Garantía', labelEn: 'Warranty', value: '2 años · 30 días de prueba', valueEn: '2 years · 30-day trial' },
   ],
 }
 

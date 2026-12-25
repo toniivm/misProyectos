@@ -14,36 +14,21 @@ export type ProductImage = {
   index: number;
 };
 
-// Known image extensions to scan for
-const IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'avif'];
-
 // Map of product slugs to their folder names
 const SLUG_TO_FOLDER: Record<string, string> = {
-  halo: 'halo',
-  'sleep-headband': 'rest',
-  rest: 'rest',
-  wave: 'back',
-  back: 'back',
-  'neck-massager': 'cervical',
-  cervical: 'cervical',
+  vision: 'vision',
+  'vision-duo': 'vision',
+  'vision-trio': 'vision',
 };
 
 // Lifestyle context labels per product (for placeholder alt text)
 const LIFESTYLE_CONTEXTS: Record<string, string[]> = {
-  halo: ['Durmiendo con la banda', 'Primer plano de la tela', 'Viajando con ella', 'Leyendo en la cama', 'Detalle del altavoz Bluetooth', 'Banda doblada sobre una mesilla', 'Producto dentro de la caja'],
-  rest: ['Antes y después de colocarlo', 'Alguien durmiendo de lado', 'Primer plano del material', 'Desde distintos ángulos', 'Mostrando el tamaño real', 'Encima de una cama', 'Junto a otros objetos'],
-  cervical: ['Masajeándose el cuello', 'Utilizándolo en el sofá', 'Utilizándolo en una oficina', 'Detalle del tejido', 'Vista trasera', 'Vista lateral', 'Fotografía de la caja', 'Detalle de los botones'],
-  back: ['Corrigiendo postura en el trabajo', 'De espalda con el corrector', 'Ajustando las correas', 'Debajo de la ropa', 'En el gimnasio', 'Por detrás', 'Detalle de la malla', 'Plegado para viajar'],
-  wave: ['Corrigiendo postura en el trabajo', 'De espalda con el corrector', 'Ajustando las correas', 'Debajo de la ropa', 'En el gimnasio', 'Por detrás', 'Detalle de la malla', 'Plegado para viajar'],
+  vision: ['Conduciendo de noche', 'Vista lateral ampliada', 'Sobre gafas graduadas', 'Filtro amarillo UV400', 'Detalle de las lentes laterales', 'En la carretera con lluvia'],
 };
 
 // Package contents per product
 const PACKAGE_ITEMS: Record<string, string[]> = {
-  halo: ['Producto', 'Estuche de viaje', 'Manual de instrucciones'],
-  rest: ['Banda de sueño', 'Cable de carga', 'Manual de instrucciones', 'Bolsa de almacenaje'],
-  cervical: ['Masajeador cervical', 'Cable USB', 'Manual de usuario'],
-  back: ['Corrector postural', 'Manual de instrucciones', 'Guía de tallas'],
-  wave: ['Corrector postural', 'Manual de instrucciones', 'Guía de tallas'],
+  vision: ['Gafas Noctip', 'Manual de usuario'],
 };
 
 /**
@@ -74,14 +59,14 @@ export function getProductImagePaths(slug: string): Record<ImageCategory, string
  * Get lifestyle context labels for a product.
  */
 export function getLifestyleContexts(slug: string): string[] {
-  return LIFESTYLE_CONTEXTS[slug] ?? LIFESTYLE_CONTEXTS.halo;
+  return LIFESTYLE_CONTEXTS[slug] ?? LIFESTYLE_CONTEXTS.vision;
 }
 
 /**
  * Get package item labels for a product.
  */
 export function getPackageItems(slug: string): string[] {
-  return PACKAGE_ITEMS[slug] ?? PACKAGE_ITEMS.halo;
+  return PACKAGE_ITEMS[slug] ?? PACKAGE_ITEMS.vision;
 }
 
 /**
@@ -97,35 +82,9 @@ export function getSlugFolder(slug: string): string {
  */
 export function getLegacyImages(slug: string): string[] {
   const legacyMap: Record<string, string[]> = {
-    halo: [
-      '/images/mouthpiece-1.jpg',
-      '/images/mouthpiece-2.jpg',
-      '/images/mouthpiece-3.jpg',
-      '/images/mouthpiece-4.jpg',
-      '/images/mouthpiece-5.jpg',
-      '/images/mouthpiece-6.jpg',
-    ],
-    wave: [
-      '/images/posture-corrector-1.webp',
-      '/images/posture-corrector-2.webp',
-      '/images/posture-corrector-3.webp',
-      '/images/posture-corrector-4.webp',
-      '/images/posture-corrector-5.webp',
-      '/images/posture-corrector-6.webp',
-    ],
-    'sleep-headband': [
-      '/images/sleep-headband-1.webp',
-      '/images/sleep-headband-2.webp',
-      '/images/sleep-headband-3.webp',
-      '/images/sleep-headband-4.webp',
-      '/images/sleep-headband-5.webp',
-      '/images/sleep-headband-6.webp',
-    ],
-    'neck-massager': [
-      '/images/pomelli_creative_image_9_16_0626Masaje2.png',
-      '/images/productos-reales/neck-massager.jpg',
-      '/images/masajeadorbuenoo1.png',
-      '/images/masajeadordeatial2.png',
+    vision: [
+      '/images/vision/vision-detail-night.jpg',
+      '/images/vision/vision-detail-filter.jpg',
     ],
   };
   return legacyMap[slug] ?? [];

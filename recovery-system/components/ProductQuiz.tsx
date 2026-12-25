@@ -31,13 +31,13 @@ interface Recommendation {
 const QUESTIONS: Question[] = [
   {
     id: 'q1',
-    text: '¿Cuál es tu principal problema de sueño?',
-    textEn: 'What\'s your main sleep problem?',
+    text: '¿Qué te molesta más al conducir de noche?',
+    textEn: 'What bothers you most when driving at night?',
     options: [
-      { id: 'snoring', label: 'Ronco por la noche', labelEn: 'I snore at night', icon: '😴' },
-      { id: 'backpain', label: 'Dolor de espalda', labelEn: 'Back pain', icon: '💆' },
-      { id: 'insomnia', label: 'No puedo dormirme', labelEn: 'Can\'t fall asleep', icon: '🌙' },
-      { id: 'tension', label: 'Tensión en el cuello', labelEn: 'Neck tension', icon: '🧊' },
+      { id: 'glare', label: 'El resplandor de los faros', labelEn: 'Headlight glare', icon: '💡' },
+      { id: 'sides', label: 'No ver bien los lados', labelEn: 'Missing what comes from the sides', icon: '👀' },
+      { id: 'rain', label: 'La lluvia y la carretera mojada', labelEn: 'Rain and wet roads', icon: '🌧️' },
+      { id: 'glasses', label: 'Llevar gafas graduadas', labelEn: 'Wearing prescription glasses', icon: '👓' },
     ],
   },
   {
@@ -46,127 +46,27 @@ const QUESTIONS: Question[] = [
     textEn: 'What do you prefer?',
     options: [
       { id: 'simple', label: 'Algo simple y rápido', labelEn: 'Something simple and quick', icon: '⚡' },
-      { id: 'tech', label: 'Algo con tecnología', labelEn: 'Something with technology', icon: '🔧' },
-      { id: 'comfort', label: 'Algo cómodo', labelEn: 'Something comfortable', icon: '☁️' },
-      { id: 'pro', label: 'Algo profesional', labelEn: 'Something professional', icon: '🏥' },
+      { id: 'tech', label: 'Filtro y protección UV', labelEn: 'Filter and UV protection', icon: '🔧' },
+      { id: 'comfort', label: 'Algo cómodo de llevar', labelEn: 'Something comfortable to wear', icon: '☁️' },
+      { id: 'pro', label: 'Más campo de visión', labelEn: 'Wider field of view', icon: '🛣️' },
     ],
   },
 ]
 
-const RECOMMENDATIONS: Record<string, Recommendation> = {
-  'snoring-simple': {
-    product: 'Noctip Halo',
-    slug: 'halo',
-    title: 'Noctip Halo',
-    description: 'Elimina los ronquidos desde la primera noche. Férula de silicona médica que avanza suavemente la mandíbula.',
-    icon: '😴',
-  },
-  'snoring-tech': {
-    product: 'Noctip Halo',
-    slug: 'halo',
-    title: 'Noctip Halo',
-    description: 'Tecnología de avanzamiento mandibular con ajuste de 10mm para un ajuste personalizado.',
-    icon: '😴',
-  },
-  'snoring-comfort': {
-    product: 'Noctip Halo',
-    slug: 'halo',
-    title: 'Noctip Halo',
-    description: 'Silicona hipoalergénica y suave que se adapta perfectamente a tu boca. Incluye estuche de viaje.',
-    icon: '😴',
-  },
-  'snoring-pro': {
-    product: 'Noctip Halo',
-    slug: 'halo',
-    title: 'Noctip Halo',
-    description: 'Diseño de doble capa con 10mm de micro-ajustes. Grado médico, hipoalergénica.',
-    icon: '😴',
-  },
-  'backpain-simple': {
-    product: 'Noctip Back',
-    slug: 'wave',
-    title: 'Noctip Back',
-    description: 'Corrige tu postura en 2 semanas. Soporte en forma de Y que jala tus hombros hacia atrás.',
-    icon: '💆',
-  },
-  'backpain-tech': {
-    product: 'Noctip Back',
-    slug: 'wave',
-    title: 'Noctip Back',
-    description: 'Correas ajustables de XS a XL con tecnología de soporte ergonómico.',
-    icon: '💆',
-  },
-  'backpain-comfort': {
-    product: 'Noctip Back',
-    slug: 'wave',
-    title: 'Noctip Back',
-    description: 'Malla transpirable que puedes usar debajo de la ropa. Nadie lo notará.',
-    icon: '💆',
-  },
-  'backpain-pro': {
-    product: 'Noctip Back',
-    slug: 'wave',
-    title: 'Noctip Back',
-    description: 'Soporte profesional en forma de Y con correas de velcro para ajuste ilimitado.',
-    icon: '💆',
-  },
-  'insomnia-simple': {
-    product: 'Noctip Rest',
-    slug: 'sleep-headband',
-    title: 'Noctip Rest',
-    description: 'Banda de audio para dormir. 45 gramos que desaparecen al ponértelos.',
-    icon: '🌙',
-  },
-  'insomnia-tech': {
-    product: 'Noctip Rest',
-    slug: 'sleep-headband',
-    title: 'Noctip Rest',
-    description: 'Bluetooth 5.0 con altavoces ultrafinos. Conecta a tu móvil y duerme con tu podcast favorito.',
-    icon: '🌙',
-  },
-  'insomnia-comfort': {
-    product: 'Noctip Rest',
-    slug: 'sleep-headband',
-    title: 'Noctip Rest',
-    description: 'Tela transpirable suave que no presiona tus orejas. Lavable a máquina.',
-    icon: '🌙',
-  },
-  'insomnia-pro': {
-    product: 'Noctip Rest',
-    slug: 'sleep-headband',
-    title: 'Noctip Rest',
-    description: '10+ horas de batería. Rango de frecuencia 20-20000 Hz para sonido claro.',
-    icon: '🌙',
-  },
-  'tension-simple': {
-    product: 'Noctip Cervical',
-    slug: 'neck-massager',
-    title: 'Noctip Cervical',
-    description: 'Masajeador cervical profesional en 15 minutos. Tres capas de relajación.',
-    icon: '🧊',
-  },
-  'tension-tech': {
-    product: 'Noctip Cervical',
-    slug: 'neck-massager',
-    title: 'Noctip Cervical',
-    description: 'Electrodos curvos con acabado mate que se adaptan a cualquier tipo de cuello.',
-    icon: '🧊',
-  },
-  'tension-comfort': {
-    product: 'Noctip Cervical',
-    slug: 'neck-massager',
-    title: 'Noctip Cervical',
-    description: 'Compacto y portátil. Úsalo en casa, oficina o viaje.',
-    icon: '🧊',
-  },
-  'tension-pro': {
-    product: 'Noctip Cervical',
-    slug: 'neck-massager',
-    title: 'Noctip Cervical',
-    description: 'Tres capas de relajación — nervios, vasos sanguíneos y músculos.',
-    icon: '🧊',
-  },
-}
+const RECOMMENDATIONS: Record<string, Recommendation> = Object.fromEntries(
+  QUESTIONS[0].options.flatMap((q1) =>
+    QUESTIONS[1].options.map((q2) => [
+      `${q1.id}-${q2.id}`,
+      {
+        product: 'Noctip',
+        slug: 'vision',
+        title: 'Noctip',
+        description: 'Gafas con lentes laterales y filtro amarillo UV400 que se ponen encima de tus gafas graduadas. Más campo de visión y menos deslumbramiento al volante.',
+        icon: '🕶️',
+      } satisfies Recommendation,
+    ])
+  )
+)
 
 export default function ProductQuiz() {
   const locale = useLocale()

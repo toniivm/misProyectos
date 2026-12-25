@@ -116,8 +116,8 @@
     "deal": "Deal",
     "trending": "Trending",
     "whyTitle": "Why it actually works",
-    "whyHeading": "Not marketing. Engineered for better sleep.",
-    "whyBody": "Every product is designed with one goal: you sleep better, recover faster, and feel it from the first night. No empty promises. Only results your body can feel."
+    "whyHeading": "Not marketing. Vision built for the road.",
+    "whyBody": "Noctip combines side lenses and a yellow UV400 filter to widen your peripheral vision and soften headlight glare. They go over your prescription glasses. Nothing to install."
   },
   "success": {
     "title": "Order confirmed!",
@@ -128,11 +128,11 @@
     "continueShopping": "Continue shopping"
   },
   "hero": {
-    "kicker": "Sleep science, real results",
-    "line1": "Fall asleep in minutes, not hours.",
-    "line2": "Wake up like you slept 10 hours.",
-    "subtitle": "Products your body feels from night one. Built for people who can't afford to sleep badly.",
-    "primary": "Find what I'm missing",
+    "kicker": "Night driving, real vision",
+    "line1": "More field of view, less glare.",
+    "line2": "See what comes from the sides.",
+    "subtitle": "Noctip glasses with side lenses and a yellow UV400 filter. They go over your prescription glasses. Nothing to install.",
+    "primary": "See Noctip",
     "secondary": "View all products"
   },
   "faq": {
@@ -144,7 +144,7 @@
     "signOut": "Sign out"
   },
   "footer": {
-    "tagline": "We sleep better so you live better.",
+    "tagline": "More vision on the road, more peace of mind at night.",
     "shop": "Shop",
     "support": "Support",
     "returns": "30 days to return",

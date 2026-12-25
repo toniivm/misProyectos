@@ -223,9 +223,9 @@ export default function ProductDetail({ product: legacyProduct }: { product: Pro
     { q: isEs ? '¿Necesito crear cuenta?' : 'Do I need an account?', a: isEs
       ? 'No. Compras como invitado y pagas con Stripe. Si quieres, creas cuenta después para ver tu pedido.'
       : 'No. Guest checkout with Stripe. Create an account later if you want to track your order.' },
-    { q: isEs ? '¿Puedo lavar o reutilizar?' : 'Is it washable/reusable?', a: isEs
-      ? 'Sí. Rest es lavable (retira los altavoces), Halo se enjuaga y dura meses, y Back y Cervical se limpian con un paño.'
-      : 'Yes. Rest is washable (remove speakers), Halo rinses and lasts months, Back/Cervical wipe clean.' },
+    { q: isEs ? '¿Cómo se limpian?' : 'How do I clean them?', a: isEs
+      ? 'Pásales un paño suave para quitar el polvo o las huellas. No necesitan cargarse ni instalarse.'
+      : 'Wipe them with a soft cloth to remove dust or fingerprints. No charging or setup needed.' },
   ];
 
   // ── Galería: solo fotos reales. Todas viven en lib/catalog.ts (renders IA retirados, 17 Oct).
@@ -233,29 +233,11 @@ export default function ProductDetail({ product: legacyProduct }: { product: Pro
 
   // Problem → Solution copy (CRO)
   const problemCopy: Record<string, { problem: string; solution: string; problemEn: string; solutionEn: string }> = {
-    'sleep-headband': {
-      problem: 'Auriculares que duelen',
-      solution: 'Audio sin presión',
-      problemEn: 'Earbuds that hurt',
-      solutionEn: 'Audio without pressure',
-    },
-    halo: {
-      problem: 'Roncas o tu pareja no duerme',
-      solution: 'Silencio desde la 1ª noche',
-      problemEn: 'Snoring keeps you apart',
-      solutionEn: 'Silence from night one',
-    },
-    wave: {
-      problem: 'Espalda cargada tras 8h',
-      solution: '15 min/día, invisible',
-      problemEn: 'Back aching after 8h',
-      solutionEn: '15 min/day, invisible',
-    },
-    'neck-massager': {
-      problem: 'Nuca piedra a las 7pm',
-      solution: 'Suelta en 15 min',
-      problemEn: 'Neck like stone at 7pm',
-      solutionEn: 'Loose in 15 min',
+    vision: {
+      problem: 'Faros que deslumbran y poco campo lateral',
+      solution: 'Más visión lateral, menos resplandor',
+      problemEn: 'Glaring headlights and blind sides',
+      solutionEn: 'Wider side vision, less glare',
     },
   }
   const pc = problemCopy[slug]
@@ -402,13 +384,7 @@ export default function ProductDetail({ product: legacyProduct }: { product: Pro
                   <span className="text-center">Genérico</span>
                 </div>
                 {(() => {
-                  const rows = product.slug === 'sleep-headband'
-                    ? [['Peso','45g','~80g'],['Batería','10h','4-6h'],['Lavable','Sí','No'],['BT','5.0','4.2']]
-                    : product.slug === 'halo'
-                    ? [['Ajuste','10mm micro','—'],['Moldeado','Hervir y morder','—'],['Material','Silicona médica','Plástico'],['Incluye','Estuche','No']]
-                    : product.slug === 'wave'
-                    ? [['Tallas','XS-XL','S/M/L'],['Invisible','Sí','No'],['Malla','Transpirable','Nylon'],['Tiempo','15 min/día','1h']]
-                    : [['Tiempo','15 min','30 min'],['Peso','200g','500g'],['Auto-off','Sí 15min','No'],['Portátil','Sí','No']];
+                  const rows = [['Lentes laterales','Sí','No'],['Filtro','Amarillo UV400','Sin filtro'],['Sobre gafas graduadas','Sí','No'],['Instalación','Ninguna','Requiere ajuste']];
                   return rows.map(([a,b,c]) => (
                     <div key={a} className="grid grid-cols-3 text-[12px] px-3 py-2.5 border-t border-white/[0.05]">
                       <span className="text-[#8791a1]">{a}</span>
@@ -476,36 +452,36 @@ export default function ProductDetail({ product: legacyProduct }: { product: Pro
             <ProductBenefits slug={product.slug} />
 
             {/* ── Lifestyle / Benefit Visual — only show rich lifestyle where images exist ── */}
-            {(slug === 'sleep-headband' || slug === 'neck-massager') && (
+            {slug === 'vision' && (
               <section className="mt-10 sm:mt-16 overflow-hidden rounded-2xl border border-white/[0.06] bg-[#0d1219]">
                 <div className="grid sm:grid-cols-2">
                   <div className="relative aspect-[4/3] sm:aspect-auto sm:min-h-[320px] bg-[#080c12] overflow-hidden">
                     <img
-                      src={slug === 'sleep-headband' ? '/images/brand/antifaz-real-1.jpg' : '/images/cervical/gallery/1.jpg'}
-                      alt={`${displayName} lifestyle`}
+                      src="/images/vision/vision-detail-night.jpg"
+                      alt={`${displayName} · conducción nocturna`}
                       className="absolute inset-0 h-full w-full object-cover"
                       loading="lazy"
                       onError={(e)=>{(e.target as HTMLImageElement).style.display='none'}}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                     <div className="absolute bottom-3 left-3 rounded-full bg-black/50 px-3 py-1 text-[11px] font-bold text-white backdrop-blur border border-white/10">
-                      {slug === 'sleep-headband' ? (isEs ? 'Durmiendo de lado · Sin presión' : 'Side sleeping · No pressure') : (isEs ? '15 min · Hombros ligeros' : '15 min · Shoulders light')}
+                      {isEs ? 'Noche y lluvia · Más visión lateral' : 'Night and rain · Wider side vision'}
                     </div>
                   </div>
                   <div className="p-6 sm:p-8 flex flex-col justify-center">
                     <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#10BFD8]">{isEs ? 'Prueba visual' : 'Visual proof'}</span>
                     <h3 className="mt-2 text-[18px] font-bold text-[#f2eee7] leading-tight">
-                      {slug === 'sleep-headband' ? (isEs ? 'Se ve como parte de tu noche. No como un aparato.' : 'Looks like part of your night. Not a device.') : (isEs ? 'Compacto. Lo usas donde estás.' : 'Compact. Use it where you are.')}
+                      {isEs ? 'Ves lo que viene de los lados, sin quitarte las gafas.' : 'See what comes from the sides, without taking off your glasses.'}
                     </h3>
                     <p className="mt-2 text-[13px] leading-[1.6] text-[#8791a1]">
-                      {slug === 'sleep-headband'
-                        ? (isEs ? 'La tela suave desaparece al ponértela. Duermes de lado sin que nada presione tus orejas. A la mañana, altavoces fuera y a la lavadora.' : 'Soft fabric disappears when you wear it. Sleep on your side with nothing pressing your ears. Morning: speakers out, machine wash.')
-                        : (isEs ? '200g, sin cables. En casa, en la oficina o de viaje. Una sesión y notas los hombros más ligeros. 15 min con temporizador automático.' : '200g, cordless. At home, office or travel. One session and shoulders feel lighter. 15 min with auto timer.')}
+                      {isEs
+                        ? 'Las lentes laterales amplían tu campo de visión y el filtro amarillo UV400 suaviza el resplandor de los faros. Se ponen encima de tus gafas graduadas en un segundo.'
+                        : 'Side lenses widen your field of view and the yellow UV400 filter softens headlight glare. They go over your prescription glasses in seconds.'}
                     </p>
                     <div className="mt-4 flex flex-wrap gap-2">
-                      <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-[11px] text-[#c8d0da]">{slug === 'sleep-headband' ? '45g' : '200g'}</span>
-                      <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-[11px] text-[#c8d0da]">{slug === 'sleep-headband' ? 'Lavable' : '15 min'}</span>
-                      <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-[11px] text-[#c8d0da]">{slug === 'sleep-headband' ? '10h batería' : 'Portátil'}</span>
+                      <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-[11px] text-[#c8d0da]">UV400</span>
+                      <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-[11px] text-[#c8d0da]">{isEs ? 'Lentes laterales' : 'Side lenses'}</span>
+                      <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-[11px] text-[#c8d0da]">{isEs ? 'Sobre gafas graduadas' : 'Over prescription glasses'}</span>
                     </div>
                   </div>
                 </div>

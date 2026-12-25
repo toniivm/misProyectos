@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { useLocale } from 'next-intl'
-import { Moon, Zap, Heart, Shield, Clock, Headphones } from 'lucide-react'
+import { Eye, Zap, Heart, Shield, Clock, Glasses } from 'lucide-react'
 
 const EASE_OUT = [0.0, 0.0, 0.2, 1] as const
 
@@ -19,37 +19,13 @@ interface Benefit {
 }
 
 const BENEFITS: Record<string, Benefit[]> = {
-  'sleep-headband': [
-    { icon: Moon, title: 'Audio sin presión', titleEn: 'Audio without pressure', description: 'Los altavoces planos van dentro del tejido: duermes de lado sin nada clavado en la oreja.', descriptionEn: 'Flat speakers sit inside the fabric: sleep on your side with nothing pressing your ear.' },
-    { icon: Headphones, title: 'Bluetooth 5.0', titleEn: 'Bluetooth 5.0', description: 'Conecta tu móvil en segundos y pon tu podcast o ruido blanco. Sin apps.', descriptionEn: 'Connect your phone in seconds and play your podcast or white noise. No apps.' },
-    { icon: Clock, title: 'Toda la noche', titleEn: 'All night long', description: 'Hasta 10 horas de batería: aguanta tu noche entera sin cargarla.', descriptionEn: 'Up to 10 hours of battery: lasts your whole night without a charge.' },
-    { icon: Shield, title: 'Lavable a máquina', titleEn: 'Machine washable', description: 'Saca los altavoces y a la lavadora. Como nueva cada semana.', descriptionEn: 'Remove the speakers and machine wash it. Fresh every week.' },
-    { icon: Zap, title: 'Talla única elástica', titleEn: 'One stretch size', description: 'Se adapta a cualquier cabeza. Nada que elegir ni medir.', descriptionEn: 'Stretches to fit any head. Nothing to choose or measure.' },
-    { icon: Heart, title: 'Solo 45 g', titleEn: 'Just 45 g', description: 'Tan ligera que a los pocos minutos te olvidas de que la llevas puesta.', descriptionEn: 'So light you forget you are wearing it within minutes.' },
-  ],
-  halo: [
-    { icon: Moon, title: 'Vía aérea abierta', titleEn: 'Open airway', description: 'Avanza suavemente la mandíbula para mantener la vía aérea abierta mientras duermes.', descriptionEn: 'Gently moves your jaw forward to keep your airway open while you sleep.' },
-    { icon: Zap, title: 'Ajuste de 10 mm', titleEn: '10 mm adjustment', description: 'Micro-ajustes para que encaje en tu boca, no al revés.', descriptionEn: 'Micro-adjustments so it fits your mouth, not the other way around.' },
-    { icon: Heart, title: 'Silicona de grado médico', titleEn: 'Medical-grade silicone', description: 'Suave, hipoalergénica y libre de BPA.', descriptionEn: 'Soft, hypoallergenic and BPA-free.' },
-    { icon: Clock, title: 'Lista en minutos', titleEn: 'Ready in minutes', description: 'Se moldea en agua caliente: hervir y morder, y ya es tuya.', descriptionEn: 'Molds in hot water: boil and bite, and it is yours.' },
-    { icon: Shield, title: 'Limpieza en segundos', titleEn: 'Cleans in seconds', description: 'Se enjuaga después de cada uso y lista para la noche siguiente.', descriptionEn: 'Rinse after each use and ready for the next night.' },
-    { icon: Headphones, title: 'Estuche incluido', titleEn: 'Case included', description: 'Compacto: cabe en el neceser o en la maleta.', descriptionEn: 'Compact: fits in your washbag or suitcase.' },
-  ],
-  wave: [
-    { icon: Zap, title: 'Hombros a su sitio', titleEn: 'Shoulders back', description: 'El diseño en Y devuelve los hombros atrás de forma natural.', descriptionEn: 'The Y-shape gently guides your shoulders back.' },
-    { icon: Heart, title: 'Invisible debajo de la ropa', titleEn: 'Invisible under clothes', description: 'Ni se nota: camisa o camiseta por encima y listo.', descriptionEn: 'Nobody notices: shirt on top and done.' },
-    { icon: Clock, title: '15 minutos al día', titleEn: '15 minutes a day', description: 'Un rato en casa basta para que el hábito se quede.', descriptionEn: 'A short session at home is all it takes for the habit to stick.' },
-    { icon: Shield, title: 'Malla transpirable', titleEn: 'Breathable mesh', description: 'No da calor ni pica, ni en jornadas largas.', descriptionEn: 'No heat, no itch — even on long days.' },
-    { icon: Moon, title: 'Tallas XS–XL', titleEn: 'XS–XL sizes', description: 'Correas de velcro que se ajustan a tu cuerpo.', descriptionEn: 'Hook-and-loop straps that adapt to your body.' },
-    { icon: Headphones, title: '≈120 g', titleEn: '≈120 g', description: 'Ligero y portátil: llévalo al trabajo o de viaje.', descriptionEn: 'Light and portable: take it to work or on a trip.' },
-  ],
-  'neck-massager': [
-    { icon: Moon, title: '15 minutos y listo', titleEn: '15 minutes and done', description: 'Calor suave y masaje con temporizador automático.', descriptionEn: 'Gentle heat and massage with an automatic timer.' },
-    { icon: Zap, title: 'Sin cables', titleEn: 'Cordless', description: 'Úsalo en el sofá, en la oficina o de viaje.', descriptionEn: 'Use it on the sofa, at the office or while travelling.' },
-    { icon: Heart, title: 'Se adapta a tu cuello', titleEn: 'Adapts to your neck', description: 'No aprieta y es suave al tacto.', descriptionEn: 'No pressure and soft to the touch.' },
-    { icon: Clock, title: 'Solo 200 g', titleEn: 'Just 200 g', description: 'Ligero y compacto: 17 × 5 × 17 cm.', descriptionEn: 'Light and compact: 17 × 5 × 17 cm.' },
-    { icon: Shield, title: 'Controles sencillos', titleEn: 'Simple controls', description: 'Se maneja solo, sin apps ni complicaciones.', descriptionEn: 'On-device controls. No apps, no fuss.' },
-    { icon: Headphones, title: 'Donde estés', titleEn: 'Wherever you are', description: 'La sesión de 15 min que tu nuca pide al llegar a casa.', descriptionEn: 'The 15-min session your neck asks for after a long day.' },
+  vision: [
+    { icon: Eye, title: 'Más visión lateral', titleEn: 'Wider side vision', description: 'Las lentes laterales amplían tu campo de visión para ver lo que viene de los lados.', descriptionEn: 'Side lenses widen your field of view so you see what comes from the sides.' },
+    { icon: Zap, title: 'Filtro amarillo UV400', titleEn: 'Yellow UV400 filter', description: 'Suaviza el resplandor de los faros y reduce la luz que molesta al conducir de noche.', descriptionEn: 'Softens headlight glare and cuts the light that gets in the way at night.' },
+    { icon: Glasses, title: 'Sobre tus gafas graduadas', titleEn: 'Fits over prescription glasses', description: 'Te las pones encima de tus gafas. Sin instalación ni adaptaciones.', descriptionEn: 'They go right over your prescription glasses. No fitting or setup.' },
+    { icon: Shield, title: 'Protección UV400', titleEn: 'UV400 protection', description: 'Filtro UV400 pensado para la conducción nocturna y la luz intensa.', descriptionEn: 'UV400 filter designed for night driving and harsh light.' },
+    { icon: Clock, title: '30 días para probarlas', titleEn: '30 days to try', description: 'Pruébalas en tus trayectos reales. Si no te convencen, tienes 30 días.', descriptionEn: 'Try them on your real drives. You have 30 days to decide.' },
+    { icon: Heart, title: '2 años de garantía', titleEn: '2-year warranty', description: 'Dos años de garantía para conducir con tranquilidad.', descriptionEn: 'Two years of warranty for peace of mind on the road.' },
   ],
 }
 

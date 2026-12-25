@@ -54,7 +54,7 @@ function reducer(state: CartState, action: Action): CartState {
       return { ...state, items: validated };
     }
     case 'ADD': {
-      // Key includes name to support same slug with different size (e.g. wave M vs L)
+      // Key includes name to distinguish individual packs from bundles
       const key = `${action.item.slug}::${action.item.name}`
       const existing = state.items.find((i) => `${i.slug}::${i.name}` === key);
       if (existing) {
