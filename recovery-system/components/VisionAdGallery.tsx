@@ -8,6 +8,11 @@ const AD = {
   poster: '/images/vision/ads/noctip-poster.jpg',
 }
 
+const AD2 = {
+  src: '/videos/ads/noctip-frame-ad-9x16.mp4',
+  poster: '/images/vision/frame-dark.jpg',
+}
+
 const COPY = {
   es: {
     eyebrow: 'El anuncio',
@@ -19,8 +24,9 @@ const COPY = {
       'Foto real del encaje encima de unas gafas graduadas',
     ],
     play: 'Ver el anuncio',
+    play2: 'Ver el anuncio nuevo',
     watch: 'Ver anuncio',
-    note: 'El mismo vídeo que estamos probando en Meta, TikTok y YouTube Shorts.',
+    note: 'Los mismos vídeos que estamos probando en Meta, TikTok y YouTube Shorts.',
     sim: 'simulación visual',
     close: 'Cerrar anuncio',
   },
@@ -34,8 +40,9 @@ const COPY = {
       'Real photo of it fitting over prescription glasses',
     ],
     play: 'Watch the ad',
+    play2: 'Watch the new ad',
     watch: 'Watch ad',
-    note: 'The same video we are testing on Meta, TikTok and YouTube Shorts.',
+    note: 'The same videos we are testing on Meta, TikTok and YouTube Shorts.',
     sim: 'visual simulation',
     close: 'Close ad',
   },
@@ -43,27 +50,27 @@ const COPY = {
 
 export default function VisionAdGallery({ isEs }: { isEs: boolean }) {
   const copy = isEs ? COPY.es : COPY.en
-  const [open, setOpen] = useState(false)
+  const [openSrc, setOpenSrc] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!open) return
+    if (!openSrc) return
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key === 'Escape') setOpenSrc(null)
     }
     window.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = previous
       window.removeEventListener('keydown', onKey)
     }
-  }, [open])
+  }, [openSrc])
 
   return (
     <section id="videos" className="relative overflow-hidden bg-[#0C2B25] text-[#F3EEE4]">
       <div className="mx-auto grid max-w-[1360px] items-center gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,400px)_1fr] lg:gap-16">
         <button
-          onClick={() => setOpen(true)}
+          onClick={() => setOpenSrc(AD.src)}
           className="group relative mx-auto w-full max-w-[380px] overflow-hidden rounded-[28px] border border-[#F3EEE4]/12 bg-[#04110F] text-left transition hover:border-[#F5B301]/45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5B301]"
           aria-label={`${copy.watch} — Noctip`}
         >
@@ -108,29 +115,36 @@ export default function VisionAdGallery({ isEs }: { isEs: boolean }) {
           </ul>
 
           <button
-            onClick={() => setOpen(true)}
+            onClick={() => setOpenSrc(AD.src)}
             className="group mt-8 inline-flex min-h-[54px] items-center gap-2 rounded-full bg-[#F5B301] px-7 py-4 text-[14px] font-bold text-[#071A18] transition hover:-translate-y-0.5 hover:bg-[#FFC72C]"
           >
             {copy.play}
+            <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+          </button>
+          <button
+            onClick={() => setOpenSrc(AD2.src)}
+            className="group ml-3 mr-3 mt-4 inline-flex min-h-[54px] items-center gap-2 rounded-full border border-[#F3EEE4]/25 px-7 py-4 text-[14px] font-semibold text-[#F3EEE4] transition hover:border-[#F5B301] hover:text-[#F5B301] sm:mt-8"
+          >
+            {copy.play2}
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </button>
           <p className="mt-3 max-w-[420px] text-[10px] leading-[1.6] text-[#F3EEE4]/35">{copy.note}</p>
         </div>
       </div>
 
-      {open && (
+      {openSrc && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-[#04110F]/95 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label={copy.watch}
-          onClick={() => setOpen(false)}
+          onClick={() => setOpenSrc(null)}
         >
           <div className="relative w-full max-w-[400px]" onClick={(event) => event.stopPropagation()}>
             <video
-              key={AD.src}
-              src={AD.src}
-              poster={AD.poster}
+              key={openSrc}
+              src={openSrc}
+              poster={openSrc === AD2.src ? AD2.poster : AD.poster}
               className="aspect-[9/16] w-full rounded-[26px] border border-white/10 bg-black object-cover"
               controls
               autoPlay
@@ -138,7 +152,7 @@ export default function VisionAdGallery({ isEs }: { isEs: boolean }) {
               loop
             />
             <button
-              onClick={() => setOpen(false)}
+              onClick={() => setOpenSrc(null)}
               className="absolute -right-3 -top-3 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-[#04110F] text-[#F3EEE4] transition hover:border-[#F5B301] hover:text-[#F5B301]"
               aria-label={copy.close}
             >
