@@ -120,7 +120,7 @@ export default function NewsletterPopup() {
           >
             <button
               onClick={dismiss}
-              className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full text-[#5B6B68] transition hover:bg-white/[0.08] hover:text-white"
+              className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full text-[#F3EEE4]/70 transition hover:bg-white/[0.08] hover:text-white"
               aria-label={isEs ? 'Cerrar' : 'Close'}
             >
               <X size={16} />
@@ -132,15 +132,15 @@ export default function NewsletterPopup() {
               <div className="relative">
                 {!submitted ? (
                   <>
-                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#0F766E]/20 bg-[#0F766E]/10 sm:h-14 sm:w-14">
-                      <Sparkles size={22} className="text-[#0F766E]" />
+                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#F5B301]/25 bg-[#F5B301]/10 sm:h-14 sm:w-14">
+                      <Sparkles size={22} className="text-[#F5B301]" />
                     </div>
 
-                    <h3 className="text-[18px] font-bold tracking-[-0.03em] text-[#14211F] sm:text-[22px]">
+                    <h3 className="text-[18px] font-bold tracking-[-0.03em] text-[#F3EEE4] sm:text-[22px]">
                       {isEs ? 'Mantente al día' : 'Stay in the loop'}
                     </h3>
-                    <p className="mt-2 text-[13px] leading-6 text-[#5B6B68] sm:text-[14px]">
-                      {isEs ? 'Novedades, consejos de sueño y ofertas exclusivas. Sin spam.' : 'New releases, sleep tips, and exclusive offers. No spam.'}
+                    <p className="mt-2 text-[13px] leading-6 text-[#F3EEE4]/70 sm:text-[14px]">
+                      {isEs ? 'Novedades, consejos útiles y ofertas exclusivas de Noctip. Sin spam.' : 'Noctip news, useful tips and exclusive offers. No spam.'}
                     </p>
 
                     <form onSubmit={handleSubmit} className="mt-5 space-y-3 sm:mt-6">
@@ -173,7 +173,7 @@ export default function NewsletterPopup() {
                       </button>
                     </form>
 
-                    <p className="mt-3 text-[11px] text-[#4a5568]">
+                    <p className="mt-3 text-[11px] text-[#F3EEE4]/55">
                       {isEs ? 'Sin spam. Cancela cuando quieras.' : 'No spam. Unsubscribe anytime.'}
                     </p>
                   </>
@@ -186,10 +186,10 @@ export default function NewsletterPopup() {
                     <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20">
                       <Check size={28} className="text-emerald-400" />
                     </div>
-                    <h3 className="text-[20px] font-bold text-[#14211F]">
+                    <h3 className="text-[20px] font-bold text-[#F3EEE4]">
                       {isEs ? '¡Gracias!' : 'Thank you!'}
                     </h3>
-                    <p className="mt-2 text-[14px] text-[#5B6B68]">
+                    <p className="mt-2 text-[14px] text-[#F3EEE4]/70">
                       {isEs ? 'Te mantendremos informado.' : 'We\'ll keep you posted.'}
                     </p>
                   </motion.div>
