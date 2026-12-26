@@ -70,6 +70,7 @@ function ProductCard({ product, locale }: { product: CatalogProduct; locale: str
   }
 
   const savings = product.comparePrice > 0 ? Math.round(((product.comparePrice - product.price) / product.comparePrice) * 100) : 0
+  const fmtPrice = (n: number) => locale === 'es' ? n.toFixed(2).replace('.', ',') + ' €' : '€' + n.toFixed(2)
 
   return (
     <Link href={`/${locale}/products/${product.slug}`} className="group block">
@@ -97,9 +98,11 @@ function ProductCard({ product, locale }: { product: CatalogProduct; locale: str
           {product.badge && (
             <div className="absolute left-3 top-3 z-10"><Badge type={product.badge} locale={locale} /></div>
           )}
-          <div className="absolute right-3 top-3 z-10 rounded-full border border-white/10 bg-[#0c1016]/60 px-2 py-0.5 text-[11px] font-medium text-white/70 backdrop-blur-sm">
-            -{savings}%
-          </div>
+          {savings > 0 && (
+            <div className="absolute right-3 top-3 z-10 rounded-full border border-white/10 bg-[#0c1016]/60 px-2 py-0.5 text-[11px] font-medium text-white/70 backdrop-blur-sm">
+              -{savings}%
+            </div>
+          )}
         </div>
 
         <div className="flex flex-1 flex-col gap-2 p-4">
@@ -115,8 +118,10 @@ function ProductCard({ product, locale }: { product: CatalogProduct; locale: str
           <p className="line-clamp-2 text-[12px] leading-5 text-[#8791a1]">{desc}</p>
           <div className="mt-auto flex items-end justify-between gap-2 pt-3">
             <div>
-              <span className="text-[18px] font-bold text-[#f2eee7]">€{product.price}</span>
-              <span className="ml-2 text-[12px] text-[#4a5568] line-through">€{product.comparePrice}</span>
+              <span className="text-[18px] font-bold text-[#f2eee7]">{fmtPrice(product.price)}</span>
+              {product.comparePrice > product.price && (
+                <span className="ml-2 text-[12px] text-[#4a5568] line-through">{fmtPrice(product.comparePrice)}</span>
+              )}
             </div>
             <button onClick={handleAdd}
               className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[12px] font-semibold transition-all duration-200 ${
