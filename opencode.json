@@ -3,7 +3,7 @@
   "model": "opencode-go/muse-ember-1.1",
   "agents": {
     "build": {
-      "model": "opencode-go/muse-ember-1.1#medium"
+      "model": "opencode-go/muse-ember-1.1#high"
     }
   },
   "instructions": ["recovery-system/AGENTS.md", "recovery-system/docs/DESIGN_SYSTEM.md"],
