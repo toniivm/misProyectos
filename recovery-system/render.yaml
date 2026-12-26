@@ -4,7 +4,7 @@ services:
     runtime: node
     buildCommand: npm install && npm run build
     startCommand: node static-server.js
-    healthCheckPath: /
+    healthCheckPath: /es
     envVars:
       - key: NODE_ENV
         value: production
