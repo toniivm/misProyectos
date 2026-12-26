@@ -21,6 +21,41 @@ const mimeTypes = {
   '.xml': 'application/xml; charset=utf-8'
 };
 
+const OLD_PRODUCT_SLUGS = {
+  dry: 'vision', 'dry-duo': 'vision-duo', 'dry-trio': 'vision-trio',
+  vapor: 'vision', 'vapor-duo': 'vision-duo', 'vapor-trio': 'vision-trio',
+  halo: 'vision', wave: 'vision', 'sleep-headband': 'vision', 'neck-massager': 'vision',
+  'sleepband-pro': 'vision', 'white-noise-pro': 'vision', 'weighted-mask-pro': 'vision',
+  'weighted-mask': 'vision', calm: 'vision', sleepband: 'vision', rest: 'vision',
+  back: 'vision', cervical: 'vision',
+};
+const OLD_CATEGORY_SLUGS = ['sleep-audio', 'neck-recovery', 'sensory'];
+
+function redirectTarget(requestPath) {
+  const raw = requestPath || '/';
+  const [pathname, query] = raw.split('?');
+  let cleanPath = decodeURIComponent(pathname);
+  const suffix = query ? `?${query}` : '';
+
+  if (cleanPath === '/') return { location: `/es${suffix}`, status: 302 };
+
+  const localeMatch = cleanPath.match(/^\/(es|en)\/(.*)$/);
+  const locale = localeMatch ? localeMatch[1] : 'es';
+  const rest = localeMatch ? localeMatch[2] : cleanPath.replace(/^\//, '');
+
+  const product = rest.match(/^products\/([^/]+)\/?$/);
+  if (product && OLD_PRODUCT_SLUGS[product[1]]) {
+    return { location: `/${locale}/products/${OLD_PRODUCT_SLUGS[product[1]]}${suffix}`, status: 301 };
+  }
+
+  const shop = rest.match(/^shop\/([^/]+)\/?$/);
+  if (shop && OLD_CATEGORY_SLUGS.includes(shop[1])) {
+    return { location: `/${locale}/shop/vision${suffix}`, status: 301 };
+  }
+
+  return null;
+}
+
 function resolvePath(requestPath) {
   let cleanPath = decodeURIComponent((requestPath || '/').split('?')[0]);
   // Normaliza la barra final (/es/ → /es): si no, el export estático devuelve 404
@@ -44,11 +79,25 @@ function resolvePath(requestPath) {
 
 http
   .createServer((req, res) => {
+    const redirect = redirectTarget(req.url);
+    if (redirect) {
+      res.writeHead(redirect.status, { Location: redirect.location });
+      res.end();
+      return;
+    }
+
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+
     const filePath = resolvePath(req.url);
 
     if (!filePath) {
+      const notFoundPath = resolvePath('/404.html');
       res.statusCode = 404;
-      res.end('Not found');
+      res.setHeader('Content-Type', mimeTypes['.html']);
+      if (notFoundPath) fs.createReadStream(notFoundPath).pipe(res);
+      else res.end('Not found');
       return;
     }
 
