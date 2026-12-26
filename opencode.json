@@ -1,5 +1,11 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "model": "opencode-go/hy4-flash",
+  "agents": {
+    "build": {
+      "model": "opencode-go/hy4-flash#high"
+    }
+  },
   "instructions": ["recovery-system/AGENTS.md", "recovery-system/docs/DESIGN_SYSTEM.md"],
   "references": {
     "design": {
