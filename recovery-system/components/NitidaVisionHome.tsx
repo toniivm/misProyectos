@@ -363,6 +363,31 @@ export default function NitidaVisionHome() {
           </div>
         </div>
 
+        {/* REAL FRAMES */}
+        <section className="bg-[#071A18] text-[#F3EEE4]">
+          <div className="mx-auto max-w-[1360px] px-4 py-14 sm:px-6">
+            <div className="grid gap-4 md:grid-cols-3 md:gap-5">
+              {[
+                { src: '/images/vision/frame-fit.jpg', es: 'Se pone encima de tus gafas graduadas', en: 'Fits over your prescription glasses' },
+                { src: '/images/vision/frame-road-car.jpg', es: 'El arcén entra en tu campo', en: 'The shoulder enters your field' },
+                { src: '/images/vision/frame-angle.jpg', es: 'Lente lateral real', en: 'Real side lens' },
+              ].map((f) => (
+                <figure key={f.src} className="group">
+                  <div className="overflow-hidden rounded-[20px] bg-[#0C2B25]">
+                    <img
+                      src={f.src}
+                      alt={isEs ? f.es : f.en}
+                      className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption className="mt-3 text-[12px] font-semibold text-[#F3EEE4]/70">{isEs ? f.es : f.en}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* PROBLEM */}
         <section id="problema" className="bg-[#F3EEE4]">
           <div className="mx-auto max-w-[1360px] px-4 py-20 sm:px-6 sm:py-28">

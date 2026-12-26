@@ -25,8 +25,11 @@ const eur = (n: number) => n.toFixed(2).replace('.', ',') + ' €'
 
 const GALLERY = [
   { kind: 'cut' as const },
+  { kind: 'img' as const, src: '/images/vision/frame-fit.jpg' },
   { kind: 'img' as const, src: '/images/vision/vision-detail-night.jpg' },
   { kind: 'img' as const, src: '/images/vision/vision-detail-side.jpg' },
+  { kind: 'img' as const, src: '/images/vision/frame-road.jpg' },
+  { kind: 'img' as const, src: '/images/vision/frame-dark.jpg' },
 ]
 
 const COPY = {
