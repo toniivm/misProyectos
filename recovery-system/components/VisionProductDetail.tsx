@@ -30,6 +30,7 @@ const GALLERY = [
   { kind: 'img' as const, src: '/images/vision/vision-detail-side.jpg' },
   { kind: 'img' as const, src: '/images/vision/frame-road.jpg' },
   { kind: 'img' as const, src: '/images/vision/frame-dark.jpg' },
+  { kind: 'img' as const, src: '/images/vision/frame-glare.jpg' },
 ]
 
 const COPY = {
