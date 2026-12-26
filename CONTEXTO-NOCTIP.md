@@ -57,3 +57,31 @@ anuncios activos, marca registrada en EUIPO.
 Pendiente de Antonio: (1) qué comprar con 30-40 € como cesta de control (kit ~10,99 € y/o cortina
 Tommee Tippee 24,99 € en Amazon.es = 35,98 € ambos); (2) ruta final tras el test (kit vs sistema);
 (3) Página+píxel de Meta; (4) datos: capital, cámara/contenido, B2B sí/no, datos tienda gafas.
+
+## Plan de aterrizaje gratuito (preparado 26-12-2026, sin publicar ni gastar)
+Decisión de compra: Antonio dijo «todavía no» a la cesta el 26-12-2026. Nada comprado.
+Producto elegido para validar: **Kit Blackout personal** (antifaz 3D + tapones). Sistema habitación
+queda como upsell/fase 2 si el test de la cortina de control lo justifica.
+
+Estructura de landing (patrón Bollsen/Loop/Sleepout, sin inventar prueba social ni dB):
+1. Hero: demo en vídeo de linterna (luz nasal = fracaso visible) + titular «Duerme de día como si fuera de noche».
+2. Dolor de turnos con datos (23% turnos España, 10,8% noche) + «para quién / para quién no».
+3. Gates en lenguaje llano: blackout real nariz/laterales, dormir de lado sin presión, tapones por tallas.
+4. Qué incluye el kit + paquete <200 g + precio 54,90 € y pack pareja con precio por unidad.
+5. Prueba 60 noches (subir a 100 solo con datos de devoluciones), devolución sencilla, pago seguro.
+6. FAQ honesta: alarmas se oyen, sin claims médicos, sin «silencio total», sin dB sin ensayo.
+7. Comparativa kit vs antifaz barato (con la muestra dorada real, no antes).
+
+5 guiones cortos para grabar con la muestra (formato 9:16, gancho en 2 s):
+1. Salida de turno 08:07: luz y ruido → antifaz puesto → negro. «Esto es dormir de día.»
+2. Test linterna: «Si entra luz por la nariz, no es blackout. Mira el contorno.»
+3. De lado sin dolor: «El problema no es dormirse. Es aguantar de lado 6 horas.»
+4. Pareja que ronca: «No puedo cambiar sus ronquidos. Sí mi lado de la cama.»
+5. Tallas de tapones: «Cuatro tallas, diez segundos. El que aprieta, fuera.»
+
+RFQ listo para enviar cuando Antonio dé OK (no enviado): a Sian (kit completo) y Aofeite (antifaz
+mejor modelo) + Poblex (tapones UE). Pedir: nivel medio-premium (no el barato), materiales/medidas/
+dureza Shore A, muestra dorada firmada, precios 300/1.000/3.000, MOQ logo/packaging, DDP España
+cerrado para muestras, documentos UE del modelo exacto (tapones; antifaz no cubre EN 352),
+confirmación escrita de diseño propio/genérico NO infractor tipo Loop, y aviso de prueba con
+10 probadores y gates medibles. Comparar respuestas en tabla antes de pagar muestras.
