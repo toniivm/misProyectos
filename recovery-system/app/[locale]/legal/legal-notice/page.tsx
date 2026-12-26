@@ -1,11 +1,26 @@
 'use client'
 import { useLocale } from 'next-intl'
+import Link from 'next/link'
+import { ArrowLeft } from 'lucide-react'
 
 export default function LegalNoticePage() {
   const locale = useLocale();
   const isEs = String(locale || '').toLowerCase().startsWith('es');
   return (
-    <div className="mx-auto max-w-4xl p-8 bg-white text-[#14211F] min-h-screen">
+    <div className="min-h-screen bg-white text-[#14211F]">
+      <header className="border-b border-[#E5E0D6] bg-white/90 px-5 py-4 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-4xl items-center justify-between">
+          <Link href={`/${locale}`} className="flex min-h-[44px] min-w-[44px] items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#14211F]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#0F766E] text-[13px] font-extrabold leading-none text-[#FFFFFF]">N</span>
+            <span className="hidden sm:block">Noctip</span>
+          </Link>
+          <Link href={`/${locale}`} className="flex min-h-[44px] items-center gap-1.5 text-[13px] text-[#5B6B68] hover:text-[#14211F] transition-colors">
+            <ArrowLeft size={14} />
+            {isEs ? 'Volver' : 'Back'}
+          </Link>
+        </div>
+      </header>
+      <main className="mx-auto max-w-4xl p-8">
       <h1 className="text-2xl font-bold mb-4">
         {isEs ? 'Aviso Legal' : 'Legal Notice'}
       </h1>
@@ -153,6 +168,7 @@ export default function LegalNoticePage() {
             : 'Last updated: June 1, 2026.'}
         </p>
       </div>
+      </main>
     </div>
   )
 }

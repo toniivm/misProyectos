@@ -127,7 +127,7 @@ export default function ContactPage() {
                   : 'Thank you for reaching out. We\'ll respond within 24 hours.'}
               </p>
               <Link href={`/${locale}`}
-                className="mt-6 inline-flex items-center rounded-full bg-[#0F766E] px-6 py-3 text-[13px] font-semibold text-[#FFFFFF]">
+                className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-[#0F766E] px-6 py-3 text-[13px] font-semibold text-[#FFFFFF]">
                 {isEs ? 'Volver a la tienda' : 'Back to shop'}
               </Link>
             </div>

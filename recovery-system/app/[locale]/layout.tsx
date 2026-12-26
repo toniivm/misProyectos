@@ -114,6 +114,7 @@ export default async function LocaleLayout({children, params}: Props) {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
+      email: 'support@noctip.com',
       availableLanguage: ['Spanish', 'English'],
     },
   };
@@ -159,77 +160,42 @@ export default async function LocaleLayout({children, params}: Props) {
     },
   };
 
-  // FAQ structured data for rich snippets
+  // FAQ structured data for rich snippets (must match the FAQ shown on the home page)
+  const homeFaqs: [string, string][] = isEs
+    ? [
+        ['¿Valen si llevo gafas graduadas?', 'Sí. Están diseñadas para ponerse por encima de tus gafas. No sustituyen a tus gafas ni a tu graduación.'],
+        ['¿Se nota de verdad?', 'Sí, sobre todo en los laterales y con luces de frente. No es visión nocturna: es más campo y menos resplandor. Si no lo notas, tienes 30 días.'],
+        ['¿Puedo conducir de día?', 'Sí, aunque están pensadas para noche, lluvia y días grises. La lente amarilla reduce el contraste y el resplandor.'],
+        ['¿Son legales para conducir?', 'Son gafas de sol con filtro UV400, no un dispositivo médico. Respeta la normativa de tu país y no las uses si notas que reducen tu visión.'],
+        ['¿Se oscurecen con el sol?', 'No. La lente es amarilla fija. Para el sol directo fuerte, usa tus gafas de sol habituales.'],
+        ['¿Pesan mucho?', 'Son ligeras y están pensadas para llevarlas encima de las gafas sin presión.'],
+        ['¿Cómo se limpian?', 'Con un paño de microfibra. Evita limpiarlas con la camiseta o con papel.'],
+        ['¿Cuánto tarda el envío?', 'Preparamos el pedido en 24 horas laborables. La entrega suele tardar entre 5 y 9 días laborables con seguimiento.'],
+        ['¿Puedo devolverlas?', 'Sí. Tienes 30 días desde la entrega. Nos escribes y te indicamos cómo devolverlas.'],
+      ]
+    : [
+        ['Do they work if I wear prescription glasses?', 'Yes. They are designed to go over your glasses. They do not replace your glasses or your prescription.'],
+        ['Do you really notice it?', 'Yes, especially at the sides and with oncoming lights. It is not night vision: it is more field and less glare. If you do not notice it, you have 30 days.'],
+        ['Can I drive during the day?', 'Yes, although they are intended for night, rain and grey days. The yellow lens reduces contrast and glare.'],
+        ['Are they legal for driving?', 'They are sunglasses with a UV400 filter, not a medical device. Follow your local rules and do not use them if you feel they reduce your vision.'],
+        ['Do they darken in the sun?', 'No. The lens is fixed yellow. For strong direct sun, use your usual sunglasses.'],
+        ['Are they heavy?', 'They are lightweight and designed to sit over your glasses without pressure.'],
+        ['How do I clean them?', 'With a microfibre cloth. Avoid cleaning them with your shirt or paper.'],
+        ['How long does shipping take?', 'We prepare the order within 24 working hours. Delivery usually takes 5 to 9 working days with tracking.'],
+        ['Can I return them?', 'Yes. You have 30 days from delivery. Write to us and we will tell you how to return them.'],
+      ];
+
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: isEs ? [
-      {
-        '@type': 'Question',
-        name: '¿Valen si llevo gafas graduadas?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Sí. Están diseñadas para ponerse por encima de tus gafas. No sustituyen a tus gafas ni a tu graduación.',
-        },
+    mainEntity: homeFaqs.map(([question, answer]) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: answer,
       },
-      {
-        '@type': 'Question',
-        name: '¿Qué hacen las lentes laterales?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Amplían la visión periférica: te dejan ver más a los lados sin girar la cabeza.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: '¿Son legales para conducir?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Son gafas de sol con filtro UV400, no un dispositivo médico. Respeta la normativa de tu país y no las uses si notas que reducen tu visión.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: '¿Qué garantía tienen?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: '2 años de garantía y 30 días para probarlas. Si no notas la diferencia, las recogemos y te devolvemos el importe.',
-        },
-      },
-    ] : [
-      {
-        '@type': 'Question',
-        name: 'Do they work with prescription glasses?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes. They are designed to fit over your glasses. They do not replace your glasses or your prescription.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What do the side lenses do?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'They widen peripheral vision: you see more to the sides without turning your head.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Are they legal for driving?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'They are sunglasses with a UV400 filter, not a medical device. Follow your local rules and do not use them if you feel they reduce your vision.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What warranty do they have?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: '2-year warranty and 30 days to try them. If you do not notice a difference, we collect them and refund the price.',
-        },
-      },
-    ],
+    })),
   };
 
   // BreadcrumbList structured data

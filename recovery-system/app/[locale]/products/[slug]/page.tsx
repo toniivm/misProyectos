@@ -62,14 +62,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: seoDesc,
       url: `https://noctip.com/${params.locale}/products/${params.slug}`,
       siteName: 'Noctip',
+      locale: isEs ? 'es_ES' : 'en_US',
       type: 'website',
-      images: [],
+      images: [
+        {
+          url: 'https://noctip.com/images/vision/og-vision.jpg',
+          width: 1200,
+          height: 630,
+          alt: seoTitle,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: seoTitle,
       description: seoDesc,
-      images: [],
+      images: ['https://noctip.com/images/vision/og-vision.jpg'],
     },
   };
 }

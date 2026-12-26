@@ -13,9 +13,9 @@ import NightRoad from './NightRoad'
 import VisionAdGallery from './VisionAdGallery'
 
 const PLANS = [
-  { slug: 'vision', qty: 1, price: 24.99, labelEs: '1 par', labelEn: '1 pair', perUnit: '24,99 €', saveEs: '', saveEn: '' },
-  { slug: 'vision-duo', qty: 2, price: 39.99, labelEs: '2 pares', labelEn: '2 pairs', perUnit: '20,00 €', saveEs: 'Ahorras 9,99 €', saveEn: 'Save €9.99' },
-  { slug: 'vision-trio', qty: 3, price: 54.99, labelEs: '3 pares', labelEn: '3 pairs', perUnit: '18,33 €', saveEs: 'Ahorras 19,98 €', saveEn: 'Save €19.98' },
+  { slug: 'vision', qty: 1, price: 24.99, nameEs: 'Noctip', nameEn: 'Noctip', labelEs: '1 par', labelEn: '1 pair', perUnit: '24,99 €', saveEs: '', saveEn: '' },
+  { slug: 'vision-duo', qty: 2, price: 39.99, nameEs: 'Noctip — Pack Dúo', nameEn: 'Noctip — Duo Pack', labelEs: '2 pares', labelEn: '2 pairs', perUnit: '20,00 €', saveEs: 'Ahorras 9,99 €', saveEn: 'Save €9.99' },
+  { slug: 'vision-trio', qty: 3, price: 54.99, nameEs: 'Noctip — Pack Familia', nameEn: 'Noctip — Family Pack', labelEs: '3 pares', labelEn: '3 pairs', perUnit: '18,33 €', saveEs: 'Ahorras 19,98 €', saveEn: 'Save €19.98' },
 ]
 
 const eur = (n: number) => n.toFixed(2).replace('.', ',') + ' €'
@@ -210,7 +210,7 @@ export default function NitidaVisionHome() {
   const buy = () => {
     add({
       slug: selected.slug,
-      name: selected.qty === 1 ? 'Noctip' : `Noctip — Pack ${selected.qty}`,
+      name: isEs ? selected.nameEs : selected.nameEn,
       price: selected.price,
       icon: '',
     })
@@ -618,7 +618,7 @@ export default function NitidaVisionHome() {
                   <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#B64E2E]">{copy.faqLabel}</span>
                 </div>
                 <h2 className="font-display mt-5 text-[clamp(2.2rem,4.6vw,3.6rem)] font-normal leading-[0.96] tracking-[-0.04em]">{copy.faqTitle}</h2>
-                <a href="mailto:hola@noctip.com" className="mt-5 inline-block border-b border-[#15211D]/30 pb-0.5 text-[12px] text-[#4B5A54] transition hover:border-[#15211D] hover:text-[#15211D]">
+                <a href="mailto:hola@noctip.com" className="mt-3 inline-flex min-h-[44px] items-center border-b border-[#15211D]/30 pb-0.5 text-[12px] text-[#4B5A54] transition hover:border-[#15211D] hover:text-[#15211D]">
                   {copy.faqSupport}
                 </a>
               </div>

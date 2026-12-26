@@ -212,8 +212,8 @@ export default function ProductDetail({ product: legacyProduct }: { product: Pro
       ? 'Procesamos en 24 horas. Entrega estándar 7-20 días laborables con seguimiento. Exprés 1-2 días disponible en el checkout.'
       : 'We process within 24 hours. Standard delivery 7-20 business days with tracking. Express 1-2 day shipping available at checkout.' },
     { q: isEs ? '¿Y si no me gusta?' : 'What if I don\'t like it?', a: isEs
-      ? 'Pruébalo 30 noches. Si no cumple, contactas y gestionamos la devolución y el reembolso completo. Sin preguntas.'
-      : 'Try it for 30 nights. If it doesn\'t meet your expectations, contact us and we arrange pickup and a full refund. No questions.' },
+      ? 'Pruébalo 30 días. Si no cumple, contactas y gestionamos la devolución y el reembolso completo. Sin preguntas.'
+      : 'Try it for 30 days. If it doesn\'t meet your expectations, contact us and we arrange pickup and a full refund. No questions.' },
     { q: isEs ? '¿El pago es seguro?' : 'Is payment secure?', a: isEs
       ? 'Sí. Stripe con cifrado SSL de 256 bits. Nunca almacenamos datos de tarjeta. Visa, Mastercard, Amex, Apple Pay y Google Pay.'
       : 'Yes. Stripe with 256-bit SSL encryption. We never store card data. Visa, Mastercard, Amex, Apple Pay, and Google Pay.' },
@@ -342,9 +342,9 @@ export default function ProductDetail({ product: legacyProduct }: { product: Pro
               )}
             </div>
 
-            {/* Sello de confianza: alineado con la política pública de 30 noches */}
+            {/* Sello de confianza: alineado con la política pública de 30 días */}
             <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#10BFD8]/20 bg-[#10BFD8]/5 px-3 py-2.5">
-              <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[#10BFD8]"><RotateCcw size={13} />{isEs ? '30 noches · devolución completa' : '30 nights · full refund'}</span>
+              <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[#10BFD8]"><RotateCcw size={13} />{isEs ? '30 días · devolución completa' : '30 days · full refund'}</span>
               <span className="h-3 w-px bg-white/10 hidden sm:block" />
               <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[#10BFD8]"><ShieldCheck size={13} />{isEs ? 'Pago seguro Stripe' : 'Secure Stripe payment'}</span>
             </div>
@@ -360,7 +360,7 @@ export default function ProductDetail({ product: legacyProduct }: { product: Pro
             <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
               {[
                 { icon: Truck, label: isEs ? '7-20 días' : '7-20 days' },
-                { icon: RotateCcw, label: isEs ? '30 noches' : '30 nights' },
+                { icon: RotateCcw, label: isEs ? '30 días' : '30 days' },
                 { icon: ShieldCheck, label: isEs ? 'Pago seguro' : 'Secure' },
               ].map((item) => (
                 <div key={item.label} className="flex flex-col items-center gap-1 rounded-xl border border-white/[0.07] bg-white/[0.025] py-2.5 px-1 text-center">
@@ -432,7 +432,7 @@ export default function ProductDetail({ product: legacyProduct }: { product: Pro
                 {[
                   { num: '01', title: isEs ? 'Recibe tu pedido' : 'Receive your order', text: isEs ? 'Lo enviamos en 24 horas. Llega a tu puerta en 7-20 días con seguimiento incluido.' : 'We ship within 24 hours. Arrives at your door in 7-20 days with tracking included.' },
                   { num: '02', title: isEs ? 'Úsalo esta noche' : 'Use it tonight', text: isEs ? 'Sin configuraciones complejas. Funciona desde el primer momento. Solo ábrelo y úsalo.' : 'No complex settings. Works from the moment you open it. Just unbox and use.' },
-                  { num: '03', title: isEs ? '30 noches sin riesgo' : '30 nights risk-free', text: isEs ? 'Pruébalo en tu entorno real. Si no notas la diferencia, te devolvemos cada euro.' : 'Try it in your real environment. If you don\'t feel the difference, we refund every cent.' },
+                  { num: '03', title: isEs ? '30 días sin riesgo' : '30 days risk-free', text: isEs ? 'Pruébalo en tu entorno real. Si no notas la diferencia, te devolvemos cada euro.' : 'Try it in your real environment. If you don\'t feel the difference, we refund every cent.' },
                 ].map((step, idx) => (
                   <div key={step.num} className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 sm:p-6">
                     <span className="inline-flex items-center justify-center w-9 sm:w-10 h-9 sm:h-10 rounded-full bg-[#10BFD8]/10 text-[14px] sm:text-[16px] font-bold text-[#10BFD8] mb-2.5 sm:mb-3">
@@ -498,12 +498,12 @@ export default function ProductDetail({ product: legacyProduct }: { product: Pro
                   <span className="inline-flex items-center gap-2 rounded-full border border-[#10BFD8]/30 bg-[#10BFD8]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#10BFD8]">
                     <ShieldCheck size={12} /> {isEs ? 'Sin riesgo' : 'Risk-free'}
                   </span>
-                  <h3 className="mt-3 text-[18px] sm:text-[20px] font-bold leading-tight text-[#f6f2eb]">{isEs ? 'Pruébalo 30 noches. Quédate solo si duermes mejor.' : 'Try it 30 nights. Keep it only if you sleep better.'}</h3>
+                  <h3 className="mt-3 text-[18px] sm:text-[20px] font-bold leading-tight text-[#f6f2eb]">{isEs ? 'Pruébalo 30 días. Quédate solo si conduces mejor.' : 'Try it 30 days. Keep it only if you drive better.'}</h3>
                   <p className="mt-2 text-[13px] leading-[1.6] text-[#9aa7b9]">
                     {isEs ? 'Úsalo en tu habitación real. Si no notas la diferencia, lo recogemos y te devolvemos cada euro. Sin formularios.' : 'Use it in your real bedroom. If you don’t feel the difference, we pick it up and refund every cent. No forms.'}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {[isEs ? 'Lo pruebas 30 noches' : 'Try 30 nights', isEs ? 'Tú decides' : 'You decide', isEs ? 'Reembolso 100%' : '100% refund'].map((s, i) => (
+                    {[isEs ? 'Lo pruebas 30 días' : 'Try 30 days', isEs ? 'Tú decides' : 'You decide', isEs ? 'Reembolso 100%' : '100% refund'].map((s, i) => (
                       <span key={s} className="flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-[11px] text-[#c8d0da]">
                         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#10BFD8] text-[10px] font-bold text-white">{i+1}</span>{s}
                       </span>
@@ -513,7 +513,7 @@ export default function ProductDetail({ product: legacyProduct }: { product: Pro
                 <div className="flex justify-center">
                   <div className="rounded-2xl border border-white/[0.06] bg-[#080c12] p-6 text-center w-full max-w-[260px]">
                     <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#10BFD8]/30 bg-[#10BFD8]/10 text-[24px] font-bold text-[#10BFD8]">30</div>
-                    <div className="mt-3 text-[12px] font-bold uppercase tracking-[0.14em] text-[#f2eee7]">{isEs ? 'Noches de prueba' : 'Night trial'}</div>
+                    <div className="mt-3 text-[12px] font-bold uppercase tracking-[0.14em] text-[#f2eee7]">{isEs ? 'Días de prueba' : 'Day trial'}</div>
                     <div className="mt-1 text-[11px] text-[#6b7785]">{isEs ? 'Reembolso total si no te convence' : 'Full refund if not for you'}</div>
                   </div>
                 </div>

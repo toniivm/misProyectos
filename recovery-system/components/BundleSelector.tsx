@@ -224,7 +224,7 @@ export default function BundleSelector({ product, onAdd, added }: BundleSelector
         )}
       </button>
       <p className="text-center text-[11px] text-[#6b7785]">
-        {isEs ? 'Envío gratis · 30 noches garantía · Pago seguro Stripe' : 'Free shipping · 30-night guarantee · Secure Stripe'}
+        {isEs ? 'Envío gratis · 30 días de garantía · Pago seguro Stripe' : 'Free shipping · 30-day guarantee · Secure Stripe'}
       </p>
     </div>
   );

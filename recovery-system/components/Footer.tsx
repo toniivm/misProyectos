@@ -7,6 +7,10 @@ import { CATEGORIES, getLocalizedCategoryName } from '../lib/catalog'
 import { Shield, CreditCard, Truck, RotateCcw, Mail, ArrowRight, Check, Lock } from 'lucide-react'
 import PaymentLogos from './PaymentLogos'
 
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') ||
+  'https://misproyectos-neyj.onrender.com'
+
 export default function Footer() {
   const locale = useLocale()
   const isEs = locale === 'es'
@@ -22,13 +26,20 @@ export default function Footer() {
     setError(null)
 
     try {
-      const res = await fetch('/api/newsletter', {
+      const res = await fetch(`${API_BASE_URL}/emails/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim() }),
+        body: JSON.stringify({
+          name: 'Newsletter Noctip',
+          email: email.trim(),
+          subject: 'newsletter',
+          message: isEs
+            ? 'Quiero recibir novedades y ofertas de Noctip.'
+            : 'I want to receive Noctip news and offers.',
+          locale: isEs ? 'es' : 'en',
+        }),
       })
-      const data = await res.json()
-      if (data.ok) {
+      if (res.ok) {
         setSubscribed(true)
         setEmail('')
       } else {
@@ -62,7 +73,7 @@ export default function Footer() {
             {/* Customer Service inline */}
             <div className="flex items-center gap-3 text-[12px] text-[#6b7785]">
               <Mail size={13} className="text-[#0F766E]" />
-              <a href="mailto:support@noctip.com" className="hover:text-[#0F766E] transition-colors">support@noctip.com</a>
+              <a href="mailto:support@noctip.com" className="inline-flex min-h-[44px] items-center hover:text-[#0F766E] transition-colors">support@noctip.com</a>
             </div>
 
             {/* Social */}
@@ -74,18 +85,18 @@ export default function Footer() {
             <div className="mb-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a4a4a]">
               {isEs ? 'Productos' : 'Products'}
             </div>
-            <ul className="space-y-2">
+            <ul className="space-y-0.5">
               {CATEGORIES.map((cat) => (
                 <li key={cat.id}>
                   <Link href={`/${locale}/shop/${cat.slug}`}
-                    className="text-[13px] text-[#6b7785] transition-colors hover:text-[#1a1a1a]">
+                    className="inline-flex min-h-[44px] items-center px-1 -mx-1 text-[13px] text-[#6b7785] transition-colors hover:text-[#1a1a1a]">
                     {getLocalizedCategoryName(cat, locale)}
                   </Link>
                 </li>
               ))}
               <li>
                 <Link href={`/${locale}/products/vision`}
-                  className="text-[13px] text-[#6b7785] transition-colors hover:text-[#1a1a1a]">
+                  className="inline-flex min-h-[44px] items-center px-1 -mx-1 text-[13px] text-[#6b7785] transition-colors hover:text-[#1a1a1a]">
                   {isEs ? 'Ver todos' : 'All products'}
                 </Link>
               </li>
@@ -97,7 +108,7 @@ export default function Footer() {
             <div className="mb-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a4a4a]">
               {isEs ? 'Ayuda' : 'Support'}
             </div>
-            <ul className="space-y-2">
+            <ul className="space-y-0.5">
               {[
                 { label: isEs ? 'Contacto' : 'Contact', href: `/${locale}/contact` },
                 { label: isEs ? 'Sobre nosotros' : 'About us', href: `/${locale}/about` },
@@ -106,7 +117,7 @@ export default function Footer() {
                 { label: isEs ? 'Envíos' : 'Shipping', href: `/${locale}/legal/shipping` },
               ].map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-[13px] text-[#6b7785] transition-colors hover:text-[#1a1a1a]">
+                  <Link href={link.href} className="inline-flex min-h-[44px] items-center px-1 -mx-1 text-[13px] text-[#6b7785] transition-colors hover:text-[#1a1a1a]">
                     {link.label}
                   </Link>
                 </li>
@@ -120,7 +131,7 @@ export default function Footer() {
               <div className="mb-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4a4a4a]">
                 {isEs ? 'Políticas' : 'Policies'}
               </div>
-              <ul className="space-y-2">
+              <ul className="space-y-0.5">
                 {[
                   { label: isEs ? 'Privacidad' : 'Privacy', href: `/${locale}/legal/privacy` },
                   { label: isEs ? 'Términos' : 'Terms', href: `/${locale}/legal/terms` },
@@ -128,7 +139,7 @@ export default function Footer() {
                   { label: isEs ? 'Aviso legal' : 'Legal notice', href: `/${locale}/legal/legal-notice` },
                 ].map((link) => (
                   <li key={link.label}>
-                    <Link href={link.href} className="text-[13px] text-[#6b7785] transition-colors hover:text-[#1a1a1a]">
+                    <Link href={link.href} className="inline-flex min-h-[44px] items-center px-1 -mx-1 text-[13px] text-[#6b7785] transition-colors hover:text-[#1a1a1a]">
                       {link.label}
                     </Link>
                   </li>
@@ -159,13 +170,13 @@ export default function Footer() {
                       autoComplete="email"
                       inputMode="email"
                       disabled={loading}
-                      className="w-full rounded-xl border border-[#d5d0ca] bg-white py-2.5 pl-9 pr-3 text-[15px] text-[#1a1a1a] placeholder-[#9a9a9a] outline-none transition focus:border-[#0F766E]/40 focus:ring-2 focus:ring-[#0F766E]/10 disabled:opacity-50"
+                      className="min-h-[44px] w-full rounded-xl border border-[#d5d0ca] bg-white py-2.5 pl-9 pr-3 text-[16px] text-[#1a1a1a] placeholder-[#9a9a9a] outline-none transition focus:border-[#0F766E]/40 focus:ring-2 focus:ring-[#0F766E]/10 disabled:opacity-50"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0F766E] text-[#080c12] transition-all hover:bg-[#0ea5c7] active:scale-95 disabled:opacity-50"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0F766E] text-[#080c12] transition-all hover:bg-[#0ea5c7] active:scale-95 disabled:opacity-50"
                     aria-label={isEs ? 'Suscribirse' : 'Subscribe'}
                   >
                     <ArrowRight size={16} />

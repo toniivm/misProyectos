@@ -96,29 +96,29 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
             <nav className="hidden lg:flex items-center gap-1 flex-1">
               {showBackButton && (
                 <Link href={resolvedBackHref}
-                  className="flex items-center gap-1.5 rounded-full border border-[#e8e2d8] px-3 py-1.5 text-[11px] font-bold text-[#6b7785] hover:text-[#1a1a1a] hover:border-[#d4d0ca] active:scale-95 transition-all mr-2">
+                  className="flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#e8e2d8] px-3 py-1.5 text-[11px] font-bold text-[#6b7785] hover:text-[#1a1a1a] hover:border-[#d4d0ca] active:scale-95 transition-all mr-2">
                   <ArrowLeft size={11} />
                   {resolvedBackLabel}
                 </Link>
               )}
 
               <Link href={`/${locale}/products/vision`}
-                className="rounded-lg px-4 py-2 text-[13px] font-bold text-[#1a1a1a] hover:bg-[#f5f0eb] transition-all uppercase tracking-wide">
+                className="inline-flex min-h-[44px] items-center rounded-lg px-4 py-2 text-[13px] font-bold text-[#1a1a1a] hover:bg-[#f5f0eb] transition-all uppercase tracking-wide">
                 {isEs ? 'El producto' : 'The product'}
               </Link>
 
               <Link href={`/${locale}/contact`}
-                className="rounded-lg px-4 py-2 text-[13px] font-bold text-[#1a1a1a] hover:bg-[#f5f0eb] transition-all uppercase tracking-wide">
+                className="inline-flex min-h-[44px] items-center rounded-lg px-4 py-2 text-[13px] font-bold text-[#1a1a1a] hover:bg-[#f5f0eb] transition-all uppercase tracking-wide">
                 {isEs ? 'Contacto' : 'Contact'}
               </Link>
               <Link href={`/${locale}/tracking`}
-                className="rounded-lg px-4 py-2 text-[13px] font-bold text-[#1a1a1a] hover:bg-[#f5f0eb] transition-all uppercase tracking-wide">
+                className="inline-flex min-h-[44px] items-center rounded-lg px-4 py-2 text-[13px] font-bold text-[#1a1a1a] hover:bg-[#f5f0eb] transition-all uppercase tracking-wide">
                 {isEs ? 'Seguimiento' : 'Track'}
               </Link>
             </nav>
 
             {/* Center: Logo */}
-            <Link href={`/${locale}`} className="group flex shrink-0 items-center gap-2.5 mx-2 sm:mx-4 lg:mx-8">
+            <Link href={`/${locale}`} className="group flex min-h-[44px] shrink-0 items-center gap-2.5 mx-2 sm:mx-4 lg:mx-8">
               <span className="h-1.5 w-1.5 rounded-full bg-[#B64E2E] transition-transform duration-300 group-hover:scale-125" />
               <span className="font-display text-[26px] leading-none tracking-[-0.04em] text-[#15211D]">Noctip</span>
               <span className="hidden rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50 sm:inline-block">Night</span>
@@ -128,7 +128,7 @@ export default function Header({ showBackButton = false, backLabel, backHref }: 
             <div className="flex items-center gap-1 sm:gap-2 flex-1 justify-end">
               {/* Language */}
               <Link href={switchHref}
-                className="flex items-center gap-1.5 rounded-lg border border-[#e8e2d8] px-2.5 py-1.5 text-[11px] font-bold text-[#1a1a1a] hover:border-[#0F766E]/40 hover:bg-[#0F766E]/5 active:scale-95 transition-all"
+                className="flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#e8e2d8] px-3 py-1.5 text-[11px] font-bold text-[#1a1a1a] hover:border-[#0F766E]/40 hover:bg-[#0F766E]/5 active:scale-95 transition-all"
                 aria-label={locale === 'es' ? 'Switch to English' : 'Cambiar a español'}>
                 {locale === 'es' ? <FlagEN /> : <FlagES />}
                 <span className="text-[#0F766E] hidden sm:inline">{locale === 'es' ? 'EN' : 'ES'}</span>
@@ -291,7 +291,7 @@ function UserMenuInline({ locale, auth }: { locale: string; auth: ReturnType<typ
   return (
     <div ref={ref} className="relative hidden sm:block">
       <button onClick={() => setOpen(!open)}
-        className="flex h-10 w-10 items-center justify-center rounded-full text-[#1a1a1a] hover:bg-[#f5f0eb] active:scale-95 transition-all"
+        className="flex h-11 w-11 items-center justify-center rounded-full text-[#1a1a1a] hover:bg-[#f5f0eb] active:scale-95 transition-all"
         aria-expanded={open}
         aria-label={isEs ? 'Menú de usuario' : 'User menu'}>
         <User size={18} />

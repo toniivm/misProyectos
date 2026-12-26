@@ -7,6 +7,9 @@ import { useLocale } from 'next-intl'
 
 const STORAGE_KEY = 'noctip_newsletter_dismissed'
 const SUBMITTED_KEY = 'noctip_newsletter_submitted'
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') ||
+  'https://misproyectos-neyj.onrender.com'
 
 export default function NewsletterPopup() {
   const [visible, setVisible] = useState(false)
@@ -58,14 +61,21 @@ export default function NewsletterPopup() {
     setError(null)
 
     try {
-      const res = await fetch('/api/newsletter', {
+      const res = await fetch(`${API_BASE_URL}/emails/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim() }),
+        body: JSON.stringify({
+          name: 'Newsletter Noctip',
+          email: email.trim(),
+          subject: 'newsletter',
+          message: isEs
+            ? 'Quiero recibir novedades y ofertas de Noctip.'
+            : 'I want to receive Noctip news and offers.',
+          locale: isEs ? 'es' : 'en',
+        }),
       })
-      const data = await res.json()
 
-      if (data.ok) {
+      if (res.ok) {
         setSubmitted(true)
         try { localStorage.setItem(SUBMITTED_KEY, 'true') } catch {}
         setTimeout(() => dismiss(), 3000)

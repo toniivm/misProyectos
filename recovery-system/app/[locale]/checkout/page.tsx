@@ -435,7 +435,7 @@ export default function CheckoutPage() {
       <div className="min-h-screen bg-[#F3EEE4] text-[#15211D]">
         <header className="border-b border-[#15211D]/10 bg-[#F3EEE4]/90 px-5 py-4 backdrop-blur-xl">
           <div className="mx-auto flex max-w-6xl items-center justify-between">
-            <Link href={`/${locale}`} className="flex items-center gap-2 text-[#15211D]">
+            <Link href={`/${locale}`} className="flex min-h-[44px] items-center gap-2 text-[#15211D]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#B64E2E]" />
               <span className="font-display text-[24px] leading-none tracking-[-0.04em]">Noctip</span>
             </Link>
@@ -459,7 +459,7 @@ export default function CheckoutPage() {
           <div className="mt-8">
             <WaitlistForm isEs={isEs} />
           </div>
-          <Link href={`/${locale}`} className="mt-8 inline-flex items-center gap-1.5 text-[13px] text-[#4B5A54] underline decoration-[#4B5A54]/30 underline-offset-4 hover:text-[#15211D]">
+          <Link href={`/${locale}`} className="mt-8 inline-flex min-h-[44px] items-center gap-1.5 text-[13px] text-[#4B5A54] underline decoration-[#4B5A54]/30 underline-offset-4 hover:text-[#15211D]">
             <ArrowLeft size={14} /> {isEs ? 'Volver a la tienda' : 'Back to the store'}
           </Link>
         </main>
@@ -472,7 +472,7 @@ export default function CheckoutPage() {
       {/* Header */}
       <header className="border-b border-[#15211D]/10 bg-[#F3EEE4]/90 px-5 py-4 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <Link href={`/${locale}`} className="flex items-center gap-2 text-[#15211D]">
+          <Link href={`/${locale}`} className="flex min-h-[44px] items-center gap-2 text-[#15211D]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#B64E2E]" />
             <span className="font-display text-[24px] leading-none tracking-[-0.04em]">Noctip</span>
             <span className="rounded-full border border-[#15211D]/20 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[#15211D]/50">Visión</span>
@@ -512,7 +512,7 @@ export default function CheckoutPage() {
         </div>
 
         <Link href={`/${locale}`}
-          className="mb-6 sm:mb-8 inline-flex items-center gap-1.5 text-[13px] text-[#5B6B68] transition hover:text-[#3E4F4B]">
+          className="mb-6 sm:mb-8 inline-flex min-h-[44px] items-center gap-1.5 text-[13px] text-[#5B6B68] transition hover:text-[#3E4F4B]">
           <ArrowLeft size={14} />
           {t('backToShop')}
         </Link>
@@ -873,7 +873,7 @@ export default function CheckoutPage() {
             ) : checkoutItems.length === 0 ? (
               <div className="py-8 text-center text-[13px] text-[#5B6B68]">
                 {t('emptyCart')}{' '}
-                <Link href={`/${locale}`} className="text-[#3E4F4B] underline">{t('addItems')}</Link>
+                <Link href={`/${locale}`} className="inline-flex min-h-[44px] items-center align-middle text-[#3E4F4B] underline">{t('addItems')}</Link>
               </div>
             ) : (
               <>

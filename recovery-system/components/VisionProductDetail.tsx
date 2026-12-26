@@ -16,9 +16,9 @@ import WaitlistForm from './WaitlistForm'
 import { SALES_PAUSED } from '../lib/commerce'
 
 const PLANS = [
-  { slug: 'vision', qty: 1, price: 24.99, labelEs: '1 par', labelEn: '1 pair', perUnit: '24,99 €', saveEs: '', saveEn: '' },
-  { slug: 'vision-duo', qty: 2, price: 39.99, labelEs: '2 pares', labelEn: '2 pairs', perUnit: '20,00 €', saveEs: 'Ahorras 9,99 €', saveEn: 'Save €9.99' },
-  { slug: 'vision-trio', qty: 3, price: 54.99, labelEs: '3 pares', labelEn: '3 pairs', perUnit: '18,33 €', saveEs: 'Ahorras 19,98 €', saveEn: 'Save €19.98' },
+  { slug: 'vision', qty: 1, price: 24.99, nameEs: 'Noctip', nameEn: 'Noctip', labelEs: '1 par', labelEn: '1 pair', perUnit: '24,99 €', saveEs: '', saveEn: '' },
+  { slug: 'vision-duo', qty: 2, price: 39.99, nameEs: 'Noctip — Pack Dúo', nameEn: 'Noctip — Duo Pack', labelEs: '2 pares', labelEn: '2 pairs', perUnit: '20,00 €', saveEs: 'Ahorras 9,99 €', saveEn: 'Save €9.99' },
+  { slug: 'vision-trio', qty: 3, price: 54.99, nameEs: 'Noctip — Pack Familia', nameEn: 'Noctip — Family Pack', labelEs: '3 pares', labelEn: '3 pairs', perUnit: '18,33 €', saveEs: 'Ahorras 19,98 €', saveEn: 'Save €19.98' },
 ]
 
 const eur = (n: number) => n.toFixed(2).replace('.', ',') + ' €'
@@ -165,7 +165,7 @@ export default function VisionProductDetail() {
   const addToCart = (goCheckout = false) => {
     add({
       slug: selected.slug,
-      name: selected.qty === 1 ? 'Noctip' : `Noctip — Pack ${selected.qty}`,
+      name: isEs ? selected.nameEs : selected.nameEn,
       price: selected.price,
       icon: '',
     })
@@ -185,7 +185,7 @@ export default function VisionProductDetail() {
       <main className="pb-24 lg:pb-0">
         <div className="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 sm:py-10">
           <nav className="flex items-center gap-2 text-[10px] uppercase tracking-[0.12em] text-[#15211D]/45">
-            <Link href={`/${locale}`} className="hover:text-[#15211D]">{isEs ? 'Inicio' : 'Home'}</Link>
+            <Link href={`/${locale}`} className="-mx-2 inline-flex min-h-[44px] items-center px-2 hover:text-[#15211D]">{isEs ? 'Inicio' : 'Home'}</Link>
             <span>/</span>
             <span>{copy.breadcrumb}</span>
           </nav>

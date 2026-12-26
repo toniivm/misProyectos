@@ -86,7 +86,7 @@ export default function CookieConsent() {
                 <p className="text-[11px] leading-[1.45] text-[#4B5A54] sm:text-[12px]">
                   <strong className="font-semibold text-[#15211D]">{isEs ? 'Usamos cookies.' : 'We use cookies.'}</strong>{' '}
                   {isEs ? 'Para mejorar tu experiencia.' : 'To improve your experience.'}{' '}
-                  <Link href={`/${locale}/legal/cookies`} className="text-[#B64E2E] hover:underline">
+                  <Link href={`/${locale}/legal/cookies`} className="inline-block -my-2 py-2 text-[#B64E2E] hover:underline">
                     {isEs ? 'Más info' : 'Learn more'}
                   </Link>
                 </p>

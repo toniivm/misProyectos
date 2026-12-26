@@ -168,7 +168,7 @@ function FilterPanel({
           <li>
             <Link href={`/${locale}/shop/all`}
               onClick={() => setShowFilters(false)}
-              className={`block rounded-lg px-3 py-2 text-[12px] transition ${
+              className={`flex min-h-[44px] items-center rounded-lg px-3 py-2 text-[12px] transition ${
                 isAll ? 'bg-white/[0.07] text-[#f2eee7]' : 'text-[#8791a1] hover:bg-white/[0.04] hover:text-[#f2eee7]'
               }`}>
               {isEs ? 'Todos los productos' : 'All products'} ({CATALOG.length})
@@ -180,7 +180,7 @@ function FilterPanel({
               <li key={cat.id}>
                 <Link href={`/${locale}/shop/${cat.slug}`}
                   onClick={() => setShowFilters(false)}
-                  className={`block rounded-lg px-3 py-2 text-[12px] transition ${
+                  className={`flex min-h-[44px] items-center rounded-lg px-3 py-2 text-[12px] transition ${
                     cat.slug === categorySlug
                       ? 'bg-white/[0.07] text-[#f2eee7]'
                       : 'text-[#8791a1] hover:bg-white/[0.04] hover:text-[#f2eee7]'
@@ -249,8 +249,8 @@ export default function CategoryPage({ categorySlug }: { categorySlug: string })
 
       <div className="mx-auto max-w-[1280px] px-4 pb-24 sm:px-6">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-1.5 sm:gap-2 py-3 sm:py-4 text-[11px] sm:text-[12px] text-[#6b7785]" aria-label="Breadcrumb">
-          <Link href={`/${locale}`} className="hover:text-[#f2eee7] transition-colors">{isEs ? 'Inicio' : 'Home'}</Link>
+        <nav className="flex items-center gap-1.5 sm:gap-2 py-1 sm:py-2 text-[11px] sm:text-[12px] text-[#6b7785]" aria-label="Breadcrumb">
+          <Link href={`/${locale}`} className="-mx-2 inline-flex min-h-[44px] items-center px-2 hover:text-[#f2eee7] transition-colors">{isEs ? 'Inicio' : 'Home'}</Link>
           <ChevronRight size={12} />
           <span className="text-[#f2eee7]">{isAll ? (isEs ? 'Todos los productos' : 'All Products') : getLocalizedCategoryName(category!, locale)}</span>
         </nav>
@@ -286,7 +286,7 @@ export default function CategoryPage({ categorySlug }: { categorySlug: string })
                 {[
                   { value: `${raw.length}`, label: isEs ? 'productos' : 'products' },
                   { value: isEs ? `Desde €${priceFloor}` : `From €${priceFloor}`, label: isEs ? 'precio inicial' : 'entry price' },
-                  { value: isEs ? '30 noches' : '30 nights', label: isEs ? 'sin riesgo' : 'risk-free' },
+                  { value: isEs ? '30 días' : '30 days', label: isEs ? 'sin riesgo' : 'risk-free' },
                 ].map((item) => (
                   <div key={item.label} className="rounded-xl sm:rounded-2xl border border-white/[0.07] bg-white/[0.025] px-2.5 sm:px-4 py-2.5 sm:py-3">
                     <div className="text-[13px] sm:text-[15px] font-bold text-[#f2eee7]">{item.value}</div>
@@ -336,7 +336,7 @@ export default function CategoryPage({ categorySlug }: { categorySlug: string })
         <section className="mb-6 sm:mb-10 grid grid-cols-1 gap-2.5 sm:gap-3 sm:grid-cols-3">
           {[
             { icon: Truck, label: isEs ? 'Envío gratis' : 'Free shipping', sub: isEs ? 'En todos los pedidos' : 'On every order' },
-            { icon: RotateCcw, label: isEs ? '30 noches de prueba' : '30-night trial', sub: isEs ? 'Compra sin riesgo' : 'Buy with less risk' },
+            { icon: RotateCcw, label: isEs ? '30 días de prueba' : '30-day trial', sub: isEs ? 'Compra sin riesgo' : 'Buy with less risk' },
             { icon: Shield, label: isEs ? 'Pago seguro' : 'Secure checkout', sub: isEs ? 'Stripe cifrado' : 'Stripe encrypted' },
           ].map((item) => (
             <div key={item.label} className="flex items-center gap-2.5 sm:gap-3 rounded-xl sm:rounded-2xl border border-white/[0.07] bg-white/[0.025] px-3.5 sm:px-4 py-3 sm:py-4">
@@ -352,7 +352,7 @@ export default function CategoryPage({ categorySlug }: { categorySlug: string })
         <div id="products" className="flex flex-col gap-6 lg:flex-row">
           {/* Mobile filter toggle */}
           <button onClick={() => setShowFilters(!showFilters)}
-            className="flex items-center gap-2 lg:hidden rounded-full border border-white/[0.1] bg-white/[0.04] px-4 py-2 text-[13px] font-medium text-[#c8d4e2]">
+            className="flex min-h-[44px] items-center gap-2 lg:hidden rounded-full border border-white/[0.1] bg-white/[0.04] px-4 py-2 text-[13px] font-medium text-[#c8d4e2]">
             <SlidersHorizontal size={14} />
             {isEs ? 'Filtros' : 'Filters'}
           </button>
@@ -388,7 +388,7 @@ export default function CategoryPage({ categorySlug }: { categorySlug: string })
                     <span className="text-[15px] font-semibold text-[#f2eee7]">
                       {isEs ? 'Filtros' : 'Filters'}
                     </span>
-                    <button onClick={() => setShowFilters(false)} className="text-[#8791a1] hover:text-white">
+                    <button onClick={() => setShowFilters(false)} aria-label={isEs ? 'Cerrar filtros' : 'Close filters'} className="flex h-11 w-11 items-center justify-center rounded-full text-[#8791a1] hover:text-white">
                       <X size={18} />
                     </button>
                   </div>
@@ -408,7 +408,7 @@ export default function CategoryPage({ categorySlug }: { categorySlug: string })
             <div className="mb-3.5 sm:mb-5 flex items-center justify-between">
               <span className="text-[12px] sm:text-[13px] text-[#6b7785]">{products.length} {isEs ? 'resultados' : 'results'}</span>
               <select value={sort} onChange={(e) => setSort(e.target.value as SortOption)}
-                className="rounded-full border border-white/[0.1] bg-[#0d1219] px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-[12px] text-[#f2eee7] outline-none min-h-[36px]">
+                className="rounded-full border border-white/[0.1] bg-[#0d1219] px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-[12px] text-[#f2eee7] outline-none min-h-[44px]">
                 {Object.entries(SORT_LABELS).map(([key, val]) => (
                   <option key={key} value={key}>{isEs ? val.es : val.en}</option>
                 ))}
