@@ -1,73 +1,67 @@
 # Oposiciones Antonio — Progreso de estudio
 
-Actualizado: 28-12-2026
+Actualizado: 30-12-2026
 
 ## Objetivo y prioridad
 
-- **Prioridad principal:** Técnico de Informática del Principado de Asturias, Grupo B, turno libre.
-- **Red de seguridad:** Técnico Auxiliar de Informática del Estado (TAI), C1.
-- Método: clase breve antes del test, cuestionario interactivo pregunta a pregunta, corrección inmediata, libreta de fallos y repaso espaciado (1/3/7/14/30 días).
-- Sin promesas de plaza ni de nota 1: objetivo de entrenamiento, no garantía.
+- **Prioridad principal:** Técnico de Informática del Principado de Asturias,
+  Grupo B, turno libre, 5 plazas (BOPA 11/12/2026, cód. 2026-10112,
+  expediente 2026/260602). **INSCRITO y tasa pagada el 30/12/2026**
+  (registro telemático 20261485349, 25,71 €, justificante guardado).
+  Plazo oficial: 14/12/2026 a **15/01/2027** (corrección: no era 13/01).
+- **Red de seguridad:** Técnico Auxiliar de Informática del Estado (TAI), C1,
+  código 1188, BOE-A-2026-24839. **INSCRITO** (confirmado por Antonio el
+  30/12/2026; justificante pendiente de guardar en la carpeta local).
+- SESPA: categoría Técnico/a Especialista de Sistemas y TIC (C1), registro
+  REGAGE26e00106099101, alta efectiva 16/01/2027.
+- Método: clase breve antes del test, cuestionario interactivo pregunta a
+  pregunta, corrección inmediata, libreta de fallos y repaso espaciado
+  (1/3/7/14/30 días). Sin promesas de plaza ni de nota 1.
+- Plan único vigente: `PLAN_ESTUDIO_UNIFICADO_30DIC_MAYO2027.md`
+  (2 h/día, 30/12 → mayo 2027; sustituye el orden de
+  `PLAN_ESTUDIO_TAI_2H_MAYO.txt`).
 
 ## Fuentes oficiales verificadas
 
-- Asturias Grupo B, BOPA 2026-10112: https://www.asturias.es/bopa/2026/12/11/2026-10112.pdf
-  - Turno libre: test de 60 preguntas en 70 minutos (50 específicas + 10 generales), fallo -1/3, 10 de reserva.
-  - Después: supuestos prácticos escritos, máximo 3 horas.
-  - 12 aciertos netos = suelo para lista de empleo temporal, no es la nota de aprobado/plaza.
-  - La normativa del programa se entiende vigente el día de publicación de la resolución que señale el comienzo de las pruebas.
-- TAI Estado, BOE-A-2026-24839: https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24839
-  - Ejercicio único: hasta 80 preguntas + supuesto práctico de 20, 120 minutos, fallo -1/3.
+- Asturias Grupo B, BOPA 2026-10112: https://miprincipado.asturias.es/bopa/2026/12/11/2026-10112.pdf
+  - Turno libre: 60 preguntas (50 específicas + 10 generales) + 10 reserva,
+    70 minutos, fallo -1/3, blanco 0; 0-30 puntos, mínimo 15.
+  - 2.º ejercicio: supuestos prácticos, máximo 3 h, 0-30 puntos, mínimo 15.
+  - 12 aciertos netos = suelo para lista de empleo temporal, no plaza.
+  - Plazo real: hasta el 15/01/2027 (buscador oficial de oposiciones).
+- TAI Estado, BOE-A-2026-24839 Anexo V: https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24839
+  - Ejercicio único: hasta 80 preguntas + supuesto de 20, 120 minutos,
+    fallo -1/3. **Hay que marcar el supuesto elegido o no se corrige.**
 - IAAP, exámenes de procesos finalizados: https://iaap.asturias.es/seleccion/examenes
 - INAP, página del cuerpo TAI: https://www.inap.es/es/seleccion/procesos-selectivos-de-cuerposescalas-generales/cuerpo-de-tecnicos-auxiliares-de-informatica-de-la-administracion-del-estado
 
 ## Aclaración sobre los libros Adams
 
 - Los Adams en papel de Antonio **no** están accesibles automáticamente.
-- Para estudiar sobre esos libros hay que mandar fotos o PDF de los temas concretos.
-- Mientras tanto se trabaja con el temario oficial (BOPA/BOE), exámenes oficiales anteriores y el archivo consolidado de contexto ya aportado por Antonio.
+- No hace falta mandar fotos sueltas: con Adobe Scan / CamScanner /
+  Microsoft Lens / Google Drive se escanea un tema por lotes y se unen
+  todas las páginas en **un solo PDF**, que se guarda en la carpeta local.
+- Alternativa sin escanear: Adams envía PDF de actualizaciones a compradores
+  (servicio Actualiza+, con ticket/ISBN) y el Curso Online incluye los libros
+  en digital.
+- Mapa de correspondencia ya preparado: `MAPA_ADAMS_28_TEMAS.md`
+  (34 temas del programa TAI ↔ 28 temas del BOPA + lo que Adams NO cubre).
+- Mientras llega el PDF, se estudia desde el BOPA oficial:
+  `APUNTES_COMPACTOS_E1_TEMA11.md` y `TEST_BLOQUE_01_REPASO_MEZCLADO.md`.
 
-## Orden de estudio acordado
+## Orden de estudio acordado (plan unificado)
 
-Sprint de fundamentos, por estar oxidado:
+Fase 0 (30/12-10/01): recuperación de los 6 fallos + E1, E2, E3 + G2/G3.
+Fase 1 (11/01-14/02): E4-E11 (IA, modelado, SQL, programación, POO,
+  arquitecturas, web, accesibilidad) + G4-G7 y repaso G8-G10.
+Fase 2 (15/02-21/03): E12-E18 (sistemas, BD/nube, redes, servicios,
+  identidades, monitorización, ENS RD 311/2022 y CCN-STIC 800) + supuestos.
+Fase 3 (29/03-18/04): test masivo barajado + 2 supuestos/semana + simulacros.
+Fase 4 (19/04-examen): simulacros completos cronometrados + repaso ligero.
 
-1. Tema 11 — Hardware, puesto digital, Microsoft 365 e inventario
-2. Tema 12 — Representación binaria, estructuras de datos, algoritmos, CSV/JSON
-3. Tema 13 — Windows/Linux, procesos, permisos y servicios
-4. Tema 14 — IA generativa responsable e inteligencia de negocio
-5. Volver al Tema 15-16 — Modelado de datos y SQL
-
-En paralelo, parte general (solo 10 preguntas, pero asegura puntos):
-Ley 39/2015, Constitución, RGPD/IA, administración electrónica/ENI y bloque asturiano propio (Estatuto, Leyes 6/1984, 8/1991, 2/1995, Ley 2/2023 de Empleo Público y Ley 2/2011 de igualdad).
-
-Después: resto de temas específicos, supuestos semanales desde la semana 2 y simulacros completos (Asturias 60/70; TAI con exámenes oficiales del INAP clasificados por tema).
-
-## Sesión 28-12-2026
-
-### Tema 15 — Modelado de datos (empezado antes del sprint, recuperado en la sesión)
-
-Primer intento: 1 acierto, 3 fallos, 1 blanco = 0 netos/5.
-Tras reteaching y preguntas de recuperación, los conceptos fallados quedaron acertados en formatos nuevos.
-
-Tarjetas de memoria:
-
-- Relación N:M = tabla intermedia con dos FK (y PK compuesta habitual). Una lista dentro de una casilla rompe la 1FN.
-- 1FN = una casilla, un valor (atomicidad, sin listas ni grupos repetidos).
-- PK identifica · UNIQUE no repite · FK referencia y **sí puede repetirse** (muchos hijos, un padre).
-- `ON DELETE CASCADE` borra las hijas · `ON DELETE SET NULL` pone la FK a NULL · `RESTRICT` bloquea.
-- Dato repetido en muchas filas (ej. `nombre_departamento` en EXPEDIENTE) = redundancia e riesgo de inconsistencia: va en su propia tabla.
-
-### Tema 11 — Informática básica y puesto digital (cerrado en la sesión)
-
-Primer intento: 3/5 = 2,33 netos. Tras recuperación, los 5 conceptos quedaron acertados.
-
-Tarjetas de memoria:
-
-- CPU/procesador: ejecuta instrucciones y calcula.
-- RAM = mesa de trabajo, volátil. SSD/HDD = archivo, persistente.
-- Driver/controlador: traductor entre el hardware y el sistema operativo. No acelera la CPU.
-- Periférico de entrada+salida: pantalla táctil.
-- Inventario de equipos: qué hay, a quién está asignado y en qué estado está.
+Rutina diaria (2 h): 15 min libreta mezclada · 40 min teoría · 20 min
+esquema manuscrito · 35 min test una pregunta a la vez · 10 min libreta.
+Sábado: supuesto práctico (2 h). Domingo: 30 min flashcards.
 
 ## Libreta de fallos (primer intento)
 
@@ -80,22 +74,20 @@ Tarjetas de memoria:
 | 11 | SSD como memoria que se pierde al apagar | RAM es volátil; SSD/HDD persisten |
 | 11 | Driver para acelerar la CPU | Driver = traductor hardware-SO |
 
-Todos los fallos anteriores se recuperaron después con preguntas nuevas en la misma sesión, pero hay que re-testarlos barajados al día siguiente para confirmar que están memorizados.
-
-## Pendiente urgente de Antonio
-
-- Confirmar con justificante guardado: `TAI inscrito sí/no`
-- Confirmar con justificante guardado: `Asturias inscrito sí/no`
-- Según el archivo de contexto de Antonio, el plazo TAI cerraba el 29-12-2026 y el de Asturias debía presentarse antes del 13-01-2027. Verificar siempre la ficha oficial vigente y no fiarse de webs secundarias.
+Todos se recuperaron en la misma sesión, pero hay que re-testarlos barajados
+(en `TEST_BLOQUE_01_REPASO_MEZCLADO.md`) y a 1/3/7/14/30 días.
 
 ## Próxima sesión (empezar por aquí)
 
-1. Repaso mezclado y barajado de Tema 11 + Tema 15 (sin avisar qué tema es cada pregunta).
-2. Tema 12: representación binaria y codificación, tipos/estructuras de datos (vectores, registros, listas, pilas, colas), organización de ficheros, búsqueda/ordenación básica, CSV y JSON.
-3. Seguir con el sprint: Tema 13 y Tema 14, y después volver al 15-16 (SQL) con más base.
+1. Corregir `TEST_BLOQUE_01_REPASO_MEZCLADO.md` (12 preguntas mezcladas,
+   sin pista de tema, nota neta con −1/3).
+2. Seguir la Fase 0 del plan unificado: E2 (representación binaria,
+   estructuras de datos, CSV/JSON).
+3. Cuando exista un PDF de Adams: `MAPA_ADAMS_28_TEMAS.md` + apuntes compactos.
 
-## Instrucciones para continuar en otro ordenador
+Instrucciones para continuar en otro ordenador o desde el móvil:
+pegar este archivo y decir «seguimos desde el plan unificado, fase 0, test 01».
 
-Pegar o leer este archivo y decir: "seguimos desde el repaso mezclado de Tema 11 + 15".
-
-Reglas de trabajo: español, directo, una pregunta interactiva cada vez, corrección inmediata con la regla corta, y nota neta con penalización de 1/3 (blanco = 0, azar puro entre 4 = blanco).
+Reglas de trabajo: español, directo, una pregunta interactiva cada vez,
+corrección inmediata con la regla corta y nota neta con penalización de 1/3
+(blanco = 0, azar puro entre 4 = blanco).
