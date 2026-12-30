@@ -1,0 +1,372 @@
+APUNTES REALES G4 G6 G7 (extraidos del BOE consolidado, 30/12/2026)
+
+======================================================================
+G4 Ley 39/2015 Procedimiento  (73 paginas)
+======================================================================
+  TÍTULO PRELIMINAR. Disposiciones generales. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO I. La capacidad de obrar y el concepto de interesado . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO II. Identificación y firma de los interesados en el procedimiento administrativo . . . . . . . . . . . . . . .
+  TÍTULO II. De la actividad de las Administraciones Públicas . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO I. Normas generales de actuación. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO I. Requisitos de los actos administrativos . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  TÍTULO IV. De las disposiciones sobre el procedimiento administrativo común. . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO I. Garantías del procedimiento . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO III. Ordenación del procedimiento . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO IV. Instrucción del procedimiento . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO V. Finalización del procedimiento . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO VI. De la tramitación simplificada del procedimiento administrativo común . . . . . . . . . . . . . . . . .
+  TÍTULO VI. De la iniciativa legislativa y de la potestad para dictar reglamentos y otras disposiciones . . . . . . . . .
+  TÍTULO PRELIMINAR
+  TÍTULO I
+  CAPÍTULO I
+  CAPÍTULO II
+  TÍTULO II
+  TÍTULO III
+  CAPÍTULO III
+  TÍTULO IV
+  CAPÍTULO IV
+  CAPÍTULO V
+  CAPÍTULO VI
+  CAPÍTULO VII
+  TÍTULO V
+  TÍTULO VI
+-- Articulos (titulo/primera linea) --
+  1. Objeto de la Ley. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+  2. Ámbito subjetivo de aplicación. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+  3. Capacidad de obrar. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+  4. Concepto de interesado.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+  5. Representación. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+  6. Registros electrónicos de apoderamientos. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+  7. Pluralidad de interesados.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+  8. Nuevos interesados en el procedimiento. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+  9. Sistemas de identificación de los interesados en el procedimiento. . . . . . . . . . . . . . . . . . . . . . 18
+  10. Sistemas de firma admitidos por las Administraciones Públicas. . . . . . . . . . . . . . . . . . . . . . . 18
+  11. Uso de medios de identificación y firma en el procedimiento administrativo. . . . . . . . . . . . . . . 19
+  12. Asistencia en el uso de medios electrónicos a los interesados.. . . . . . . . . . . . . . . . . . . . . . . 19
+  13. Derechos de las personas en sus relaciones con las Administraciones Públicas. . . . . . . . . . . . 20
+  14. Derecho y obligación de relacionarse electrónicamente con las Administraciones Públicas. . . . . 21
+  15. Lengua de los procedimientos. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+  16. Registros. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+  17. Archivo de documentos. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+  18. Colaboración de las personas. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+  19. Comparecencia de las personas. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+  20. Responsabilidad de la tramitación. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+  21. Obligación de resolver. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+  22. Suspensión del plazo máximo para resolver. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+  23. Ampliación del plazo máximo para resolver y notificar. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+  24. Silencio administrativo en procedimientos iniciados a solicitud del interesado. . . . . . . . . . . . . . 26
+  25. Falta de resolución expresa en procedimientos iniciados de oficio. . . . . . . . . . . . . . . . . . . . . 26
+  26. Emisión de documentos por las Administraciones Públicas.. . . . . . . . . . . . . . . . . . . . . . . . . 27
+  27. Validez y eficacia de las copias realizadas por las Administraciones Públicas. . . . . . . . . . . . . . 27
+  28. Documentos aportados por los interesados al procedimiento administrativo. . . . . . . . . . . . . . . 28
+  29. Obligatoriedad de términos y plazos. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+  30. Cómputo de plazos.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+  31. Cómputo de plazos en los registros. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+  32. Ampliación. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+  33. Tramitación de urgencia.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+  34. Producción y contenido. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+  35. Motivación. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+  36. Forma. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+  37. Inderogabilidad singular. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+  38. Ejecutividad. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+  39. Efectos. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+  40. Notificación. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+  41. Condiciones generales para la práctica de las notificaciones.. . . . . . . . . . . . . . . . . . . . . . . . 33
+  42. Práctica de las notificaciones en papel. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+  43. Práctica de las notificaciones a través de medios electrónicos.. . . . . . . . . . . . . . . . . . . . . . . 35
+  44. Notificación infructuosa. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+  45. Publicación. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+  46. Indicación de notificaciones y publicaciones. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+  47. Nulidad de pleno derecho.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+  48. Anulabilidad. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+  49. Límites a la extensión de la nulidad o anulabilidad de los actos. . . . . . . . . . . . . . . . . . . . . . . 36
+  50. Conversión de actos viciados. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+  51. Conservación de actos y trámites.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+  52. Convalidación. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+  53. Derechos del interesado en el procedimiento administrativo. . . . . . . . . . . . . . . . . . . . . . . . . 37
+  54. Clases de iniciación. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+  55. Información y actuaciones previas.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+  56. Medidas provisionales. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+  57. Acumulación. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+  58. Iniciación de oficio.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+  59. Inicio del procedimiento a propia iniciativa.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+  60. Inicio del procedimiento como consecuencia de orden superior. . . . . . . . . . . . . . . . . . . . . 39
+  61. Inicio del procedimiento por petición razonada de otros órganos.. . . . . . . . . . . . . . . . . . . . 40
+  62. Inicio del procedimiento por denuncia. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+  63. Especialidades en el inicio de los procedimientos de naturaleza sancionadora.. . . . . . . . . . . 40
+  64. Acuerdo de iniciación en los procedimientos de naturaleza sancionadora. . . . . . . . . . . . . . . 41
+  65. Especialidades en el inicio de oficio de los procedimientos de responsabilidad patrimonial. . . . 41
+  66. Solicitudes de iniciación. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+  67. Solicitudes de iniciación en los procedimientos de responsabilidad patrimonial. . . . . . . . . . . 42
+  68. Subsanación y mejora de la solicitud. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+  69. Declaración responsable y comunicación. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+  70. Expediente Administrativo. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+  71. Impulso. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+  72. Concentración de trámites. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+  73. Cumplimiento de trámites. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+  74. Cuestiones incidentales. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+  75. Actos de instrucción.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+  76. Alegaciones.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+  77. Medios y período de prueba. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+  78. Práctica de prueba. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+  79. Petición. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+  80. Emisión de informes. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+  81. Solicitud de informes y dictámenes en los procedimientos de responsabilidad patrimonial. . . . 47
+  82. Trámite de audiencia. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+  83. Información pública. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+  84. Terminación. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+  85. Terminación en los procedimientos sancionadores. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+  86. Terminación convencional. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+  87. Actuaciones complementarias. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+  88. Contenido. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+  89. Propuesta de resolución en los procedimientos de carácter sancionador. . . . . . . . . . . . . . . 50
+  90. Especialidades de la resolución en los procedimientos sancionadores.. . . . . . . . . . . . . . . . 50
+
+======================================================================
+G6 Ley 2/2023 Empleo Publico Asturias  (77 paginas)
+======================================================================
+  TÍTULO III. Órganos competentes en materia de personal de la Administración del Principado de Asturias. . . . . .
+  TÍTULO IV. Estructura y ordenación del empleo público . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO I. Planificación de los recursos humanos . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO II. Plantillas y oferta de empleo público . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO III. Instrumentos de ordenación de los puestos de trabajo. . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO IV. Planes de ordenación de recursos humanos . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO V. Grupos, cuerpos y escalas de funcionarios y agrupaciones profesionales . . . . . . . . . . . . . . . .
+  TÍTULO V. Adquisición y pérdida de la condición de empleado público. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO I. Acceso al empleo público. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO II. Adquisición de la condición de empleado público . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO I. Formas de provisión de puestos, movilidad y cobertura de necesidades de personal . . . . . . . . .
+  CAPÍTULO IV. Traslado, redistribución de personal y movilidad forzosos por razón del servicio . . . . . . . . . . .
+  CAPÍTULO V. Provisión por causas extraordinarias . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO VI. Otras formas de cobertura de necesidades de personal. . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO VII. Efectos de la movilidad interadministrativa en la provisión de puestos de trabajo . . . . . . . . . .
+  CAPÍTULO VIII. Pérdida del puesto de trabajo . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  TÍTULO VII. Situaciones administrativas de los empleados públicos . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO I. Derechos de los empleados públicos . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO II. La evaluación del desempeño . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO V. Derecho a la negociación colectiva, representación y participación institucional. Derecho de
+  CAPÍTULO VI. Derecho a la jornada de trabajo, permisos y vacaciones . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO VII. Deberes de los empleados públicos. Código de conducta . . . . . . . . . . . . . . . . . . . . . . . . .
+  TÍTULO I
+  TÍTULO II
+  TÍTULO III
+  TÍTULO IV
+  CAPÍTULO I
+  CAPÍTULO II
+  CAPÍTULO III
+  CAPÍTULO IV
+  CAPÍTULO V
+  CAPÍTULO VI
+  TÍTULO V
+  TÍTULO VI
+  CAPÍTULO VII
+  CAPÍTULO VIII
+  TÍTULO VII
+  TÍTULO VIII
+  TÍTULO IX
+-- Articulos (titulo/primera linea) --
+  1. Objeto. La presente ley tiene por objeto la ordenación, regulación y desarrollo del empleo público
+  2. Ámbito de aplicación. 1. En el marco de la legislación básica, la presente ley se aplica directamente al personal
+  3. Personal con legislación específica propia. Las disposiciones de esta ley solo se aplicarán directamente cuando así lo disponga
+  4. Concepto y clases de empleados públicos. 1. Es personal empleado público el que desempeña funciones retribuidas al servicio de
+  5. Personal funcionario de carrera. De conformidad con la legislación básica, es personal funcionario de carrera el que, en
+  6. Personal funcionario interino. 1. De conformidad con la legislación básica, es personal funcionario interino el que, por
+  7. Personal laboral. 1. De conformidad con la legislación básica, es personal laboral el que, en virtud de
+  8. Funciones del personal funcionario y del personal laboral. 1. Los puestos de trabajo serán desempeñados, con carácter prevalent
+  9. Personal eventual. 1. De conformidad con la legislación básica, es personal eventual el que, en virtud de
+  10. Personal directivo profesional. 1. En la Administración del Principado de Asturias y en el marco de la legislación básica,
+  11. Órganos competentes en materia de personal en la Administración del Principado de Asturias y su sector público.
+  12. Competencias del Presidente del Principado de Asturias. Corresponde al Presidente del Principado de Asturias ejercer la superi
+  13. Competencias del Consejo de Gobierno. Corresponden al Consejo de Gobierno la dirección de la política de personal de la
+  14. Competencias del Consejero competente en materia de empleo público. Corresponden al Consejero competente en materia de empleo 
+  15. Competencias del Consejero competente en materia presupuestaria. Corresponde al Consejero competente en materia presupuestaria
+  16. Competencias de los Consejeros. Corresponden a los Consejeros la dirección del personal adscrito a la respectiva
+  17. Competencias del Director General competente en materia de empleo público. Corresponden al Director General competente en mate
+  18. Competencias de los Secretarios Generales Técnicos. Corresponde a los Secretarios Generales Técnicos, respecto al personal ads
+  19. Competencias de los máximos órganos unipersonales de los organismos públicos y las entidades de derecho público.
+  20. Especialidades en materia competencial. En el marco de su legislación específica, las competencias que la presente ley atribuy
+  21. La Comisión de Ordenación de los Recursos Humanos. 1. La Comisión de Ordenación de los Recursos Humanos es un órgano de coordi
+  22. Objetivos e instrumentos de planificación. 1. De conformidad con la legislación básica, la planificación de los recursos human
+  23. Plantilla de personal. 1. La plantilla de personal es la relación de la totalidad de las plazas dotadas
+  24. Oferta de empleo público. 1. De conformidad con la legislación básica, las necesidades de recursos humanos con
+  25. El puesto de trabajo. 1. A efectos de lo dispuesto en la presente ley, el puesto de trabajo es la unidad básica
+  26. Análisis de los puestos de trabajo. 1. El análisis de puestos de trabajo se configura como una herramienta necesaria para
+  27. Instrumentos de ordenación de los puestos de trabajo. 1. Los instrumentos de ordenación de los puestos de trabajo de cada una 
+  28. Contenido de los instrumentos de ordenación de los puestos de trabajo. En el marco de la legislación básica, los instrumentos 
+  29. Aprobación de los instrumentos de ordenación de los puestos de trabajo en el ámbito de la Administración del Principado de Ast
+  30. Planes de ordenación de recursos humanos. 1. En el marco de la legislación básica, las Administraciones públicas comprendidas 
+  31. Ordenación de los puestos de trabajo en el ámbito docente y estatutario. 1. La plantilla de los centros públicos docentes no u
+  32. Ordenación del empleo público. De conformidad con la legislación básica, el personal funcionario se agrupa en cuerpos y
+  33. Grupos de clasificación profesional. De conformidad con la legislación básica, los cuerpos y escalas de personal funcionario
+  34. Cuerpos de personal funcionario. 1. De conformidad con la legislación básica, la creación, modificación y supresión de
+  35. Cuerpos generales. En el ámbito de la Administración del Principado de Asturias y las entidades de derecho
+  36. Cuerpos especiales. En el ámbito de la Administración del Principado de Asturias y las entidades de derecho
+  37. Características y requisitos de los cuerpos y escalas. Las funciones de los diferentes cuerpos, escalas y agrupaciones profesi
+  38. Atribución de funciones. 1. Los instrumentos de ordenación de los puestos de trabajo determinarán cuáles son los
+  39. Acceso a los cuerpos y escalas de personal funcionario. 1. El acceso ordinario a los cuerpos y escalas se realizará a través d
+  40. Clasificación del personal laboral. El personal laboral se clasificará conforme a lo dispuesto en la legislación laboral y en 
+  41. Registro de personal. 1. En el marco de la legislación básica, en cada una de las Administraciones públicas
+  42. Principios rectores del acceso al empleo público. 1. El acceso al empleo público, ya sea como personal funcionario, ya como pe
+  43. Requisitos generales y específicos de participación en los procesos selectivos. 1. De conformidad con la legislación básica, p
+  44. Acceso al empleo público de nacionales de otros Estados. Los nacionales de otros Estados pueden acceder al empleo público como
+  45. Acceso al empleo público de funcionarios españoles de organismos internacionales.
+  46. Cooperación interadministrativa. 1. Se podrán promover instrumentos de cooperación entre las Administraciones públicas
+  47. Acceso al empleo público de las personas con discapacidad. 1. El acceso de las personas con discapacidad al empleo público se 
+  48. Reserva de plazas para personas con discapacidad. A efectos de la reserva de plazas para personas con discapacidad en las ofer
+  49. Convocatorias. Las plazas reservadas para personas con discapacidad podrán incluirse, como turno
+  50. Composición. 1. Los órganos de selección serán los encargados de llevar a cabo los procedimientos
+  51. Funcionamiento. 1. Los órganos de selección actuarán con total autonomía funcional y sus miembros
+  52. Principios. 1. De conformidad con la legislación básica, los procesos selectivos tendrán carácter
+  53. Sistemas selectivos. 1. De conformidad con la legislación básica, los sistemas selectivos para la adquisición
+  54. Adquisición de la condición de personal funcionario de carrera. 1. De conformidad con la legislación básica, la condición de p
+  55. Adquisición de la condición de personal laboral fijo. 1. La condición de personal laboral fijo precisa del cumplimiento sucesi
+  56. Causas de pérdida de la condición de personal funcionario de carrera y de personal laboral fijo.
+  57. Renuncia. 1. De conformidad con la legislación básica, la renuncia voluntaria a la condición de
+  58. Pérdida de la nacionalidad. De conformidad con la legislación básica, la pérdida de la nacionalidad española o la de
+  59. Pena principal o accesoria de inhabilitación absoluta o especial para cargo público.
+  60. Jubilación. 1. De conformidad con la legislación básica, la jubilación del personal funcionario de las
+  61. Prolongación de la permanencia en el servicio activo. 1. En el marco de la legislación básica, no obstante la jubilación forzo
+  62. Rehabilitación de la condición del personal funcionario. 1. De conformidad con la legislación básica, en caso de extinción de 
+  63. Principios y procedimientos de provisión de puestos de trabajo del personal funcionario de carrera.
+  64. Concurso de provisión de los puestos de trabajo del personal funcionario de carrera.
+  65. Libre designación con convocatoria pública del personal funcionario de carrera. 1. De conformidad con la legislación básica, l
+  66. Comisiones de servicios. 1. Cuando un puesto de trabajo esté vacante o reservado a su titular y no lo desempeñe
+  67. Adscripción provisional del personal funcionario de carrera. 1. Los puestos de trabajo vacantes podrán proveerse por medio de 
+  68. Adscripción provisional de personal funcionario de otras Administraciones públicas.
+  69. Traslado forzoso. 1. De conformidad con la legislación básica, de manera motivada y con audiencia del
+  70. Redistribución forzosa. 1. El personal funcionario de carrera que ocupe con carácter definitivo o provisional
+  71. Movilidad forzosa. 1. Excepcionalmente podrá acordarse la movilidad de carácter forzoso por razones del
+  72. Adscripción de personal funcionario por razones de salud o de rehabilitación. 1. Previa solicitud basada en motivos de salud o
+  73. Adscripción de la funcionaria víctima de violencia de género o de violencia sexual.
+  74. Adscripción por razón de violencia terrorista. A efectos de adscripción por razón de violencia terrorista, se estará a lo disp
+  75. Atribución temporal de funciones. 1. Los órganos competentes podrán atribuir excepcionalmente por razones de servicio o
+  76. Provisión de puestos de trabajo por personal funcionario de carrera de otras Administraciones públicas.
+  77. Provisión de puestos de trabajo en otras Administraciones públicas. 1. El personal funcionario de carrera podrá, con carácter 
+  78. Pérdida de la adscripción a los puestos de trabajo. 1. Se perderá la adscripción a los puestos de trabajo del personal funcion
+  79. Situaciones administrativas del personal funcionario de carrera. 1. El personal funcionario de carrera podrá encontrarse en la
+  80. Servicio activo. 1. Para la situación de servicio activo se estará a lo dispuesto en la legislación básica en
+  81. Servicios especiales. 1. Para la situación de servicios especiales se estará a la regulación contenida en la
+  82. Servicio en otras Administraciones públicas. 1. Será declarado en la situación de servicio en otras Administraciones públicas 
+  83. Servicios en el sector público autonómico. 1. El personal funcionario de carrera de la Administración del Principado de Asturi
+  84. Excedencia. La excedencia del personal funcionario de carrera será declarada de acuerdo con lo
+  85. Excedencia voluntaria por interés particular. 1. Para la excedencia por interés particular se estará a la regulación contenida
+  86. Excedencia voluntaria por agrupación familiar. 1. Para la excedencia por agrupación familiar se estará a la regulación conteni
+  87. Excedencia voluntaria por prestación de servicios en el sector público. 1. Procederá declarar, de oficio o a instancia de part
+  88. Excedencia por cuidado de familiares. 1. Para la excedencia por cuidado de familiares se estará a la regulación contenida en l
+  89. Excedencia por razón de violencia de género o de violencia sexual. A la situación de excedencia por razón de violencia de géne
+  90. Excedencia por razón de violencia terrorista. A la situación de excedencia por violencia terrorista, será de aplicación la reg
+
+======================================================================
+G7 Ley 2/2011 Igualdad Asturias  (21 paginas)
+======================================================================
+  TÍTULO PRELIMINAR. Disposiciones generales. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  TÍTULO I. Políticas públicas para la promoción de la igualdad entre mujeres y hombres. . . . . . . . . . . . . . . . . .
+  CAPÍTULO I. Integración de la perspectiva de género en las políticas públicas . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO II. Promoción de la igualdad de género por la Administración Pública del Principado de Asturias . . .
+  CAPÍTULO III. Acciones administrativas para la igualdad. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO I. Igualdad en el acceso al empleo . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO II. Formación profesional para el empleo en igualdad . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO I. La igualdad en las empresas. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO II. Igualdad en el empleo público . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  CAPÍTULO III. Corresponsabilidad y conciliación de la vida personal, familiar y laboral. . . . . . . . . . . . . . . . .
+  TÍTULO V. Garantías de la igualdad de oportunidades . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  TÍTULO PRELIMINAR
+  TÍTULO I
+  CAPÍTULO I
+  CAPÍTULO II
+  CAPÍTULO III
+  TÍTULO II
+  TÍTULO III
+  TÍTULO IV
+  TÍTULO V
+-- Articulos (titulo/primera linea) --
+  1. Objeto y ámbito de aplicación.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+  2. Conceptos. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+  3. Transversalidad. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+  4. Informe de evaluación de impacto de género. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+  5. Lenguaje no sexista e imagen de mujeres y hombres.. . . . . . . . . . . . . . . . . . . . . . . . . . 8
+  6. Plan estratégico de igualdad de oportunidades.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+  7. Adecuación de estadísticas e investigaciones y estudios a la perspectiva de género. . . . . . . 8
+  8. Composición equilibrada de los órganos directivos y colegiados. . . . . . . . . . . . . . . . . . . . 8
+  9. Subvenciones.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+  10. Violencia de género. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+  11. Colaboración entre los poderes públicos. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+  12. Formación de profesionales. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+  13. Red de casas de acogida del Principado de Asturias. . . . . . . . . . . . . . . . . . . . . . . . . . 9
+  14. La igualdad entre mujeres y hombres en la educación. . . . . . . . . . . . . . . . . . . . . . . . . 10
+  15. La integración del principio de igualdad entre mujeres y hombres en la educación. . . . . . . 10
+  16. Materiales didácticos. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+  17. Formación del profesorado.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+  18. Formación de los miembros de los consejos escolares. . . . . . . . . . . . . . . . . . . . . . . . . 11
+  19. La igualdad en el ámbito de la educación universitaria. . . . . . . . . . . . . . . . . . . . . . . . . 11
+  20. La integración del principio de igualdad entre mujeres y hombres en la salud.. . . . . . . . . . 11
+  21. La integración del principio de igualdad entre mujeres y hombres en las políticas de bienestar social. . . . . . . . . . . . .
+  22. La integración del principio de igualdad entre mujeres y hombres en la cultura. . . . . . . . . . 12
+  23. La integración del principio de igualdad entre mujeres y hombres en el deporte. . . . . . . . . 13
+  24. El principio de igualdad entre mujeres y hombres en la sociedad de la información. . . . . . . 13
+  25. El principio de igualdad entre mujeres y hombres en las políticas de desarrollo rural. . . . . . 13
+  26. El principio de igualdad entre mujeres y hombres en las políticas de cooperación para el desarrollo.. . . . . . . . . . . . . 
+  27. Fuerzas y Cuerpos de Seguridad.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+  28. El principio de igualdad entre mujeres y hombres en los medios de comunicación.. . . . . . . 14
+  29. La igualdad entre mujeres y hombres como objetivo de las políticas de empleo. . . . . . . . . 14
+  30. Igualdad en la intermediación laboral. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+  31. Políticas activas de empleo para la igualdad de oportunidades. . . . . . . . . . . . . . . . . . . . 14
+  32. Fomento y consolidación del autoempleo femenino. . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+  33. Integración del principio de igualdad en la formación profesional.. . . . . . . . . . . . . . . . . . 15
+  34. Acciones positivas en el marco de la formación profesional. . . . . . . . . . . . . . . . . . . . . . 15
+  35. Conciliación de la vida laboral y familiar en la formación profesional ocupacional y continua. 15
+  36. Compromiso con el trabajo digno e igualitario.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+  37. Planes de igualdad en las empresas. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+  38. Integración del principio de igualdad en las competencias autonómicas en materia de prevención de riesgos laborales. . . . . .
+  39. Prevención del acoso sexual y del acoso por razón de sexo.. . . . . . . . . . . . . . . . . . . . . 17
+  40. Marca asturiana de excelencia en igualdad. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+  41. Incorporación de la perspectiva de género en los convenios colectivos.. . . . . . . . . . . . . . 18
+  42. El principio de igualdad entre mujeres y hombres en el empleo público.. . . . . . . . . . . . . . 18
+  43. Planes de igualdad en la Administración del Principado de Asturias.. . . . . . . . . . . . . . . . 18
+  44. Compromiso con la corresponsabilidad y la igualdad de oportunidades entre mujeres y hombres. . . . . . . . . . . . . . . . . .
+  45. Funciones. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+  46. Instituto Asturiano de la Mujer. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+  47. Unidades de igualdad entre mujeres y hombres. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+  48. Consejo Asturiano de la Mujer. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+  49. Evaluación de la aplicación de la Ley. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+  1. Objeto y ámbito de aplicación. 1. La presente Ley tiene por objeto establecer un conjunto de medidas que contribuyan a
+  2. Conceptos. 1. A los efectos de esta Ley, los conceptos de igualdad de trato entre mujeres y hombres,
+  3. Transversalidad. El principio de igualdad de trato y oportunidades entre mujeres y hombres informará, con
+  4. Informe de evaluación de impacto de género. 1. Para garantizar la integración del principio de igualdad entre mujeres y hombres
+  5. Lenguaje no sexista e imagen de mujeres y hombres. 1. Los poderes públicos asturianos utilizarán un lenguaje no sexista y lo fo
+  6. Plan estratégico de igualdad de oportunidades. El Consejo de Gobierno, en el ámbito de las competencias del Principado de Astur
+  7. Adecuación de estadísticas e investigaciones y estudios a la perspectiva de género.
+  8. Composición equilibrada de los órganos directivos y colegiados. 1. Se atenderá al principio de presencia equilibrada de mujeres
+  9. Subvenciones. La Administración del Principado de Asturias podrá incorporar a las bases reguladoras
+  10. Violencia de género. La Administración del Principado de Asturias, en el marco de sus competencias,
+  11. Colaboración entre los poderes públicos. 1. La Administración del Principado de Asturias impulsará la formalización de un
+  12. Formación de profesionales. Con el fin de garantizar a las víctimas de violencia de género una información y atención
+  13. Red de casas de acogida del Principado de Asturias. 1. La Red de casas de acogida del Principado de Asturias se constituirá po
+  14. La igualdad entre mujeres y hombres en la educación. El Principado de Asturias integrará en su modelo educativo la formación e
+  15. La integración del principio de igualdad entre mujeres y hombres en la educación.
+  16. Materiales didácticos. La Administración educativa asturiana y, en particular, los centros docentes emplearán
+  17. Formación del profesorado. La Consejería competente en materia educativa adoptará las medidas necesarias para
+  18. Formación de los miembros de los consejos escolares. Las Consejerías competentes en materia de educación y de igualdad promove
+  19. La igualdad en el ámbito de la educación universitaria. 1. El sistema universitario asturiano, en el ámbito de sus competencia
+  20. La integración del principio de igualdad entre mujeres y hombres en la salud. 1. El Principado de Asturias impulsará el manten
+  21. La integración del principio de igualdad entre mujeres y hombres en las políticas de bienestar social.
+  22. La integración del principio de igualdad entre mujeres y hombres en la cultura. El Principado de Asturias, dentro de sus compe
+  23. La integración del principio de igualdad entre mujeres y hombres en el deporte. 1. La Administración del Principado de Asturia
+  24. El principio de igualdad entre mujeres y hombres en la sociedad de la información.
+  25. El principio de igualdad entre mujeres y hombres en las políticas de desarrollo rural.
+  26. El principio de igualdad entre mujeres y hombres en las políticas de cooperación para el desarrollo.
+  27. Fuerzas y Cuerpos de Seguridad. 1. La Administración del Principado de Asturias, en cooperación con las concejos que
+  28. El principio de igualdad entre mujeres y hombres en los medios de comunicación.
+  29. La igualdad entre mujeres y hombres como objetivo de las políticas de empleo. Constituye un objetivo prioritario de la polític
+  30. Igualdad en la intermediación laboral. 1. El Servicio Público de Empleo del Principado de Asturias no tramitará aquellas ofert
+  31. Políticas activas de empleo para la igualdad de oportunidades. 1. Las Administraciones Públicas asturianas, en el marco de sus
+  32. Fomento y consolidación del autoempleo femenino. 1. La Administración del Principado de Asturias promoverá una mayor presencia
+  33. Integración del principio de igualdad en la formación profesional. 1. La Administración del Principado de Asturias favorecerá 
+  34. Acciones positivas en el marco de la formación profesional. La Consejería competente en materia de diseño y ejecución de los p
+  35. Conciliación de la vida laboral y familiar en la formación profesional ocupacional y continua.
+  36. Compromiso con el trabajo digno e igualitario. 1. Las empresas respetarán el principio de igualdad de trato y de oportunidades
+  37. Planes de igualdad en las empresas. 1. La Consejería competente en materia de trabajo fomentará la adopción e implantación
+  38. Integración del principio de igualdad en las competencias autonómicas en materia de prevención de riesgos laborales.
+  39. Prevención del acoso sexual y del acoso por razón de sexo. 1. El Principado de Asturias, en el ámbito de sus competencias, ado
+  40. Marca asturiana de excelencia en igualdad. 1. La marca asturiana de excelencia en igualdad es un reconocimiento con el que el
+  41. Incorporación de la perspectiva de género en los convenios colectivos. 1. Las Consejerías competentes en materia de igualdad, 
